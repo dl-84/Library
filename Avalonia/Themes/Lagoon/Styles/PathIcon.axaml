@@ -95,12 +95,12 @@
     </Style>
 
     <Style Selector="Path.shot-source-manual">
-        <Setter Property="Data" Value="{DynamicResource PlusOutlineIcon}" />
+        <Setter Property="Data" Value="{DynamicResource KeyboardOutlineIcon}" />
         <Setter Property="Stroke" Value="{DynamicResource TextMutedBrush}" />
     </Style>
 
     <Style Selector="Path.shot-edited">
-        <Setter Property="Data" Value="{DynamicResource PencilOutlineIcon}" />
+        <Setter Property="Data" Value="{DynamicResource AsteriskOutlineIcon}" />
         <Setter Property="Stroke" Value="{DynamicResource TertiaryBrush}" />
     </Style>
 </Styles>

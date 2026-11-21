@@ -1,6 +1,27 @@
 # Icons — Avalonia Icon-Geometrien
 
-Stellt wiederverwendbare `StreamGeometry`-Ressourcen für `PathIcon` bereit (z.B. Add, Edit, Delete). Geometrien sind reine Formdaten und damit theme-unabhängig — die Farbgebung (grau normal, Akzentfarbe bei Hover, gedimmt bei `:disabled`) kommt über die `PathIcon.icon-action`-Klasse aus dem Lagoon-Theme.
+Stellt wiederverwendbare Lucide-Icons als `StreamGeometry`-Ressourcen bereit. Geometrien sind reine Formdaten und damit theme-unabhängig — Strichstärke und Farbe (normal, Hover, gedimmt bei `:disabled`) kommen über die `Border.icon-action`-Klasse aus dem Lagoon-Theme.
+
+---
+
+## Quelle der Icons
+
+Alle Icons stammen ausschließlich aus **[Lucide](https://lucide.dev)** (Lizenz: ISC), aktuell abgeglichen mit **`lucide-static` 1.77.0**.
+
+Offizielle SVGs:
+
+- Übersicht und Suche: <https://lucide.dev/icons>
+- Rohdatei pro Icon: `https://unpkg.com/lucide-static@<version>/icons/<name>.svg`, z.B. <https://unpkg.com/lucide-static@1.77.0/icons/keyboard.svg>
+
+Regeln:
+
+- Pfaddaten **immer aus dem offiziellen SVG übernehmen**, nie aus dem Gedächtnis oder aus Drittquellen nachzeichnen.
+- Mehrere `<path>`-Elemente mit Leerzeichen zu einer `StreamGeometry` verketten. Beginnt ein Pfad mit relativem `m`, als absolutes `M` übernehmen.
+- `<rect>` und `<circle>` exakt in Pfad-Syntax umrechnen (Rechteck mit `A`-Bögen für `rx`, Kreis als zwei Halbbögen `A r,r 0 1 0`).
+- Lucide-Icons sind Linien-Icons (24×24, `stroke-width` 2, runde Kappen) und werden als `Path` mit `Stroke` dargestellt, nicht als `PathIcon` mit `Fill`.
+- Nach dem Einfügen gegen das Original prüfen (z.B. beide SVGs mit `rsvg-convert` rendern und vergleichen).
+
+Andere Icon-Sets (z.B. Font Awesome) werden nicht verwendet.
 
 ---
 
@@ -33,37 +54,58 @@ Danach stehen die Geometrien app-weit als `StaticResource` zur Verfügung — ke
 ### 3. Icon einsetzen
 
 ```xml
-<PathIcon Classes="icon-action"
-          Width="20"
-          Height="20"
-          Data="{StaticResource EditIcon}"
-          PointerPressed="OnEditIconPressed" />
+<Border Classes="icon-action"
+        Padding="6"
+        PointerPressed="OnEditIconPressed">
+    <Path Data="{DynamicResource PencilOutlineIcon}"
+          Height="16"
+          Width="16" />
+</Border>
 ```
 
-Ohne die `icon-action`-Klasse (aus dem Lagoon-Theme) bleibt das Icon ungefärbt bzw. nutzt die Standard-Vordergrundfarbe von `PathIcon`.
+Ohne die `icon-action`-Klasse (aus dem Lagoon-Theme) hat der `Path` keinen `Stroke` und bleibt unsichtbar.
 
 ---
 
 ## Verfügbare Geometrien
 
-| Resource Key | Bedeutung |
+| Resource Key | Lucide-Icon |
 |---|---|
-| `AddIcon` | Plus-Symbol (neuer Eintrag) |
-| `DatabaseIcon` | Datenbank-Symbol |
-| `DeleteIcon` | Papierkorb-Symbol (löschen) |
-| `EditIcon` | Stift-Symbol (bearbeiten) |
-| `HeartPulseIcon` | Puls-Symbol (Verbindungstest) |
-| `NetworkWiredIcon` | Netzwerk-Symbol |
+| `AsteriskOutlineIcon` | [`asterisk`](https://lucide.dev/icons/asterisk) |
+| `ChartLineOutlineIcon` | [`chart-line`](https://lucide.dev/icons/chart-line) |
+| `CircleCheckOutlineIcon` | [`circle-check`](https://lucide.dev/icons/circle-check) |
+| `CopyrightOutlineIcon` | [`copyright`](https://lucide.dev/icons/copyright) |
+| `DatabaseOutlineIcon` | [`database`](https://lucide.dev/icons/database) |
+| `DatabaseZapOutlineIcon` | [`database-zap`](https://lucide.dev/icons/database-zap) |
+| `FileTextOutlineIcon` | [`file-text`](https://lucide.dev/icons/file-text) |
+| `FileXOutlineIcon` | [`file-x`](https://lucide.dev/icons/file-x) |
+| `FolderOpenOutlineIcon` | [`folder-open`](https://lucide.dev/icons/folder-open) |
+| `GaugeOutlineIcon` | [`gauge`](https://lucide.dev/icons/gauge) |
+| `InfoOutlineIcon` | [`info`](https://lucide.dev/icons/info) |
+| `KeyboardOutlineIcon` | [`keyboard`](https://lucide.dev/icons/keyboard) |
+| `MonitorActivityOutlineIcon` | [`monitor-activity`](https://lucide.dev/icons/monitor-activity) |
+| `NetworkOutlineIcon` | [`network`](https://lucide.dev/icons/network) |
+| `PencilOutlineIcon` | [`pencil`](https://lucide.dev/icons/pencil) |
+| `PlusOutlineIcon` | [`plus`](https://lucide.dev/icons/plus) |
+| `RefreshCwOutlineIcon` | [`refresh-cw`](https://lucide.dev/icons/refresh-cw) |
+| `ScaleOutlineIcon` | [`scale`](https://lucide.dev/icons/scale) |
+| `SettingsOutlineIcon` | [`settings`](https://lucide.dev/icons/settings) |
+| `TargetOutlineIcon` | [`target`](https://lucide.dev/icons/target) |
+| `TrashOutlineIcon` | [`trash-2`](https://lucide.dev/icons/trash-2) |
+| `UserOutlineIcon` | [`user`](https://lucide.dev/icons/user) |
+| `UsersOutlineIcon` | [`users`](https://lucide.dev/icons/users) |
+| `XOutlineIcon` | [`x`](https://lucide.dev/icons/x) |
 
-Neue Icons ergänzen: Pfaddaten (`d`-Attribut) aus dem Quell-SVG als `<StreamGeometry x:Key="...">` in `Icons.axaml` einfügen.
+Neue Icons ergänzen: offizielles Lucide-SVG laden (siehe [Quelle der Icons](#quelle-der-icons)) und die Pfaddaten als `<StreamGeometry x:Key="…OutlineIcon">` alphabetisch in `Icons.axaml` einfügen.
 
 ---
 
 ## Theme-Ressourcen
 
-Die Geometrien selbst lesen keine Theme-Ressourcen. Die zugehörige `PathIcon.icon-action`-Style (Lagoon-Theme) nutzt:
+Die Geometrien selbst lesen keine Theme-Ressourcen. Der zugehörige `Border.icon-action`-Style (Lagoon-Theme) nutzt:
 
 | Key | Verwendung |
 |---|---|
-| `TextMutedBrush` | Icon-Farbe im Normalzustand |
-| `SecondaryBrush` | Icon-Farbe bei Hover |
+| `InputFocusBorderBrush` | Icon-Farbe im Normalzustand |
+| `InputHoverBorderBrush` | Icon-Farbe bei Hover |
+| `TextDisabledBrush` | Icon-Farbe bei `:disabled` |
