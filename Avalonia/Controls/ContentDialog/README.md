@@ -50,9 +50,21 @@ new ContentDialog
 
 | Property | Typ | Beschreibung |
 |---|---|---|
-| `CloseText` | `string?` | Beschriftung des Schließen-Buttons |
+| `CopyText` | `string?` | Text, den das Kopieren-Icon im Header in die Zwischenablage legt |
 | `DialogContent` | `object?` | Control das im Inhaltsbereich angezeigt wird |
 | `DialogTitle` | `string?` | Titeltext im Header |
+| `IsDanger` | `bool` | Submit-Button als `danger`-Variante (rot) |
+| `SecondaryIcon` | `Geometry?` | Icon vor dem Text des Secondary-Buttons, z.B. `PowerOutlineIcon` |
+| `SecondaryText` | `string?` | Beschriftung des Secondary-Buttons (`danger`), ohne Text ausgeblendet |
+| `SubmitIcon` | `Geometry?` | Icon vor dem Text des Submit-Buttons, z.B. `TrashOutlineIcon` |
+| `SubmitText` | `string?` | Beschriftung des Submit-Buttons, ohne Text ausgeblendet |
+| `SubmitValidator` | `Func<bool>?` | Prüfung vor dem Schließen per Submit — `false` hält den Dialog offen |
+
+Die Buttons sind `IconButtonControl` (Projekt `IconButton`). Icons kommen aus dem `Icons`-Projekt und werden im Code per Ressourcen-Schlüssel geholt:
+
+```csharp
+SubmitIcon = Application.Current?.FindResource("TrashOutlineIcon") as Geometry,
+```
 
 ---
 

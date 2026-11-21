@@ -5,6 +5,7 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Input.Platform;
 using Avalonia.Interactivity;
+using Avalonia.Media;
 
 namespace Controls.ContentDialog;
 
@@ -29,10 +30,20 @@ public partial class ContentDialog : Window
         nameof(IsDanger)
     );
 
+    public static readonly StyledProperty<Geometry?> SecondaryIconProperty = AvaloniaProperty.Register<
+        ContentDialog,
+        Geometry?
+    >(nameof(SecondaryIcon));
+
     public static readonly StyledProperty<string?> SecondaryTextProperty = AvaloniaProperty.Register<
         ContentDialog,
         string?
     >(nameof(SecondaryText));
+
+    public static readonly StyledProperty<Geometry?> SubmitIconProperty = AvaloniaProperty.Register<
+        ContentDialog,
+        Geometry?
+    >(nameof(SubmitIcon));
 
     public static readonly StyledProperty<string?> SubmitTextProperty = AvaloniaProperty.Register<
         ContentDialog,
@@ -69,10 +80,22 @@ public partial class ContentDialog : Window
         set => SetValue(IsDangerProperty, value);
     }
 
+    public Geometry? SecondaryIcon
+    {
+        get => GetValue(SecondaryIconProperty);
+        set => SetValue(SecondaryIconProperty, value);
+    }
+
     public string? SecondaryText
     {
         get => GetValue(SecondaryTextProperty);
         set => SetValue(SecondaryTextProperty, value);
+    }
+
+    public Geometry? SubmitIcon
+    {
+        get => GetValue(SubmitIconProperty);
+        set => SetValue(SubmitIconProperty, value);
     }
 
     public string? SubmitText
