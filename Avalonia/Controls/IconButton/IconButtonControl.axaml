@@ -1,0 +1,15 @@
+﻿<Button x:Class="Controls.IconButton.IconButtonControl"
+        x:Name="Root"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:local="using:Controls.IconButton"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:DataType="local:IconButtonControl">
+
+    <StackPanel Classes="button-content">
+        <Viewbox Classes="button-icon"
+                 IsVisible="{Binding #Root.Icon, Converter={x:Static ObjectConverters.IsNotNull}}">
+            <Path Data="{Binding #Root.Icon}" />
+        </Viewbox>
+        <TextBlock Text="{Binding #Root.Text}" />
+    </StackPanel>
+</Button>
