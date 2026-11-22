@@ -5,16 +5,16 @@
         <Setter Property="Background" Value="{DynamicResource InteractiveBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryForegroundBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource InteractiveBrush}" />
-        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="BorderThickness" Value="1" />
         <Setter Property="CornerRadius" Value="{DynamicResource CornerRadiusSmall}" />
-        <Setter Property="Padding" Value="16,10" />
+        <Setter Property="Padding" Value="16,7" />
         <Setter Property="FontFamily" Value="{DynamicResource FontBody}" />
         <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
         <Setter Property="FontWeight" Value="Medium" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="HorizontalContentAlignment" Value="Center" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
-        <Setter Property="MinHeight" Value="40" />
+        <Setter Property="MinHeight" Value="36" />
         <Setter Property="Width" Value="170" />
     </Style>
 
@@ -40,7 +40,7 @@
     <Style Selector="Button.outline">
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
-        <Setter Property="BorderThickness" Value="2" />
+        <Setter Property="BorderThickness" Value="1" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}" />
     </Style>
     <Style Selector="Button.outline:pointerover /template/ ContentPresenter#PART_ContentPresenter">
@@ -72,8 +72,8 @@
     </Style>
 
     <Style Selector="Button.icon">
-        <Setter Property="Height" Value="40" />
-        <Setter Property="Width" Value="40" />
+        <Setter Property="Height" Value="36" />
+        <Setter Property="Width" Value="36" />
     </Style>
 
     <Style Selector="Button.large">
@@ -83,7 +83,7 @@
     <Style Selector="Button.danger">
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderBrush" Value="{DynamicResource ErrorBrush}" />
-        <Setter Property="BorderThickness" Value="2" />
+        <Setter Property="BorderThickness" Value="1" />
         <Setter Property="Foreground" Value="{DynamicResource ErrorBrush}" />
     </Style>
     <Style Selector="Button.danger:pointerover /template/ ContentPresenter#PART_ContentPresenter">

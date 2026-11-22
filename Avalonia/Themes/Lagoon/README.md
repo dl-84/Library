@@ -91,6 +91,7 @@ Rohe `Color`-Werte aus `Colors.axaml`. Direkt verwendbar als `{DynamicResource �
 | Key | Hex | Bedeutung |
 |---|---|---|
 | `BorderLightColor` | `#e1e6e8` | Heller Rahmen |
+| `BorderInputColor` | `#84979d` | Rahmen von Eingabefeldern im Ruhezustand (3:1 auf Weiß) |
 | `BorderMediumColor` | `#cccccc` | Mittlerer Rahmen |
 | `BorderDarkColor` | `#012a38` | Dunkler Rahmen (= Primary) |
 | `BorderTableColor` | `#d7dee1` | Trennlinie unter Tabellen-Header |
@@ -163,8 +164,8 @@ Fertige `SolidColorBrush`-Instanzen aus `Brushes.axaml`. Für `DynamicResource`-
 | Key | Bedeutung |
 |---|---|
 | `InputBackgroundBrush` | Hintergrund von TextBox, ComboBox |
-| `InputBorderBrush` | Rahmen im Ruhezustand (RadioButton, CheckBox, NumericUpDown) |
-| `InteractiveBrush` | Einheitliche Akzentfarbe: Buttons, Eingabefeld-Rahmen, CheckBox/RadioButton, Icon-Actions, Links, Auswahl, Fortschritt |
+| `InputBorderBrush` | Rahmen im Ruhezustand (TextBox, ComboBox, NumericUpDown, CheckBox, RadioButton) |
+| `InteractiveBrush` | Einheitliche Akzentfarbe: Buttons, Eingabefeld-Rahmen bei Hover/Fokus, CheckBox/RadioButton, Icon-Actions, Links, Auswahl, Fortschritt |
 | `InteractiveHoverBrush` | Hover/Fokus-Zustand von `InteractiveBrush` |
 | `InputForegroundBrush` | Text in Eingabefeldern |
 | `InputPlaceholderBrush` | Platzhaltertext |

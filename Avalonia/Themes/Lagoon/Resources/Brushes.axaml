@@ -57,7 +57,7 @@
     <SolidColorBrush x:Key="InputBackgroundBrush"
                      Color="{DynamicResource BackgroundWhiteColor}" />
     <SolidColorBrush x:Key="InputBorderBrush"
-                     Color="{DynamicResource BorderMediumColor}" />
+                     Color="{DynamicResource BorderInputColor}" />
     <SolidColorBrush x:Key="InputForegroundBrush"
                      Color="{DynamicResource TextSecondaryColor}" />
     <SolidColorBrush x:Key="InputPlaceholderBrush"

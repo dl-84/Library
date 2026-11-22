@@ -4,24 +4,24 @@
     <Style Selector="ComboBox">
         <Setter Property="Background" Value="{DynamicResource InputBackgroundBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource InputForegroundBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource InteractiveBrush}" />
-        <Setter Property="BorderThickness" Value="1.5" />
+        <Setter Property="BorderBrush" Value="{DynamicResource InputBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
         <Setter Property="CornerRadius" Value="{DynamicResource CornerRadiusSmall}" />
         <Setter Property="Cursor" Value="Hand" />
-        <Setter Property="Padding" Value="10,8" />
+        <Setter Property="Padding" Value="10,6" />
         <Setter Property="FontFamily" Value="{DynamicResource FontBody}" />
         <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
-        <Setter Property="MinHeight" Value="40" />
+        <Setter Property="MinHeight" Value="36" />
         <Setter Property="Width" Value="220" />
     </Style>
 
     <Style Selector="ComboBox:pointerover /template/ Border#Background">
         <Setter Property="Background" Value="{DynamicResource InputBackgroundBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource InteractiveHoverBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource InteractiveBrush}" />
     </Style>
 
     <Style Selector="ComboBox:focus /template/ Border#Background">
-        <Setter Property="BorderBrush" Value="{DynamicResource InteractiveHoverBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource InteractiveBrush}" />
     </Style>
 
     <Style Selector="ComboBox:disabled">

@@ -4,16 +4,16 @@
     <Style Selector="TextBox">
         <Setter Property="Background" Value="{DynamicResource InputBackgroundBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource InputForegroundBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource InteractiveBrush}" />
-        <Setter Property="BorderThickness" Value="1.5" />
+        <Setter Property="BorderBrush" Value="{DynamicResource InputBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
         <Setter Property="CornerRadius" Value="{DynamicResource CornerRadiusSmall}" />
-        <Setter Property="Padding" Value="10,8" />
+        <Setter Property="Padding" Value="10,6" />
         <Setter Property="FontFamily" Value="{DynamicResource FontBody}" />
         <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
         <Setter Property="CaretBrush" Value="{DynamicResource InteractiveBrush}" />
         <Setter Property="SelectionBrush" Value="{DynamicResource InteractiveBrush}" />
         <Setter Property="SelectionForegroundBrush" Value="{DynamicResource TextWhiteBrush}" />
-        <Setter Property="Height" Value="40" />
+        <Setter Property="Height" Value="36" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
     </Style>
 
@@ -23,12 +23,12 @@
 
     <Style Selector="TextBox:pointerover /template/ Border#PART_BorderElement">
         <Setter Property="Background" Value="{DynamicResource InputBackgroundBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource InteractiveHoverBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource InteractiveBrush}" />
     </Style>
 
     <Style Selector="TextBox:focus-within /template/ Border#PART_BorderElement">
         <Setter Property="Background" Value="{DynamicResource InputBackgroundBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource InteractiveHoverBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource InteractiveBrush}" />
     </Style>
 
     <Style Selector="TextBox:disabled">
