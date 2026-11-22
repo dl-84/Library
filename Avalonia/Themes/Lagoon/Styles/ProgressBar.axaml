@@ -3,7 +3,7 @@
 
     <Style Selector="ProgressBar">
         <Setter Property="Background" Value="{DynamicResource AppBackgroundAltBrush}" />
-        <Setter Property="Foreground" Value="{DynamicResource TertiaryBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource InteractiveBrush}" />
         <Setter Property="CornerRadius" Value="4" />
         <Setter Property="MinHeight" Value="8" />
     </Style>

@@ -74,7 +74,7 @@ Das Control liest folgende Keys via `DynamicResource` aus dem Theme:
 
 | Key | Verwendung |
 |---|---|
-| `AppBackgroundAltBrush` | Dialog-Hintergrund und Header-Hintergrund |
+| `SurfaceBrush` | Dialog-Hintergrund und Header-Hintergrund |
 | `AccentGreenBrush` | Schließen-Button Hintergrund (via `green`-Klasse) |
-| `BorderMediumBrush` | Trennlinie zwischen Header und Inhalt |
+| `BorderLightBrush` | Trennlinie zwischen Header und Inhalt |
 | `PrimaryBrush` | Header-Titelfarbe |

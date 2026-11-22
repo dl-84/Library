@@ -1,6 +1,6 @@
 # Lagoon — Avalonia UI Theme
 
-Avalonia-Theme in Petrol, Cyan und Grün. Enthält Farb-Tokens, Brush-Keys, Typografie und Control-Styles für alle Standard-Controls.
+Avalonia-Theme in Petrol und Grün. Enthält Farb-Tokens, Brush-Keys, Typografie und Control-Styles für alle Standard-Controls.
 
 ---
 
@@ -47,9 +47,13 @@ Rohe `Color`-Werte aus `Colors.axaml`. Direkt verwendbar als `{DynamicResource �
 | `NearBlackColor` | `#161922` | Nahezu Schwarz (Überschriften) |
 | `SecondaryColor` | `#8fbb32` | Grün (Sekundärfarbe) |
 | `SecondaryDarkColor` | `#8bb820` | Hover-Variante von Secondary |
-| `TertiaryColor` | `#2aa5b2` | Cyan (Tertiärfarbe) |
-| `TertiaryDarkColor` | `#228893` | Hover-Variante von Tertiary |
+| `InteractiveColor` | `#1b4f5f` | Petrol — Buttons, Rahmen von Eingabefeldern, CheckBox/RadioButton |
+| `InteractiveDarkColor` | `#143f4c` | Hover-Variante von Interactive |
 | `NavigationActiveColor` | `#1a404c` | Hintergrund des aktiven Navigations-Eintrags |
+| `NavigationDividerColor` | `#153b48` | Trennlinie in der Navigation |
+| `NavigationStatusErrorColor` | `#e06666` | Fehler-Status auf dunkler Navigation (hellerer Rotton für Kontrast) |
+| `NavigationTextMutedColor` | `#899ca2` | Abschnittsüberschriften und Status-Details in der Navigation |
+| `NavigationTextSecondaryColor` | `#afbbbf` | Status-Bezeichnungen in der Navigation |
 | `IconActionColor` | `#8db92e` | Icon-Button (Ruhezustand) |
 | `IconActionHoverColor` | `#769c24` | Icon-Button (Hover) |
 
@@ -60,7 +64,7 @@ Rohe `Color`-Werte aus `Colors.axaml`. Direkt verwendbar als `{DynamicResource �
 | `TextPrimaryColor` | `#333333` | Fließtext |
 | `TextSecondaryColor` | `#626262` | Sekundärer Text |
 | `TextMutedColor` | `#bbbbbb` | Dezenter Text, Captions |
-| `TextDisabledColor` | `#a6a6a6` | Deaktivierter Text |
+| `TextDisabledColor` | `#7d8d93` | Deaktivierter Text, Icon und Button-Beschriftung |
 | `TextOnDarkColor` | `#f9f9f9` | Text auf dunklem Hintergrund |
 | `TextWhiteColor` | `#ffffff` | Reines Weiß |
 | `TableHeaderTextColor` | `#5e6e78` | Tabellen-Spaltenheader-Text |
@@ -70,16 +74,15 @@ Rohe `Color`-Werte aus `Colors.axaml`. Direkt verwendbar als `{DynamicResource �
 | Key | Hex | Bedeutung |
 |---|---|---|
 | `BackgroundWhiteColor` | `#ffffff` | Reiner weißer Hintergrund |
-| `BackgroundLightColor` | `#e9ecf1` | Heller App-Hintergrund |
-| `BackgroundSubtleColor` | `#f8f8f8` | Sehr subtiler Hintergrund |
-| `BackgroundTintedColor` | `#e9f5fc` | Blau getönter Hintergrund (Hover) |
-| `BackgroundMutedColor` | `#eef2f5` | Gedämpfter Hintergrund |
+| `BackgroundLightColor` | `#eef1f2` | Heller App-Hintergrund |
+| `BackgroundSubtleColor` | `#f6f8f9` | Sehr subtiler Hintergrund |
+| `BackgroundMutedColor` | `#f0f4f5` | Gedämpfter Hintergrund, Hover von Listen/Tabellen |
 
 ### Semantisch
 
 | Key | Hex | Bedeutung |
 |---|---|---|
-| `SuccessColor` | `#3baf29` | Erfolg |
+| `SuccessColor` | `#5f8020` | Erfolg auf hellem Grund (Text, Icons, Erfolgs-Card) |
 | `WarningColor` | `#e5b80d` | Warnung |
 | `ErrorColor` | `#962317` | Fehler |
 
@@ -87,11 +90,10 @@ Rohe `Color`-Werte aus `Colors.axaml`. Direkt verwendbar als `{DynamicResource �
 
 | Key | Hex | Bedeutung |
 |---|---|---|
-| `BorderLightColor` | `#ebebeb` | Heller Rahmen |
+| `BorderLightColor` | `#e1e6e8` | Heller Rahmen |
 | `BorderMediumColor` | `#cccccc` | Mittlerer Rahmen |
 | `BorderDarkColor` | `#012a38` | Dunkler Rahmen (= Primary) |
-| `BorderTableColor` | `#d5dae2` | Trennlinie unter Tabellen-Header |
-| `InputHoverBorderColor` | `#1b4f5f` | TextBox/ComboBox-Rahmen (Hover/Focus) |
+| `BorderTableColor` | `#d7dee1` | Trennlinie unter Tabellen-Header |
 
 ### Sonstige
 
@@ -136,14 +138,6 @@ Fertige `SolidColorBrush`-Instanzen aus `Brushes.axaml`. Für `DynamicResource`-
 | `SecondaryForegroundBrush` | Text auf Secondary (weiß) |
 | `SecondaryHoverBrush` | Secondary Hover-Zustand |
 
-### Tertiär (Cyan)
-
-| Key | Bedeutung |
-|---|---|
-| `TertiaryBrush` | Cyan |
-| `TertiaryForegroundBrush` | Text auf Tertiary (weiß) |
-| `TertiaryHoverBrush` | Tertiary Hover-Zustand |
-
 ### Text
 
 | Key | Bedeutung |
@@ -162,7 +156,7 @@ Fertige `SolidColorBrush`-Instanzen aus `Brushes.axaml`. Für `DynamicResource`-
 | Key | Bedeutung |
 |---|---|
 | `LinkBrush` | Link-Farbe (Secondary/Grün) |
-| `LinkHoverBrush` | Link Hover-Farbe (Tertiary/Cyan) |
+| `LinkHoverBrush` | Link Hover-Farbe (Interactive) |
 
 ### Eingabefelder
 
@@ -170,8 +164,8 @@ Fertige `SolidColorBrush`-Instanzen aus `Brushes.axaml`. Für `DynamicResource`-
 |---|---|
 | `InputBackgroundBrush` | Hintergrund von TextBox, ComboBox |
 | `InputBorderBrush` | Rahmen im Ruhezustand (RadioButton, CheckBox, NumericUpDown) |
-| `InputFocusBorderBrush` | Rahmen von TextBox/ComboBox im Ruhezustand, NumericUpDown bei Fokus (Tertiary/Cyan) |
-| `InputHoverBorderBrush` | Rahmen von TextBox/ComboBox bei Hover/Fokus |
+| `InteractiveBrush` | Einheitliche Akzentfarbe: Buttons, Eingabefeld-Rahmen, CheckBox/RadioButton, Icon-Actions, Links, Auswahl, Fortschritt |
+| `InteractiveHoverBrush` | Hover/Fokus-Zustand von `InteractiveBrush` |
 | `InputForegroundBrush` | Text in Eingabefeldern |
 | `InputPlaceholderBrush` | Platzhaltertext |
 
@@ -191,6 +185,11 @@ Fertige `SolidColorBrush`-Instanzen aus `Brushes.axaml`. Für `DynamicResource`-
 | `NavigationBackgroundBrush` | Navigations-Hintergrund |
 | `NavigationForegroundBrush` | Navigations-Text |
 | `NavigationActiveBrush` | Aktiver Navigations-Eintrag |
+| `NavigationDividerBrush` | Trennlinie in der Navigation (`Border.navigation-divider`) |
+| `NavigationStatusErrorBrush` | Ring des getrennten Status-Punkts (`Ellipse.navigation-status-dot.disconnected`) |
+| `NavigationStatusSuccessBrush` | Gefüllter Status-Punkt (`Ellipse.navigation-status-dot`, Secondary) |
+| `NavigationTextMutedBrush` | Abschnittsüberschriften und Status-Details |
+| `NavigationTextSecondaryBrush` | Status-Bezeichnungen |
 | `NavigationHoverBrush` | Hover-Zustand Navigation |
 | `NavigationActiveTextBrush` | Text im aktiven Eintrag |
 
@@ -232,33 +231,44 @@ Fertige `SolidColorBrush`-Instanzen aus `Brushes.axaml`. Für `DynamicResource`-
 
 | Klasse | Beschreibung |
 |---|---|
-| `h1` | Überschrift Ebene 1 (Bold, XLarge) |
-| `h2` | Überschrift Ebene 2 (Bold, Large, Primary) |
+| `h1` | Überschrift Ebene 1 (SemiBold, XLarge) |
+| `h2` | Überschrift Ebene 2 (SemiBold, Large, Primary) |
 | `h3` | Überschrift Ebene 3 (SemiBold, MediumLarge, Primary) |
 | `h4` | Überschrift Ebene 4 (SemiBold, Medium, Primary) |
 | `secondary` | Sekundärer Text (14 px) |
 | `muted` | Dezenter Text (12 px) |
 | `caption` | Caption (11 px) |
-| `label` | Label in Großbuchstaben (11 px, Letter-Spacing, Tertiary) |
+| `label` | Feldbeschriftung (FontSizeSmall, Medium, Primary) |
 | `on-dark` | Text auf dunklem Hintergrund |
 | `hint-error` | Fehlerhinweis (12 px, Error) |
 | `hint-success` | Erfolgshinweis (12 px, Success) |
-| `table-header` | Tabellen-Spaltenheader (FontSizeSmall, SemiBold, TableHeader-Foreground) |
-| `table-link` | Klickbarer Link in Tabelle (Underline, Tertiary) |
+| `table-header` | Tabellen-Spaltenheader (FontSizeSmall, Medium, TableHeader-Foreground) |
+| `table-link` | Klickbarer Link in Tabelle (Underline, Interactive) |
 
 ### Button
 
 | Klasse | Beschreibung |
 |---|---|
-| *(keine)* | Standard-Button (Primary) |
-| `accent` | Tertiär/Cyan-Button |
+| *(keine)* | Standard-Button (Interactive/Petrol) |
 | `green` | Sekundär/Grün-Button |
 | `outline` | Umrandeter Button (Primary) |
-| `outline-accent` | Umrandeter Button (Tertiary/Cyan) |
 | `ghost` | Transparenter Button mit Hover |
 | `danger` | Roter Gefahren-Button |
 | `small` | Schmalere Breite (120 px) |
 | `large` | Breitere Breite (220 px) |
+
+### Navigation-Status (`Styles/NavigationStatus.axaml`)
+
+Statusblock unten in der Sidebar: Bezeichnung, Detailzeile und Status-Punkt. Gefüllter Punkt = verbunden, Ring = getrennt (Zustand über Form, nicht nur Farbe).
+
+| Klasse | Beschreibung |
+|---|---|
+| `StackPanel.navigation-status-list` | Container, 16 px Abstand unten, 4 px zwischen Zeilen |
+| `Border.navigation-divider` | Trennlinie über dem Statusblock |
+| `Grid.navigation-status` | Statuszeile, 44 px hoch, Spalten `*,Auto` lokal setzen |
+| `TextBlock.navigation-status-label` | Bezeichnung (FontSizeSmall) |
+| `TextBlock.navigation-status-detail` | Detail (FontSizeCaption, tabellarische Ziffern, abgeschnitten mit …) |
+| `Ellipse.navigation-status-dot` | Status-Punkt 10 px, gefüllt; mit `.disconnected` als Ring |
 
 ### Border
 
@@ -267,14 +277,13 @@ Fertige `SolidColorBrush`-Instanzen aus `Brushes.axaml`. Für `DynamicResource`-
 | `card` | Weißer Card-Rahmen mit Border |
 | `card-dark` | Dunkle Card (Primary) |
 | `card-error` | Rote Card (Error) |
-| `card-success` | Grüne Card (Secondary) |
-| `card-accent` | Cyan-Card (Tertiary) |
+| `card-success` | Grüne Card (Success) |
 
 ### ProgressBar
 
 | Klasse | Beschreibung |
 |---|---|
-| *(keine)* | Tertiär/Cyan |
+| *(keine)* | Interactive/Petrol |
 | `primary` | Primary |
 | `green` | Sekundär/Grün |
 | `success` | Success |

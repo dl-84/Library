@@ -13,7 +13,7 @@
     <Style Selector="TextBlock.h1">
         <Setter Property="FontFamily" Value="{DynamicResource FontHeading}" />
         <Setter Property="FontSize" Value="{DynamicResource FontSizeXLarge}" />
-        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="Foreground" Value="{DynamicResource TextNearBlackBrush}" />
         <Setter Property="LineHeight" Value="42" />
     </Style>
@@ -21,7 +21,7 @@
     <Style Selector="TextBlock.h2">
         <Setter Property="FontFamily" Value="{DynamicResource FontHeading}" />
         <Setter Property="FontSize" Value="{DynamicResource FontSizeLarge}" />
-        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}" />
         <Setter Property="LineHeight" Value="36" />
     </Style>
@@ -61,7 +61,7 @@
     <Style Selector="TextBlock.label">
         <Setter Property="FontFamily" Value="{DynamicResource FontHeading}" />
         <Setter Property="FontSize" Value="{DynamicResource FontSizeSmall}" />
-        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FontWeight" Value="Medium" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}" />
         <Setter Property="LetterSpacing" Value="0" />
     </Style>
@@ -82,14 +82,14 @@
 
     <Style Selector="TextBlock.table-header">
         <Setter Property="FontSize" Value="{DynamicResource FontSizeSmall}" />
-        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FontWeight" Value="Medium" />
         <Setter Property="Foreground" Value="{DynamicResource TableHeaderTextBrush}" />
         <Setter Property="LetterSpacing" Value="0" />
     </Style>
 
     <Style Selector="TextBlock.table-link">
         <Setter Property="Cursor" Value="Hand" />
-        <Setter Property="Foreground" Value="{DynamicResource TertiaryBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource InteractiveBrush}" />
         <Setter Property="TextDecorations" Value="Underline" />
     </Style>
 

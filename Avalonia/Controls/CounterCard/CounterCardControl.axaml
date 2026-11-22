@@ -28,7 +28,7 @@
                       Fill="Transparent"
                       Height="18"
                       Stretch="Uniform"
-                      Stroke="{DynamicResource TertiaryBrush}"
+                      Stroke="{DynamicResource InteractiveBrush}"
                       StrokeJoin="Round"
                       StrokeLineCap="Round"
                       StrokeThickness="1.5"

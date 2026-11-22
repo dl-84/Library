@@ -12,7 +12,7 @@
                         Background="{DynamicResource PrimaryBrush}"
                         CornerRadius="{DynamicResource CornerRadiusSmall}"
                         Opacity="0.85"
-                        Padding="24,12,20,12">
+                        Padding="24,6,20,6">
                     <ContentPresenter Background="Transparent"
                                       Content="{TemplateBinding Content}"
                                       HorizontalAlignment="Left"
@@ -43,7 +43,7 @@
             <Setter Property="Background" Value="Transparent" />
         </Style>
         <Style Selector="^:focus-visible /template/ Border#Root">
-            <Setter Property="BorderBrush" Value="{DynamicResource TertiaryBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource SecondaryBrush}" />
             <Setter Property="BorderThickness" Value="2" />
             <Setter Property="Opacity" Value="1" />
         </Style>

@@ -2,9 +2,9 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <Style Selector="Button">
-        <Setter Property="Background" Value="{DynamicResource InputFocusBorderBrush}" />
+        <Setter Property="Background" Value="{DynamicResource InteractiveBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryForegroundBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource InputFocusBorderBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource InteractiveBrush}" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="CornerRadius" Value="{DynamicResource CornerRadiusSmall}" />
         <Setter Property="Padding" Value="16,10" />
@@ -19,30 +19,12 @@
     </Style>
 
     <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-        <Setter Property="Background" Value="{DynamicResource InputHoverBorderBrush}" />
+        <Setter Property="Background" Value="{DynamicResource InteractiveHoverBrush}" />
         <Setter Property="TextElement.Foreground" Value="{DynamicResource PrimaryForegroundBrush}" />
     </Style>
 
     <Style Selector="Button:pressed /template/ ContentPresenter#PART_ContentPresenter">
-        <Setter Property="Background" Value="{DynamicResource InputHoverBorderBrush}" />
-        <Setter Property="Opacity" Value="0.85" />
-    </Style>
-
-    <Style Selector="Button:disabled">
-        <Setter Property="Opacity" Value="0.4" />
-        <Setter Property="Cursor" Value="Arrow" />
-    </Style>
-
-    <Style Selector="Button.blue">
-        <Setter Property="Background" Value="{DynamicResource TertiaryBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource TertiaryBrush}" />
-        <Setter Property="Foreground" Value="{DynamicResource TertiaryForegroundBrush}" />
-    </Style>
-    <Style Selector="Button.blue:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-        <Setter Property="Background" Value="{DynamicResource TertiaryHoverBrush}" />
-    </Style>
-    <Style Selector="Button.blue:pressed /template/ ContentPresenter#PART_ContentPresenter">
-        <Setter Property="Background" Value="{DynamicResource TertiaryHoverBrush}" />
+        <Setter Property="Background" Value="{DynamicResource InteractiveHoverBrush}" />
         <Setter Property="Opacity" Value="0.85" />
     </Style>
 
@@ -66,19 +48,6 @@
     </Style>
     <Style Selector="Button.outline:pointerover">
         <Setter Property="Foreground" Value="{DynamicResource PrimaryForegroundBrush}" />
-    </Style>
-
-    <Style Selector="Button.outline-blue">
-        <Setter Property="Background" Value="Transparent" />
-        <Setter Property="BorderBrush" Value="{DynamicResource TertiaryBrush}" />
-        <Setter Property="BorderThickness" Value="2" />
-        <Setter Property="Foreground" Value="{DynamicResource TertiaryBrush}" />
-    </Style>
-    <Style Selector="Button.outline-blue:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-        <Setter Property="Background" Value="{DynamicResource TertiaryBrush}" />
-    </Style>
-    <Style Selector="Button.outline-blue:pointerover">
-        <Setter Property="Foreground" Value="{DynamicResource TertiaryForegroundBrush}" />
     </Style>
 
     <Style Selector="Button.ghost">
@@ -155,6 +124,15 @@
         <Setter Property="StrokeLineCap" Value="Round" />
         <Setter Property="StrokeThickness" Value="2" />
         <Setter Property="Width" Value="24" />
+    </Style>
+
+    <Style Selector="Button:disabled">
+        <Setter Property="Cursor" Value="Arrow" />
+        <Setter Property="Foreground" Value="{DynamicResource TextDisabledBrush}" />
+    </Style>
+    <Style Selector="Button:disabled /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource BorderLightBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderLightBrush}" />
     </Style>
 
 </Styles>

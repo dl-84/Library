@@ -16,7 +16,7 @@
     </Style>
 
     <Style Selector="Border.card-success">
-        <Setter Property="Background" Value="{DynamicResource SecondaryBrush}" />
+        <Setter Property="Background" Value="{DynamicResource SuccessBrush}" />
         <Setter Property="CornerRadius" Value="{DynamicResource CornerRadiusSmall}" />
         <Setter Property="Padding" Value="{DynamicResource PaddingCard}" />
     </Style>

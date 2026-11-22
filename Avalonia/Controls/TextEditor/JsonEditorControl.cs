@@ -45,7 +45,7 @@ public class JsonEditorControl : UserControl
         };
 
         _editor.Options.AllowScrollBelowDocument = false;
-        _editor.TextArea.Bind(TextArea.SelectionBrushProperty, new DynamicResourceExtension("TertiaryBrush"));
+        _editor.TextArea.Bind(TextArea.SelectionBrushProperty, new DynamicResourceExtension("InteractiveBrush"));
         _editor.TextArea.Bind(TextArea.SelectionForegroundProperty, new DynamicResourceExtension("TextWhiteBrush"));
 
         _editor.InstallTextMate(registryOptions).SetGrammar(registryOptions.GetScopeByLanguageId("json"));

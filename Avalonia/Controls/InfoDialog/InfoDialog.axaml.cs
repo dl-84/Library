@@ -103,7 +103,7 @@ public partial class InfoDialog : Window
         {
             IconType.Warning => "WarningBrush",
             IconType.Error => "ErrorBrush",
-            _ => "TertiaryBrush",
+            _ => "InteractiveBrush",
         };
 
         IconImage.Data = this.TryFindResource(iconKey, out object? resource) ? resource as Geometry : null;

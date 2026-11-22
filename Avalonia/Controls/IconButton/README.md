@@ -25,8 +25,7 @@ xmlns:iconButton="using:Controls.IconButton"
 ### 3. Control einsetzen
 
 ```xml
-<iconButton:IconButtonControl Classes="blue"
-                              Command="{Binding ConnectCommand}"
+<iconButton:IconButtonControl Command="{Binding ConnectCommand}"
                               Icon="{DynamicResource PlugOutlineIcon}"
                               Text="Verbinden" />
 

@@ -13,7 +13,7 @@
     </Style>
 
     <Style Selector="NumericUpDown:focus-within /template/ DataValidationErrors &gt; Border">
-        <Setter Property="BorderBrush" Value="{DynamicResource InputFocusBorderBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource InteractiveBrush}" />
     </Style>
 
     <Style Selector="NumericUpDown /template/ ButtonSpinner /template/ Button">

@@ -1,20 +1,12 @@
 ﻿<Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <Style Selector="Path.status-error, Path.status-success, Path.shot-source-receiver, Path.shot-source-manual, Path.shot-edited, Border.db-status-up-to-date Path, Border.db-status-update-available Path, Border.db-status-not-initialized Path">
+    <Style Selector="Border.db-status-up-to-date Path, Border.db-status-update-available Path, Border.db-status-not-initialized Path">
         <Setter Property="Fill" Value="Transparent" />
         <Setter Property="Stretch" Value="Uniform" />
         <Setter Property="StrokeJoin" Value="Round" />
         <Setter Property="StrokeLineCap" Value="Round" />
         <Setter Property="StrokeThickness" Value="1.5" />
-    </Style>
-
-    <Style Selector="Path.status-error">
-        <Setter Property="Stroke" Value="{DynamicResource ErrorBrush}" />
-    </Style>
-
-    <Style Selector="Path.status-success">
-        <Setter Property="Stroke" Value="{DynamicResource SuccessBrush}" />
     </Style>
 
     <Style Selector="Border.icon-action">
@@ -25,14 +17,14 @@
     <Style Selector="Border.icon-action Path">
         <Setter Property="Fill" Value="Transparent" />
         <Setter Property="Stretch" Value="Uniform" />
-        <Setter Property="Stroke" Value="{DynamicResource InputFocusBorderBrush}" />
+        <Setter Property="Stroke" Value="{DynamicResource InteractiveBrush}" />
         <Setter Property="StrokeJoin" Value="Round" />
         <Setter Property="StrokeLineCap" Value="Round" />
         <Setter Property="StrokeThickness" Value="1.5" />
     </Style>
 
     <Style Selector="Border.icon-action:pointerover Path">
-        <Setter Property="Stroke" Value="{DynamicResource InputHoverBorderBrush}" />
+        <Setter Property="Stroke" Value="{DynamicResource InteractiveHoverBrush}" />
     </Style>
 
     <Style Selector="Border.icon-action:disabled">
@@ -67,7 +59,7 @@
 
     <Style Selector="Border.icon-action.clear-icon Path,                      Border.icon-action.clear-icon:pointerover Path,                      Border.icon-action.search-clear-icon Path,                      Border.icon-action.search-clear-icon:pointerover Path">
         <Setter Property="Opacity" Value="0.5" />
-        <Setter Property="Stroke" Value="{DynamicResource TertiaryBrush}" />
+        <Setter Property="Stroke" Value="{DynamicResource InteractiveBrush}" />
     </Style>
 
     <Style Selector="Border.db-status-up-to-date Path">
@@ -77,16 +69,26 @@
 
     <Style Selector="Border.db-status-update-available Path">
         <Setter Property="Data" Value="{DynamicResource RefreshCwOutlineIcon}" />
-        <Setter Property="Stroke" Value="{DynamicResource TertiaryBrush}" />
+        <Setter Property="Stroke" Value="{DynamicResource InteractiveBrush}" />
     </Style>
 
     <Style Selector="Border.db-status-not-initialized Path">
         <Setter Property="Data" Value="{DynamicResource DatabaseZapOutlineIcon}" />
-        <Setter Property="Stroke" Value="{DynamicResource TertiaryBrush}" />
+        <Setter Property="Stroke" Value="{DynamicResource InteractiveBrush}" />
     </Style>
 
     <Style Selector="Border.db-status-update-available, Border.db-status-not-initialized">
         <Setter Property="Cursor" Value="Hand" />
+    </Style>
+
+    <Style Selector="Path.shot-source-receiver, Path.shot-source-manual, Path.shot-edited">
+        <Setter Property="Fill" Value="Transparent" />
+        <Setter Property="Height" Value="24" />
+        <Setter Property="Stretch" Value="None" />
+        <Setter Property="StrokeJoin" Value="Round" />
+        <Setter Property="StrokeLineCap" Value="Round" />
+        <Setter Property="StrokeThickness" Value="2" />
+        <Setter Property="Width" Value="24" />
     </Style>
 
     <Style Selector="Path.shot-source-receiver">
@@ -101,6 +103,6 @@
 
     <Style Selector="Path.shot-edited">
         <Setter Property="Data" Value="{DynamicResource AsteriskOutlineIcon}" />
-        <Setter Property="Stroke" Value="{DynamicResource TertiaryBrush}" />
+        <Setter Property="Stroke" Value="{DynamicResource InteractiveBrush}" />
     </Style>
 </Styles>

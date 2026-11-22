@@ -23,12 +23,12 @@
 
     <Border ClipToBounds="True"
             CornerRadius="{DynamicResource CornerRadiusMedium}">
-        <Grid Background="{DynamicResource AppBackgroundAltBrush}"
+        <Grid Background="{DynamicResource SurfaceBrush}"
               RowDefinitions="Auto,*">
 
             <Border Grid.Row="0"
-                    Background="{DynamicResource AppBackgroundAltBrush}"
-                    BorderBrush="{DynamicResource BorderMediumBrush}"
+                    Background="{DynamicResource SurfaceBrush}"
+                    BorderBrush="{DynamicResource BorderLightBrush}"
                     BorderThickness="0,0,0,1"
                     Padding="16,12">
                 <Grid ColumnDefinitions="*,Auto,Auto"

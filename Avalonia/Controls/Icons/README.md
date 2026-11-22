@@ -115,6 +115,6 @@ Die Geometrien selbst lesen keine Theme-Ressourcen. Der zugehörige `Border.icon
 
 | Key | Verwendung |
 |---|---|
-| `InputFocusBorderBrush` | Icon-Farbe im Normalzustand |
-| `InputHoverBorderBrush` | Icon-Farbe bei Hover |
+| `InteractiveBrush` | Icon-Farbe im Normalzustand |
+| `InteractiveHoverBrush` | Icon-Farbe bei Hover |
 | `TextDisabledBrush` | Icon-Farbe bei `:disabled` |

@@ -4,7 +4,7 @@
     <Style Selector="CheckBox">
         <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
         <Setter Property="FontFamily" Value="{DynamicResource FontBody}" />
-        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
     </Style>
@@ -16,22 +16,22 @@
     </Style>
 
     <Style Selector="CheckBox:pointerover /template/ Border#NormalRectangle">
-        <Setter Property="BorderBrush" Value="{DynamicResource TertiaryBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource InteractiveBrush}" />
     </Style>
 
     <Style Selector="CheckBox:checked /template/ Border#NormalRectangle">
-        <Setter Property="Background" Value="{DynamicResource TertiaryBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource TertiaryBrush}" />
+        <Setter Property="Background" Value="{DynamicResource InteractiveBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource InteractiveBrush}" />
     </Style>
 
     <Style Selector="CheckBox:checked:pointerover /template/ Border#NormalRectangle">
-        <Setter Property="Background" Value="{DynamicResource TertiaryHoverBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource TertiaryHoverBrush}" />
+        <Setter Property="Background" Value="{DynamicResource InteractiveHoverBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource InteractiveHoverBrush}" />
     </Style>
 
     <Style Selector="CheckBox:indeterminate /template/ Border#NormalRectangle">
-        <Setter Property="Background" Value="{DynamicResource TertiaryBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource TertiaryBrush}" />
+        <Setter Property="Background" Value="{DynamicResource InteractiveBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource InteractiveBrush}" />
     </Style>
 
     <Style Selector="CheckBox:disabled">

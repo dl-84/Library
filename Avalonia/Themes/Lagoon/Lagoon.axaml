@@ -25,6 +25,7 @@
     <StyleInclude Source="avares://Lagoon/Styles/Label.axaml" />
     <StyleInclude Source="avares://Lagoon/Styles/ListBox.axaml" />
     <StyleInclude Source="avares://Lagoon/Styles/Menu.axaml" />
+    <StyleInclude Source="avares://Lagoon/Styles/NavigationStatus.axaml" />
     <StyleInclude Source="avares://Lagoon/Styles/NumericUpDown.axaml" />
     <StyleInclude Source="avares://Lagoon/Styles/PathIcon.axaml" />
     <StyleInclude Source="avares://Lagoon/Styles/ProgressBar.axaml" />

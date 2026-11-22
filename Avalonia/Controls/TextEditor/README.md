@@ -15,21 +15,33 @@ Wrapper um AvaloniaEdit mit JSON-Syntax-Highlighting (TextMate, LightPlus-Theme)
 </ItemGroup>
 ```
 
-### 2. Namespace importieren
+### 2. AvaloniaEdit-Styles einbinden
+
+Pflicht in der `App.axaml` jeder App, die das Control verwendet. Ohne diese Zeile hat der `TextEditor` kein Template und bleibt leer — ohne Fehlermeldung.
+
+```xml
+<!-- App.axaml -->
+<Application.Styles>
+    <FluentTheme />
+    <StyleInclude Source="avares://AvaloniaEdit/Themes/Fluent/AvaloniaEdit.xaml" />
+</Application.Styles>
+```
+
+### 3. Namespace importieren
 
 ```xml
 <!-- YourView.axaml -->
 xmlns:editor="using:Controls.JsonEditor"
 ```
 
-### 3. Control einsetzen
+### 4. Control einsetzen
 
 ```xml
 <editor:JsonEditorControl Text="{Binding JsonContent}"
                           IsReadOnly="False" />
 ```
 
-### 4. Code-behind (optional)
+### 5. Code-behind (optional)
 
 ```csharp
 JsonEditorControl editor = new JsonEditorControl
