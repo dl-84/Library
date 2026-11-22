@@ -243,7 +243,7 @@ Fertige `SolidColorBrush`-Instanzen aus `Brushes.axaml`. Für `DynamicResource`-
 | `on-dark` | Text auf dunklem Hintergrund |
 | `hint-error` | Fehlerhinweis (12 px, Error) |
 | `hint-success` | Erfolgshinweis (12 px, Success) |
-| `table-header` | Tabellen-Spaltenheader (FontSizeSmall, Bold, Caps, TableHeader-Foreground) |
+| `table-header` | Tabellen-Spaltenheader (FontSizeSmall, SemiBold, TableHeader-Foreground) |
 | `table-link` | Klickbarer Link in Tabelle (Underline, Tertiary) |
 
 ### Button
