@@ -63,7 +63,7 @@ Rohe `Color`-Werte aus `Colors.axaml`. Direkt verwendbar als `{DynamicResource �
 |---|---|---|
 | `TextPrimaryColor` | `#333333` | Fließtext |
 | `TextSecondaryColor` | `#626262` | Sekundärer Text |
-| `TextMutedColor` | `#bbbbbb` | Dezenter Text, Captions |
+| `TextMutedColor` | `#677880` | Gedämpfter Text, Captions, Beschreibungen (4,6:1 auf Weiß) |
 | `TextDisabledColor` | `#7d8d93` | Deaktivierter Text, Icon und Button-Beschriftung |
 | `TextOnDarkColor` | `#f9f9f9` | Text auf dunklem Hintergrund |
 | `TextWhiteColor` | `#ffffff` | Reines Weiß |
@@ -252,7 +252,7 @@ Fertige `SolidColorBrush`-Instanzen aus `Brushes.axaml`. Für `DynamicResource`-
 |---|---|
 | *(keine)* | Standard-Button (Interactive/Petrol) |
 | `green` | Sekundär/Grün-Button |
-| `outline` | Umrandeter Button (Primary) |
+| `outline` | Umrandeter Button (Interactive/Petrol), Hover gefüllt |
 | `ghost` | Transparenter Button mit Hover |
 | `danger` | Roter Gefahren-Button |
 | `small` | Schmalere Breite (120 px) |
@@ -270,6 +270,17 @@ Statusblock unten in der Sidebar: Bezeichnung, Detailzeile und Status-Punkt. Gef
 | `TextBlock.navigation-status-label` | Bezeichnung (FontSizeSmall) |
 | `TextBlock.navigation-status-detail` | Detail (FontSizeCaption, tabellarische Ziffern, abgeschnitten mit …) |
 | `Ellipse.navigation-status-dot` | Status-Punkt 10 px, gefüllt; mit `.disconnected` als Ring |
+
+### Einstellungszeile (`Styles/SettingsRow.axaml`)
+
+Zeile für Einstellungsseiten: Bezeichnung links, Bedienelement rechts (Spalten `*,Auto` lokal setzen).
+
+| Klasse | Beschreibung |
+|---|---|
+| `Border.settings-row-divider` | Trennlinie zwischen Zeilen (nicht nach der letzten), 16 px Abstand oben/unten |
+| `Grid.settings-row` | Zeile, oben ausgerichtet, 16 px Spaltenabstand |
+| `TextBlock.settings-row-label` | Bezeichnung (Body, Primary) |
+| `TextBlock.settings-row-description` | Optionale Beschreibung unter der Bezeichnung (FontSizeSmall, TextMuted) — nur verwenden, wenn sie etwas hinzufügt |
 
 ### Border
 

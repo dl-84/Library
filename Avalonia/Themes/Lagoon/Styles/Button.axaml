@@ -39,12 +39,12 @@
 
     <Style Selector="Button.outline">
         <Setter Property="Background" Value="Transparent" />
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource InteractiveBrush}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource InteractiveBrush}" />
     </Style>
     <Style Selector="Button.outline:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-        <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="Background" Value="{DynamicResource InteractiveBrush}" />
     </Style>
     <Style Selector="Button.outline:pointerover">
         <Setter Property="Foreground" Value="{DynamicResource PrimaryForegroundBrush}" />

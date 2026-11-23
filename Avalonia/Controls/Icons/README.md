@@ -100,6 +100,7 @@ Ohne die `icon-action`-Klasse (aus dem Lagoon-Theme) hat der `Path` keinen `Stro
 | `SquareOutlineIcon` | [`square`](https://lucide.dev/icons/square) |
 | `TargetOutlineIcon` | [`target`](https://lucide.dev/icons/target) |
 | `TrashOutlineIcon` | [`trash-2`](https://lucide.dev/icons/trash-2) |
+| `TriangleAlertOutlineIcon` | [`triangle-alert`](https://lucide.dev/icons/triangle-alert) |
 | `UnplugOutlineIcon` | [`unplug`](https://lucide.dev/icons/unplug) |
 | `UserOutlineIcon` | [`user`](https://lucide.dev/icons/user) |
 | `UsersOutlineIcon` | [`users`](https://lucide.dev/icons/users) |

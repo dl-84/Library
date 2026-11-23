@@ -31,6 +31,7 @@
     <StyleInclude Source="avares://Lagoon/Styles/ProgressBar.axaml" />
     <StyleInclude Source="avares://Lagoon/Styles/RadioButton.axaml" />
     <StyleInclude Source="avares://Lagoon/Styles/ScrollBar.axaml" />
+    <StyleInclude Source="avares://Lagoon/Styles/SettingsRow.axaml" />
     <StyleInclude Source="avares://Lagoon/Styles/Slider.axaml" />
     <StyleInclude Source="avares://Lagoon/Styles/StackPanel.axaml" />
     <StyleInclude Source="avares://Lagoon/Styles/SplitView.axaml" />

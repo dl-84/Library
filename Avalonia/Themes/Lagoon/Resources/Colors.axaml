@@ -18,7 +18,7 @@
 
     <Color x:Key="TextPrimaryColor">#FF333333</Color>
     <Color x:Key="TextSecondaryColor">#FF626262</Color>
-    <Color x:Key="TextMutedColor">#FFbbbbbb</Color>
+    <Color x:Key="TextMutedColor">#FF677880</Color>
     <Color x:Key="TextDisabledColor">#FF7d8d93</Color>
     <Color x:Key="TextOnDarkColor">#FFf9f9f9</Color>
     <Color x:Key="TextWhiteColor">#FFFFFFFF</Color>
