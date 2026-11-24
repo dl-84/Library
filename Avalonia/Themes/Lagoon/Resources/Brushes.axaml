@@ -131,4 +131,41 @@
     <SolidColorBrush x:Key="ComboBoxDropDownBorderBrush"
                      Color="{DynamicResource BorderLightColor}" />
 
+    <SolidColorBrush x:Key="ToggleSwitchFillOff"
+                     Color="{DynamicResource BackgroundWhiteColor}" />
+    <SolidColorBrush x:Key="ToggleSwitchFillOffPointerOver"
+                     Color="{DynamicResource BackgroundWhiteColor}" />
+    <SolidColorBrush x:Key="ToggleSwitchFillOffPressed"
+                     Color="{DynamicResource BackgroundWhiteColor}" />
+    <SolidColorBrush x:Key="ToggleSwitchStrokeOff"
+                     Color="{DynamicResource BorderInputColor}" />
+    <SolidColorBrush x:Key="ToggleSwitchStrokeOffPointerOver"
+                     Color="{DynamicResource InteractiveColor}" />
+    <SolidColorBrush x:Key="ToggleSwitchStrokeOffPressed"
+                     Color="{DynamicResource InteractiveColor}" />
+    <SolidColorBrush x:Key="ToggleSwitchKnobFillOff"
+                     Color="{DynamicResource BorderInputColor}" />
+    <SolidColorBrush x:Key="ToggleSwitchKnobFillOffPointerOver"
+                     Color="{DynamicResource InteractiveColor}" />
+    <SolidColorBrush x:Key="ToggleSwitchKnobFillOffPressed"
+                     Color="{DynamicResource InteractiveColor}" />
+    <SolidColorBrush x:Key="ToggleSwitchFillOn"
+                     Color="{DynamicResource InteractiveColor}" />
+    <SolidColorBrush x:Key="ToggleSwitchFillOnPointerOver"
+                     Color="{DynamicResource InteractiveDarkColor}" />
+    <SolidColorBrush x:Key="ToggleSwitchFillOnPressed"
+                     Color="{DynamicResource InteractiveDarkColor}" />
+    <SolidColorBrush x:Key="ToggleSwitchStrokeOn"
+                     Color="{DynamicResource InteractiveColor}" />
+    <SolidColorBrush x:Key="ToggleSwitchStrokeOnPointerOver"
+                     Color="{DynamicResource InteractiveDarkColor}" />
+    <SolidColorBrush x:Key="ToggleSwitchStrokeOnPressed"
+                     Color="{DynamicResource InteractiveDarkColor}" />
+    <SolidColorBrush x:Key="ToggleSwitchKnobFillOn"
+                     Color="{DynamicResource BackgroundWhiteColor}" />
+    <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPointerOver"
+                     Color="{DynamicResource BackgroundWhiteColor}" />
+    <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPressed"
+                     Color="{DynamicResource BackgroundWhiteColor}" />
+
 </ResourceDictionary>
