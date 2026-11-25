@@ -23,6 +23,12 @@ Regeln:
 
 Andere Icon-Sets (z.B. Font Awesome) werden nicht verwendet.
 
+### Lizenz
+
+Die offizielle Lucide-Lizenz liegt als `LICENSE` im Projekt (ISC, plus MIT für die aus Feather übernommenen Icons) und ist als Ressource eingebettet. Apps zeigen sie über `Icons.LicenseContent`, `Icons.LicenseType` und `Icons.LucideVersion` auf ihrer Lizenzseite an.
+
+Beim Wechsel auf eine neue Lucide-Version: `LICENSE` von `https://unpkg.com/lucide-static@<version>/LICENSE` neu holen und `LucideVersion` in `Icons.cs` sowie die Version oben anpassen.
+
 ---
 
 ## Einbinden
