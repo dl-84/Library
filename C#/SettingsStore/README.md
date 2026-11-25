@@ -34,8 +34,9 @@ Union aus `TSettings` (gültige Einstellungen) oder `List<SettingsError>` (alle 
 ```
 
 ```csharp
-using Settings;
-using Settings.Types;
+using SettingsStore;
+using SettingsStore.Services;
+using SettingsStore.Types;
 ```
 
 ---

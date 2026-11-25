@@ -1,7 +1,7 @@
 using System;
 using System.IO;
 
-namespace Settings.Services;
+namespace SettingsStore.Services;
 
 public static class PathService
 {

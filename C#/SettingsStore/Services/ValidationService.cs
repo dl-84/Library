@@ -5,9 +5,9 @@ using System.Linq;
 using System.Reflection;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using Settings.Types;
+using SettingsStore.Types;
 
-namespace Settings.Services;
+namespace SettingsStore.Services;
 
 public static class ValidationService
 {

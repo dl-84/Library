@@ -2,11 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text.Json;
-using Settings;
-using Settings.Services;
-using Settings.Types;
+using SettingsStore;
+using SettingsStore.Services;
+using SettingsStore.Types;
 
-namespace Settings;
+namespace SettingsStore;
 
 public class SettingsStore<TSettings> : ISettingsStore<TSettings>
     where TSettings : class, new()

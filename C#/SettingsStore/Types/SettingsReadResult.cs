@@ -1,3 +1,3 @@
-namespace Settings.Types;
+namespace SettingsStore.Types;
 
 public union SettingsReadResult(string, SettingsError);

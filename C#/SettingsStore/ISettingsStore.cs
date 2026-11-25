@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using Settings.Types;
+using SettingsStore.Types;
 
-namespace Settings;
+namespace SettingsStore;
 
 public interface ISettingsStore<out TSettings>
 {
