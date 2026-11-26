@@ -22,6 +22,7 @@
     <StyleInclude Source="avares://Lagoon/Styles/ComboBox.axaml" />
     <StyleInclude Source="avares://Lagoon/Styles/DataGrid.axaml" />
     <StyleInclude Source="avares://Lagoon/Styles/Expander.axaml" />
+    <StyleInclude Source="avares://Lagoon/Styles/Grid.axaml" />
     <StyleInclude Source="avares://Lagoon/Styles/Label.axaml" />
     <StyleInclude Source="avares://Lagoon/Styles/ListBox.axaml" />
     <StyleInclude Source="avares://Lagoon/Styles/Menu.axaml" />
