@@ -27,14 +27,14 @@ public class JsonEditorControl : UserControl
         defaultBindingMode: BindingMode.TwoWay
     );
 
+    private static readonly RegistryOptions TextMateRegistryOptions = new(ThemeName.LightPlus);
+
     private readonly TextEditor _editor;
 
     private bool _updating;
 
     public JsonEditorControl()
     {
-        RegistryOptions registryOptions = new RegistryOptions(ThemeName.LightPlus);
-
         _editor = new TextEditor
         {
             Background = Avalonia.Media.Brushes.Transparent,
@@ -48,7 +48,9 @@ public class JsonEditorControl : UserControl
         _editor.TextArea.Bind(TextArea.SelectionBrushProperty, new DynamicResourceExtension("InteractiveBrush"));
         _editor.TextArea.Bind(TextArea.SelectionForegroundProperty, new DynamicResourceExtension("TextWhiteBrush"));
 
-        _editor.InstallTextMate(registryOptions).SetGrammar(registryOptions.GetScopeByLanguageId("json"));
+        _editor
+            .InstallTextMate(TextMateRegistryOptions)
+            .SetGrammar(TextMateRegistryOptions.GetScopeByLanguageId("json"));
         _editor.Document.TextChanged += OnEditorTextChanged;
 
         Content = _editor;
