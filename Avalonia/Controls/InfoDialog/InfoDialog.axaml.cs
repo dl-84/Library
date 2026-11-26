@@ -1,13 +1,14 @@
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Shapes;
 using Avalonia.Input;
 using Avalonia.Input.Platform;
-using Avalonia.Media;
 using Controls.InfoDialog.Enum;
 
 namespace Controls.InfoDialog;
 
+/// <inheritdoc/>
 public partial class InfoDialog : Window
 {
     public static readonly StyledProperty<string?> DialogTitleProperty = AvaloniaProperty.Register<InfoDialog, string?>(
@@ -67,17 +68,6 @@ public partial class InfoDialog : Window
         }
     }
 
-    private static IBrush? GetThemeBrush(string key)
-    {
-        if (Application.Current is null)
-        {
-            return null;
-        }
-
-        Application.Current.TryGetResource(key, Application.Current.ActualThemeVariant, out object? resource);
-        return resource as IBrush;
-    }
-
     private void OnCloseClicked(object? sender, PointerPressedEventArgs e)
     {
         Close();
@@ -106,7 +96,7 @@ public partial class InfoDialog : Window
             _ => "InteractiveBrush",
         };
 
-        IconImage.Data = this.TryFindResource(iconKey, out object? resource) ? resource as Geometry : null;
-        IconImage.Stroke = GetThemeBrush(brushKey);
+        IconImage.Bind(Path.DataProperty, IconImage.GetResourceObservable(iconKey));
+        IconImage.Bind(Shape.StrokeProperty, IconImage.GetResourceObservable(brushKey));
     }
 }
