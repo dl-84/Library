@@ -1,7 +1,7 @@
 ﻿<Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <Style Selector="Border.db-status-up-to-date Path, Border.db-status-update-available Path, Border.db-status-not-initialized Path">
+    <Style Selector="Border.db-status-up-to-date Path, Border.db-status-update-available Path, Border.db-status-not-initialized Path, Border.db-status-unreachable Path">
         <Setter Property="Fill" Value="Transparent" />
         <Setter Property="Stretch" Value="Uniform" />
         <Setter Property="StrokeJoin" Value="Round" />
@@ -75,6 +75,11 @@
     <Style Selector="Border.db-status-not-initialized Path">
         <Setter Property="Data" Value="{DynamicResource DatabaseZapOutlineIcon}" />
         <Setter Property="Stroke" Value="{DynamicResource InteractiveBrush}" />
+    </Style>
+
+    <Style Selector="Border.db-status-unreachable Path">
+        <Setter Property="Data" Value="{DynamicResource UnplugOutlineIcon}" />
+        <Setter Property="Stroke" Value="{DynamicResource WarningBrush}" />
     </Style>
 
     <Style Selector="Border.db-status-update-available, Border.db-status-not-initialized">
