@@ -21,7 +21,7 @@
             </ControlTemplate>
         </Setter>
         <Style Selector="^:pointerover /template/ Border#Root">
-            <Setter Property="Background" Value="#1AFFFFFF" />
+            <Setter Property="Background" Value="{DynamicResource NavigationHoverBrush}" />
             <Setter Property="Opacity" Value="0.9" />
         </Style>
         <Style Selector="^:pointerover /template/ ContentPresenter">

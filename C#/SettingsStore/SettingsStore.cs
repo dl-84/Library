@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text.Json;
-using SettingsStore;
 using SettingsStore.Services;
 using SettingsStore.Types;
 
@@ -85,10 +84,7 @@ public class SettingsStore<TSettings> : ISettingsStore<TSettings>
 
     public void SaveRaw(string content)
     {
-        if (!Directory.Exists(PathService.AppDataBase))
-        {
-            Directory.CreateDirectory(PathService.AppDataBase);
-        }
+        Directory.CreateDirectory(PathService.AppDataBase);
 
         File.WriteAllText(PathService.SettingsFile, content);
     }

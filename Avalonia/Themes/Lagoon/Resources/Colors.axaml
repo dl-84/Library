@@ -9,6 +9,7 @@
     <Color x:Key="InteractiveColor">#FF1b4f5f</Color>
     <Color x:Key="InteractiveDarkColor">#FF143f4c</Color>
     <Color x:Key="NavigationDividerColor">#FF153b48</Color>
+    <Color x:Key="NavigationHoverColor">#1AFFFFFF</Color>
     <Color x:Key="NavigationStatusErrorColor">#FFe06666</Color>
     <Color x:Key="NavigationTextMutedColor">#FF899ca2</Color>
     <Color x:Key="NavigationTextSecondaryColor">#FFafbbbf</Color>

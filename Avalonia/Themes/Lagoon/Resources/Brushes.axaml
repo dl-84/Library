@@ -72,6 +72,8 @@
                      Color="{DynamicResource NavigationActiveColor}" />
     <SolidColorBrush x:Key="NavigationDividerBrush"
                      Color="{DynamicResource NavigationDividerColor}" />
+    <SolidColorBrush x:Key="NavigationHoverBrush"
+                     Color="{DynamicResource NavigationHoverColor}" />
     <SolidColorBrush x:Key="NavigationTextMutedBrush"
                      Color="{DynamicResource NavigationTextMutedColor}" />
     <SolidColorBrush x:Key="NavigationTextSecondaryBrush"

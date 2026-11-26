@@ -51,6 +51,7 @@ Rohe `Color`-Werte aus `Colors.axaml`. Direkt verwendbar als `{DynamicResource �
 | `InteractiveDarkColor` | `#143f4c` | Hover-Variante von Interactive |
 | `NavigationActiveColor` | `#1a404c` | Hintergrund des aktiven Navigations-Eintrags |
 | `NavigationDividerColor` | `#153b48` | Trennlinie in der Navigation |
+| `NavigationHoverColor` | `#1AFFFFFF` | Hover-Hintergrund eines Navigations-Eintrags (10 % Weiß) |
 | `NavigationStatusErrorColor` | `#e06666` | Fehler-Status auf dunkler Navigation (hellerer Rotton für Kontrast) |
 | `NavigationTextMutedColor` | `#899ca2` | Abschnittsüberschriften und Status-Details in der Navigation |
 | `NavigationTextSecondaryColor` | `#afbbbf` | Status-Bezeichnungen in der Navigation |
@@ -174,6 +175,7 @@ Fertige `SolidColorBrush`-Instanzen aus `Brushes.axaml`. Für `DynamicResource`-
 | `NavigationForegroundBrush` | Navigations-Text |
 | `NavigationActiveBrush` | Aktiver Navigations-Eintrag |
 | `NavigationDividerBrush` | Trennlinie in der Navigation (`Border.navigation-divider`) |
+| `NavigationHoverBrush` | Hover-Zustand eines Navigations-Eintrags |
 | `NavigationStatusErrorBrush` | Ring des getrennten Status-Punkts (`Ellipse.navigation-status-dot.disconnected`) |
 | `NavigationStatusSuccessBrush` | Gefüllter Status-Punkt (`Ellipse.navigation-status-dot`, Secondary) |
 | `NavigationTextMutedBrush` | Abschnittsüberschriften und Status-Details |
