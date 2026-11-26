@@ -13,8 +13,6 @@
     <Color x:Key="NavigationTextMutedColor">#FF899ca2</Color>
     <Color x:Key="NavigationTextSecondaryColor">#FFafbbbf</Color>
     <Color x:Key="NavigationActiveColor">#FF1a404c</Color>
-    <Color x:Key="IconActionColor">#FF8bba30</Color>
-    <Color x:Key="IconActionHoverColor">#FF6f9526</Color>
 
     <Color x:Key="TextPrimaryColor">#FF333333</Color>
     <Color x:Key="TextSecondaryColor">#FF626262</Color>
@@ -26,17 +24,14 @@
 
     <Color x:Key="BackgroundWhiteColor">#FFFFFFFF</Color>
     <Color x:Key="BackgroundLightColor">#FFeef1f2</Color>
-    <Color x:Key="BackgroundSubtleColor">#FFf6f8f9</Color>
     <Color x:Key="BackgroundMutedColor">#FFf0f4f5</Color>
     <Color x:Key="SuccessColor">#FF5f8020</Color>
     <Color x:Key="WarningColor">#FF8a6a08</Color>
     <Color x:Key="ErrorColor">#FFc23b3b</Color>
-    <Color x:Key="ErrorHoverColor">#FF7c1c12</Color>
 
     <Color x:Key="BorderLightColor">#FFe1e6e8</Color>
     <Color x:Key="BorderInputColor">#FF84979d</Color>
     <Color x:Key="BorderMediumColor">#FFcccccc</Color>
-    <Color x:Key="BorderDarkColor">#FF012a38</Color>
     <Color x:Key="BorderTableColor">#FFd7dee1</Color>
 
     <Color x:Key="OverlayColor">#99000000</Color>

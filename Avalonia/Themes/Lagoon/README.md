@@ -54,8 +54,6 @@ Rohe `Color`-Werte aus `Colors.axaml`. Direkt verwendbar als `{DynamicResource �
 | `NavigationStatusErrorColor` | `#e06666` | Fehler-Status auf dunkler Navigation (hellerer Rotton für Kontrast) |
 | `NavigationTextMutedColor` | `#899ca2` | Abschnittsüberschriften und Status-Details in der Navigation |
 | `NavigationTextSecondaryColor` | `#afbbbf` | Status-Bezeichnungen in der Navigation |
-| `IconActionColor` | `#8db92e` | Icon-Button (Ruhezustand) |
-| `IconActionHoverColor` | `#769c24` | Icon-Button (Hover) |
 
 ### Text
 
@@ -75,7 +73,6 @@ Rohe `Color`-Werte aus `Colors.axaml`. Direkt verwendbar als `{DynamicResource �
 |---|---|---|
 | `BackgroundWhiteColor` | `#ffffff` | Reiner weißer Hintergrund |
 | `BackgroundLightColor` | `#eef1f2` | Heller App-Hintergrund |
-| `BackgroundSubtleColor` | `#f6f8f9` | Sehr subtiler Hintergrund |
 | `BackgroundMutedColor` | `#f0f4f5` | Gedämpfter Hintergrund, Hover von Listen/Tabellen |
 
 ### Semantisch
@@ -93,7 +90,6 @@ Rohe `Color`-Werte aus `Colors.axaml`. Direkt verwendbar als `{DynamicResource �
 | `BorderLightColor` | `#e1e6e8` | Heller Rahmen |
 | `BorderInputColor` | `#84979d` | Rahmen von Eingabefeldern im Ruhezustand (3:1 auf Weiß) |
 | `BorderMediumColor` | `#cccccc` | Mittlerer Rahmen |
-| `BorderDarkColor` | `#012a38` | Dunkler Rahmen (= Primary) |
 | `BorderTableColor` | `#d7dee1` | Trennlinie unter Tabellen-Header |
 
 ### Sonstige
@@ -121,7 +117,6 @@ Fertige `SolidColorBrush`-Instanzen aus `Brushes.axaml`. Für `DynamicResource`-
 | Key | Bedeutung |
 |---|---|
 | `SurfaceBrush` | Card- und Panel-Hintergrund (weiß) |
-| `SurfaceSubtleBrush` | Subtiler Surface-Hintergrund |
 
 ### Primär
 
@@ -152,13 +147,6 @@ Fertige `SolidColorBrush`-Instanzen aus `Brushes.axaml`. Für `DynamicResource`-
 | `TextNearBlackBrush` | Nahezu Schwarz |
 | `TableHeaderTextBrush` | Tabellen-Spaltenheader-Text |
 
-### Links
-
-| Key | Bedeutung |
-|---|---|
-| `LinkBrush` | Link-Farbe (Secondary/Grün) |
-| `LinkHoverBrush` | Link Hover-Farbe (Interactive) |
-
 ### Eingabefelder
 
 | Key | Bedeutung |
@@ -176,7 +164,6 @@ Fertige `SolidColorBrush`-Instanzen aus `Brushes.axaml`. Für `DynamicResource`-
 |---|---|
 | `BorderLightBrush` | Heller Trennrahmen |
 | `BorderMediumBrush` | Mittlerer Rahmen |
-| `BorderBrandBrush` | Marken-Rahmen (Primary) |
 | `BorderTableBrush` | Trennlinie unter Tabellen-Header |
 
 ### Navigation
@@ -191,24 +178,6 @@ Fertige `SolidColorBrush`-Instanzen aus `Brushes.axaml`. Für `DynamicResource`-
 | `NavigationStatusSuccessBrush` | Gefüllter Status-Punkt (`Ellipse.navigation-status-dot`, Secondary) |
 | `NavigationTextMutedBrush` | Abschnittsüberschriften und Status-Details |
 | `NavigationTextSecondaryBrush` | Status-Bezeichnungen |
-| `NavigationHoverBrush` | Hover-Zustand Navigation |
-| `NavigationActiveTextBrush` | Text im aktiven Eintrag |
-
-### Icons
-
-| Key | Bedeutung |
-|---|---|
-| `IconActionBrush` | Icon-Button (Ruhezustand) |
-| `IconActionHoverBrush` | Icon-Button (Hover) |
-
-### Footer
-
-| Key | Bedeutung |
-|---|---|
-| `FooterBackgroundBrush` | Footer-Hintergrund |
-| `FooterForegroundBrush` | Footer-Text |
-| `FooterLinkBrush` | Footer-Link |
-| `FooterLinkHoverBrush` | Footer-Link Hover |
 
 ### Semantisch
 

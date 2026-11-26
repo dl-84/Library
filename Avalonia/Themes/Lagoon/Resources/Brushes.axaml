@@ -10,8 +10,6 @@
 
     <SolidColorBrush x:Key="SurfaceBrush"
                      Color="{DynamicResource BackgroundWhiteColor}" />
-    <SolidColorBrush x:Key="SurfaceSubtleBrush"
-                     Color="{DynamicResource BackgroundSubtleColor}" />
 
     <SolidColorBrush x:Key="PrimaryBrush"
                      Color="{DynamicResource PrimaryDarkColor}" />
@@ -49,10 +47,6 @@
     <SolidColorBrush x:Key="TableHeaderTextBrush"
                      Color="{DynamicResource TableHeaderTextColor}" />
 
-    <SolidColorBrush x:Key="LinkBrush"
-                     Color="{DynamicResource SecondaryColor}" />
-    <SolidColorBrush x:Key="LinkHoverBrush"
-                     Color="{DynamicResource InteractiveColor}" />
 
     <SolidColorBrush x:Key="InputBackgroundBrush"
                      Color="{DynamicResource BackgroundWhiteColor}" />
@@ -67,8 +61,6 @@
                      Color="{DynamicResource BorderLightColor}" />
     <SolidColorBrush x:Key="BorderMediumBrush"
                      Color="{DynamicResource BorderMediumColor}" />
-    <SolidColorBrush x:Key="BorderBrandBrush"
-                     Color="{DynamicResource PrimaryDarkColor}" />
     <SolidColorBrush x:Key="BorderTableBrush"
                      Color="{DynamicResource BorderTableColor}" />
 
@@ -88,24 +80,8 @@
                      Color="{DynamicResource NavigationStatusErrorColor}" />
     <SolidColorBrush x:Key="NavigationStatusSuccessBrush"
                      Color="{DynamicResource SecondaryColor}" />
-    <SolidColorBrush x:Key="NavigationHoverBrush"
-                     Color="{DynamicResource BackgroundMutedColor}" />
-    <SolidColorBrush x:Key="NavigationActiveTextBrush"
-                     Color="{DynamicResource TextWhiteColor}" />
 
-    <SolidColorBrush x:Key="IconActionBrush"
-                     Color="{DynamicResource IconActionColor}" />
-    <SolidColorBrush x:Key="IconActionHoverBrush"
-                     Color="{DynamicResource IconActionHoverColor}" />
 
-    <SolidColorBrush x:Key="FooterBackgroundBrush"
-                     Color="{DynamicResource PrimaryDarkColor}" />
-    <SolidColorBrush x:Key="FooterForegroundBrush"
-                     Color="{DynamicResource TextOnDarkColor}" />
-    <SolidColorBrush x:Key="FooterLinkBrush"
-                     Color="{DynamicResource TextOnDarkColor}" />
-    <SolidColorBrush x:Key="FooterLinkHoverBrush"
-                     Color="{DynamicResource InteractiveDarkColor}" />
 
     <SolidColorBrush x:Key="SuccessBrush"
                      Color="{DynamicResource SuccessColor}" />
@@ -113,8 +89,6 @@
                      Color="{DynamicResource WarningColor}" />
     <SolidColorBrush x:Key="ErrorBrush"
                      Color="{DynamicResource ErrorColor}" />
-    <SolidColorBrush x:Key="ErrorHoverBrush"
-                     Color="{DynamicResource ErrorHoverColor}" />
 
     <SolidColorBrush x:Key="OverlayBrush"
                      Color="{DynamicResource OverlayColor}" />
