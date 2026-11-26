@@ -42,10 +42,7 @@ public class JsonEditorControl : UserControl
             FontSize = 15,
             ShowLineNumbers = true,
             WordWrap = false,
-            Options =
-            {
-                AllowScrollBelowDocument = false,
-            },
+            Options = { AllowScrollBelowDocument = false },
         };
 
         _editor.TextArea.Bind(TextArea.SelectionBrushProperty, new DynamicResourceExtension("InteractiveBrush"));
