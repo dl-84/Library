@@ -1,6 +1,6 @@
 # LicenseView — Avalonia Lizenzansicht
 
-Control zur Anzeige von Anwendungs- und NuGet-Paketlizenzen in zwei Reitern (z.B. „Anwendung" und „Lizenzen"). Jedes Paket ist eine Zeile im Stil der Einstellungsseiten: links Name und Copyright, rechts Version, Lizenztyp und Link. Klick auf einen Lizenztyp ohne URL löst das Event `LicenseContentRequested` aus, um den Lizenztext anderweitig anzuzeigen.
+Control zur Anzeige von Anwendungs- und NuGet-Paketlizenzen in zwei Reitern (z.B. „Anwendung" und „Drittanbieter"). Jedes Paket ist eine Zeile im Stil der Einstellungsseiten: links Name und Copyright, rechts Version, Lizenztyp und Link. Klick auf einen Lizenztyp ohne URL löst das Event `LicenseContentRequested` aus, um den Lizenztext anderweitig anzuzeigen.
 
 Farben kommen automatisch aus dem Theme via `DynamicResource` — keine Brush-Properties nötig.
 
@@ -51,7 +51,7 @@ private void OnLicenseContentRequested(object? sender, string content)
 |---|---|---|
 | `ApplicationHeader` | `string?` | Text des ersten Reiters (z.B. „Anwendung") |
 | `ApplicationItems` | `IEnumerable<PackageModel>?` | Pakete der Anwendung selbst |
-| `ThirdPartyHeader` | `string?` | Text des zweiten Reiters (z.B. „Lizenzen") |
+| `ThirdPartyHeader` | `string?` | Text des zweiten Reiters (z.B. „Drittanbieter") |
 | `ThirdPartyItems` | `IEnumerable<PackageModel>?` | Drittanbieter-Pakete |
 
 ---
