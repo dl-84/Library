@@ -52,4 +52,14 @@ public partial class CounterCardControl : UserControl
         get => GetValue(ValueProperty);
         set => SetValue(ValueProperty, value);
     }
+
+    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    {
+        base.OnPropertyChanged(change);
+
+        if (change.Property == IsDangerProperty || change.Property == ValueProperty)
+        {
+            PseudoClasses.Set(":alert", IsDanger && Value > 0);
+        }
+    }
 }

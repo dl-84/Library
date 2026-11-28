@@ -1,6 +1,6 @@
 # CounterCard — Avalonia Zähler-Kachel
 
-Card mit Icon, Label und Zahlenwert, z.B. für Zähler-Übersichten. Optional in Fehler-Darstellung (Label rot).
+Card mit Icon, Label und Zahlenwert, z.B. für Zähler-Übersichten. Optional als Fehlerzähler: ab einem Wert > 0 Label rot und Warnsymbol statt Info-Symbol.
 
 Farben kommen automatisch aus dem Theme via `DynamicResource` — keine Brush-Properties nötig.
 
@@ -43,4 +43,4 @@ xmlns:sc="using:Controls.CounterCard"
 |---|---|---|
 | `Label` | `string?` | Beschriftungstext links |
 | `Value` | `int` | Anzuzeigender Zählerwert rechts |
-| `IsDanger` | `bool` | Label rot einfärben (Default: `false`) |
+| `IsDanger` | `bool` | Fehlerzähler: bei Wert > 0 Label rot und Warnsymbol (Default: `false`) |

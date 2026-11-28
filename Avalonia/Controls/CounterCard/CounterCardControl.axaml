@@ -14,7 +14,15 @@
     </UserControl.Resources>
 
     <UserControl.Styles>
-        <Style Selector="TextBlock.danger">
+        <Style Selector="Path.counter-icon">
+            <Setter Property="Data" Value="{DynamicResource InfoOutlineIcon}" />
+            <Setter Property="Stroke" Value="{DynamicResource InteractiveBrush}" />
+        </Style>
+        <Style Selector="local|CounterCardControl:alert Path.counter-icon">
+            <Setter Property="Data" Value="{DynamicResource AlertOutlineIcon}" />
+            <Setter Property="Stroke" Value="{DynamicResource ErrorBrush}" />
+        </Style>
+        <Style Selector="local|CounterCardControl:alert TextBlock.label">
             <Setter Property="Foreground" Value="{DynamicResource ErrorBrush}" />
         </Style>
     </UserControl.Styles>
@@ -24,11 +32,10 @@
             <StackPanel Grid.Column="0"
                         Orientation="Horizontal"
                         Spacing="{DynamicResource SpacingSmall}">
-                <Path Data="{DynamicResource InfoOutlineIcon}"
+                <Path Classes="counter-icon"
                       Fill="Transparent"
                       Height="18"
                       Stretch="Uniform"
-                      Stroke="{DynamicResource InteractiveBrush}"
                       StrokeJoin="Round"
                       StrokeLineCap="Round"
                       StrokeThickness="1.5"
@@ -36,7 +43,6 @@
                       VerticalAlignment="Center"
                       Width="18" />
                 <TextBlock Classes="label"
-                           Classes.danger="{Binding #Root.IsDanger}"
                            FontWeight="Normal"
                            Text="{Binding #Root.Label}"
                            TextWrapping="NoWrap"
