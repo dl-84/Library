@@ -42,6 +42,10 @@
         <Setter Property="Padding" Value="0" />
     </Style>
 
+    <Style Selector="ListBox.nav:disabled">
+        <Setter Property="Opacity" Value="0.5" />
+    </Style>
+
     <Style Selector="ListBox.nav ListBoxItem TextBlock">
         <Setter Property="Foreground" Value="{DynamicResource TextWhiteBrush}" />
     </Style>
