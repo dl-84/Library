@@ -66,6 +66,11 @@ public partial class InfoDialog : Window
         {
             UpdateIcon();
         }
+
+        if (change.Property == IconTypeProperty || change.Property == MessageProperty)
+        {
+            CopyButton.IsVisible = IconType != IconType.Info && !string.IsNullOrEmpty(Message);
+        }
     }
 
     private void OnCloseClicked(object? sender, PointerPressedEventArgs e)

@@ -1,6 +1,5 @@
 ﻿<Window x:Class="Controls.InfoDialog.InfoDialog"
         xmlns="https://github.com/avaloniaui"
-        xmlns:converters="using:Avalonia.Data.Converters"
         xmlns:local="using:Controls.InfoDialog"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:DataType="local:InfoDialog"
@@ -37,11 +36,12 @@
                                Classes="h4"
                                Text="{Binding DialogTitle}"
                                VerticalAlignment="Center" />
-                    <Border Grid.Column="1"
+                    <Border x:Name="CopyButton"
+                            Grid.Column="1"
                             Classes="icon-action"
                             Padding="6"
                             PointerPressed="OnCopyClicked"
-                            IsVisible="{Binding Message, Converter={x:Static converters:StringConverters.IsNotNullOrEmpty}}">
+                            IsVisible="False">
                         <Path Data="{DynamicResource CopyOutlineIcon}"
                               Height="14"
                               Width="14" />
