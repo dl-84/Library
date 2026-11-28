@@ -1,0 +1,106 @@
+﻿<UserControl x:Class="Controls.LicenseView.LicenseViewControl"
+             x:Name="Root"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:converters="using:Avalonia.Data.Converters"
+             xmlns:local="using:Controls.LicenseView.Models"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceInclude Source="avares://LicenseView/Resources/Icons.axaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <DataTemplate x:Key="PackageRowTemplate"
+                          x:DataType="local:PackageModel">
+                <StackPanel>
+                    <Border Classes="settings-row-divider" />
+                    <Grid Classes="settings-row"
+                          ColumnDefinitions="*,80,140,32">
+                        <StackPanel Grid.Column="0"
+                                    Spacing="{DynamicResource SpacingXSmall}"
+                                    VerticalAlignment="Center">
+                            <TextBlock Classes="settings-row-label"
+                                       Text="{Binding Name}" />
+                            <TextBlock Classes="settings-row-description"
+                                       Text="{Binding Copyright}"
+                                       TextWrapping="Wrap"
+                                       IsVisible="{Binding Copyright, Converter={x:Static converters:StringConverters.IsNotNullOrEmpty}}" />
+                        </StackPanel>
+                        <TextBlock Grid.Column="1"
+                                   FontFeatures="+tnum"
+                                   Foreground="{DynamicResource TextPrimaryBrush}"
+                                   Text="{Binding Version}"
+                                   TextAlignment="Right"
+                                   VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="2"
+                                   Classes="table-link"
+                                   HorizontalAlignment="Center"
+                                   PointerPressed="OnPointerLinkClicked"
+                                   Tag="{Binding LicenseUrl}"
+                                   Text="{Binding LicenseType}"
+                                   VerticalAlignment="Center"
+                                   IsVisible="{Binding HasLicenseLink}" />
+                        <Border Grid.Column="3"
+                                Background="Transparent"
+                                Cursor="Hand"
+                                HorizontalAlignment="Right"
+                                Padding="6"
+                                PointerPressed="OnPointerLinkClicked"
+                                Tag="{Binding PackageUrl}"
+                                VerticalAlignment="Center"
+                                IsVisible="{Binding HasPackageUrl}">
+                            <Path Data="{DynamicResource ExternalLinkOutlineIcon}"
+                                  Fill="Transparent"
+                                  Height="16"
+                                  Stretch="Uniform"
+                                  Stroke="{DynamicResource InteractiveBrush}"
+                                  StrokeJoin="Round"
+                                  StrokeLineCap="Round"
+                                  StrokeThickness="1.5"
+                                  Width="16" />
+                        </Border>
+                    </Grid>
+                </StackPanel>
+            </DataTemplate>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <UserControl.Styles>
+        <Style Selector="ItemsControl ContentPresenter:nth-child(1) Border.settings-row-divider">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+    </UserControl.Styles>
+
+    <TabControl>
+        <TabItem>
+            <TabItem.Header>
+                <StackPanel Classes="tab-header">
+                    <Viewbox>
+                        <Path Data="{DynamicResource InfoOutlineIcon}" />
+                    </Viewbox>
+                    <TextBlock x:Name="ApplicationHeaderText" />
+                </StackPanel>
+            </TabItem.Header>
+            <ScrollViewer>
+                <ItemsControl x:Name="ApplicationRowsControl"
+                              ItemTemplate="{StaticResource PackageRowTemplate}"
+                              Margin="0,0,24,0" />
+            </ScrollViewer>
+        </TabItem>
+        <TabItem>
+            <TabItem.Header>
+                <StackPanel Classes="tab-header">
+                    <Viewbox>
+                        <Path Data="{DynamicResource CopyrightOutlineIcon}" />
+                    </Viewbox>
+                    <TextBlock x:Name="ThirdPartyHeaderText" />
+                </StackPanel>
+            </TabItem.Header>
+            <ScrollViewer>
+                <ItemsControl x:Name="ThirdPartyRowsControl"
+                              ItemTemplate="{StaticResource PackageRowTemplate}"
+                              Margin="0,0,24,0" />
+            </ScrollViewer>
+        </TabItem>
+    </TabControl>
+</UserControl>

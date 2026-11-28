@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace Controls.LicenseTable.Models;
+namespace Controls.LicenseView.Models;
 
 public record PackageModel(
     [property: JsonPropertyName("PackageName")] string Name,
