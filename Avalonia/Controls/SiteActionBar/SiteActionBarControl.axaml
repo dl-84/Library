@@ -58,6 +58,20 @@
             </Border>
             <Border Classes="icon-action"
                     Padding="6"
+                    PointerPressed="OnSecondaryActionIconPressed"
+                    ToolTip.HorizontalOffset="0"
+                    ToolTip.Placement="TopEdgeAlignedRight"
+                    ToolTip.Tip="{Binding #Root.SecondaryActionTooltip}"
+                    ToolTip.VerticalOffset="-2"
+                    VerticalAlignment="Center"
+                    IsEnabled="{Binding #Root.IsSecondaryActionEnabled}"
+                    IsVisible="{Binding #Root.IsSecondaryActionVisible}">
+                <Path Data="{Binding #Root.SecondaryActionIcon}"
+                      Height="16"
+                      Width="16" />
+            </Border>
+            <Border Classes="icon-action"
+                    Padding="6"
                     PointerPressed="OnEditIconPressed"
                     ToolTip.HorizontalOffset="0"
                     ToolTip.Placement="TopEdgeAlignedRight"

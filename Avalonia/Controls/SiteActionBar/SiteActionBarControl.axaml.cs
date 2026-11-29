@@ -4,6 +4,7 @@ using Avalonia.Controls;
 using Avalonia.Data;
 using Avalonia.Data.Converters;
 using Avalonia.Input;
+using Avalonia.Media;
 
 namespace Controls.SiteActionBar;
 
@@ -49,10 +50,30 @@ public partial class SiteActionBarControl : UserControl
         bool
     >(nameof(IsRefreshVisible));
 
+    public static readonly StyledProperty<bool> IsSecondaryActionEnabledProperty = AvaloniaProperty.Register<
+        SiteActionBarControl,
+        bool
+    >(nameof(IsSecondaryActionEnabled));
+
+    public static readonly StyledProperty<bool> IsSecondaryActionVisibleProperty = AvaloniaProperty.Register<
+        SiteActionBarControl,
+        bool
+    >(nameof(IsSecondaryActionVisible));
+
     public static readonly StyledProperty<string?> RefreshTooltipProperty = AvaloniaProperty.Register<
         SiteActionBarControl,
         string?
     >(nameof(RefreshTooltip));
+
+    public static readonly StyledProperty<Geometry?> SecondaryActionIconProperty = AvaloniaProperty.Register<
+        SiteActionBarControl,
+        Geometry?
+    >(nameof(SecondaryActionIcon));
+
+    public static readonly StyledProperty<string?> SecondaryActionTooltipProperty = AvaloniaProperty.Register<
+        SiteActionBarControl,
+        string?
+    >(nameof(SecondaryActionTooltip));
 
     public static readonly StyledProperty<string?> SearchPlaceholderProperty = AvaloniaProperty.Register<
         SiteActionBarControl,
@@ -76,6 +97,8 @@ public partial class SiteActionBarControl : UserControl
     public event EventHandler? EditRequested;
 
     public event EventHandler? RefreshRequested;
+
+    public event EventHandler? SecondaryActionRequested;
 
     public string? AddTooltip
     {
@@ -119,10 +142,34 @@ public partial class SiteActionBarControl : UserControl
         set => SetValue(IsRefreshVisibleProperty, value);
     }
 
+    public bool IsSecondaryActionEnabled
+    {
+        get => GetValue(IsSecondaryActionEnabledProperty);
+        set => SetValue(IsSecondaryActionEnabledProperty, value);
+    }
+
+    public bool IsSecondaryActionVisible
+    {
+        get => GetValue(IsSecondaryActionVisibleProperty);
+        set => SetValue(IsSecondaryActionVisibleProperty, value);
+    }
+
     public string? RefreshTooltip
     {
         get => GetValue(RefreshTooltipProperty);
         set => SetValue(RefreshTooltipProperty, value);
+    }
+
+    public Geometry? SecondaryActionIcon
+    {
+        get => GetValue(SecondaryActionIconProperty);
+        set => SetValue(SecondaryActionIconProperty, value);
+    }
+
+    public string? SecondaryActionTooltip
+    {
+        get => GetValue(SecondaryActionTooltipProperty);
+        set => SetValue(SecondaryActionTooltipProperty, value);
     }
 
     public string? SearchPlaceholder
@@ -160,5 +207,10 @@ public partial class SiteActionBarControl : UserControl
     private void OnRefreshIconPressed(object? sender, PointerPressedEventArgs e)
     {
         RefreshRequested?.Invoke(this, EventArgs.Empty);
+    }
+
+    private void OnSecondaryActionIconPressed(object? sender, PointerPressedEventArgs e)
+    {
+        SecondaryActionRequested?.Invoke(this, EventArgs.Empty);
     }
 }
