@@ -68,6 +68,7 @@
                                               Click="OnSubmitClicked"
                                               Icon="{Binding SubmitIcon}"
                                               Text="{Binding SubmitText}"
+                                              IsEnabled="{Binding IsSubmitEnabled}"
                                               IsVisible="{Binding SubmitText, Converter={x:Static converters:StringConverters.IsNotNullOrEmpty}}" />
                 <iconButton:IconButtonControl Classes="danger"
                                               Click="OnSecondaryClicked"

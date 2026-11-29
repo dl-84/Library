@@ -30,6 +30,11 @@ public partial class ContentDialog : Window
         nameof(IsDanger)
     );
 
+     public static readonly StyledProperty<bool> IsSubmitEnabledProperty = AvaloniaProperty.Register<
+        ContentDialog,
+        bool
+    >(nameof(IsSubmitEnabled), true);
+
     public static readonly StyledProperty<Geometry?> SecondaryIconProperty = AvaloniaProperty.Register<
         ContentDialog,
         Geometry?
@@ -78,6 +83,12 @@ public partial class ContentDialog : Window
     {
         get => GetValue(IsDangerProperty);
         set => SetValue(IsDangerProperty, value);
+    }
+
+    public bool IsSubmitEnabled
+    {
+        get => GetValue(IsSubmitEnabledProperty);
+        set => SetValue(IsSubmitEnabledProperty, value);
     }
 
     public Geometry? SecondaryIcon
