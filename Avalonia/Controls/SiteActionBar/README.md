@@ -44,6 +44,7 @@ Code-behind-Handler nehmen `(object? sender, EventArgs e)` entgegen.
 | `SearchText` | `string?` | Sucheingabe (Two-Way bindbar) |
 | `SearchPlaceholder` | `string?` | Platzhaltertext im Suchfeld |
 | `IsActionEnabled` | `bool` | Steuert `IsEnabled` von Edit- und Delete-Icon (Default: `false`) |
+| `IsDeleteEnabled` | `bool` | Zusätzliche Bedingung für das Delete-Icon, z.B. wenn die Auswahl aus einem anderen Grund nicht löschbar ist (Default: `true`) |
 
 ## Events
 

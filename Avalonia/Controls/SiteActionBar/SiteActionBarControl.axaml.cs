@@ -36,6 +36,11 @@ public partial class SiteActionBarControl : UserControl
         bool
     >(nameof(IsActionEnabled));
 
+    public static readonly StyledProperty<bool> IsDeleteEnabledProperty = AvaloniaProperty.Register<
+        SiteActionBarControl,
+        bool
+    >(nameof(IsDeleteEnabled), true);
+
     public static readonly StyledProperty<bool> IsEditEnabledProperty = AvaloniaProperty.Register<
         SiteActionBarControl,
         bool
@@ -128,6 +133,12 @@ public partial class SiteActionBarControl : UserControl
     {
         get => GetValue(IsActionEnabledProperty);
         set => SetValue(IsActionEnabledProperty, value);
+    }
+
+    public bool IsDeleteEnabled
+    {
+        get => GetValue(IsDeleteEnabledProperty);
+        set => SetValue(IsDeleteEnabledProperty, value);
     }
 
     public bool IsEditEnabled

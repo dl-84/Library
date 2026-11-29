@@ -95,8 +95,13 @@
                     ToolTip.Placement="TopEdgeAlignedRight"
                     ToolTip.Tip="{Binding #Root.DeleteTooltip}"
                     ToolTip.VerticalOffset="-2"
-                    VerticalAlignment="Center"
-                    IsEnabled="{Binding #Root.IsActionEnabled}">
+                    VerticalAlignment="Center">
+                <Border.IsEnabled>
+                    <MultiBinding Converter="{x:Static conv:BoolConverters.And}">
+                        <Binding Path="#Root.IsActionEnabled" />
+                        <Binding Path="#Root.IsDeleteEnabled" />
+                    </MultiBinding>
+                </Border.IsEnabled>
                 <Path Data="{DynamicResource TrashOutlineIcon}"
                       Height="16"
                       Width="16" />

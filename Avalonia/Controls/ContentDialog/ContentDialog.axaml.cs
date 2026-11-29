@@ -30,7 +30,7 @@ public partial class ContentDialog : Window
         nameof(IsDanger)
     );
 
-     public static readonly StyledProperty<bool> IsSubmitEnabledProperty = AvaloniaProperty.Register<
+    public static readonly StyledProperty<bool> IsSubmitEnabledProperty = AvaloniaProperty.Register<
         ContentDialog,
         bool
     >(nameof(IsSubmitEnabled), true);
