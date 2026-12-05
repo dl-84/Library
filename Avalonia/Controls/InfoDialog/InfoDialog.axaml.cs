@@ -93,7 +93,12 @@ public partial class InfoDialog : Window
 
     private void UpdateIcon()
     {
-        string iconKey = IconType == IconType.Info ? "InfoOutlineIcon" : "WarningOutlineIcon";
+        string iconKey = IconType switch
+        {
+            IconType.Info => "InfoOutlineIcon",
+            IconType.Error => "ErrorOutlineIcon",
+            _ => "WarningOutlineIcon",
+        };
         string brushKey = IconType switch
         {
             IconType.Warning => "WarningBrush",

@@ -188,6 +188,7 @@ Fertige `SolidColorBrush`-Instanzen aus `Brushes.axaml`. Für `DynamicResource`-
 | `SuccessBrush` | Erfolg |
 | `WarningBrush` | Warnung |
 | `ErrorBrush` | Fehler |
+| `ErrorHoverBrush` | Hover-Zustand gefüllter Gefahren-Buttons |
 
 ### Sonstige
 
@@ -225,7 +226,8 @@ Fertige `SolidColorBrush`-Instanzen aus `Brushes.axaml`. Für `DynamicResource`-
 | `green` | Sekundär/Grün-Button |
 | `outline` | Umrandeter Button (Interactive/Petrol), Hover gefüllt |
 | `ghost` | Transparenter Button mit Hover |
-| `danger` | Roter Gefahren-Button |
+| `danger` | Roter Gefahren-Button, umrandet, Hover gefüllt |
+| `danger filled` | Rot gefüllter Gefahren-Button für die Primäraktion |
 | `small` | Schmalere Breite (120 px) |
 | `large` | Breitere Breite (220 px) |
 

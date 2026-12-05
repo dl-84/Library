@@ -30,6 +30,11 @@ public partial class ContentDialog : Window
         nameof(IsDanger)
     );
 
+    public static readonly StyledProperty<bool> IsSecondaryEnabledProperty = AvaloniaProperty.Register<
+        ContentDialog,
+        bool
+    >(nameof(IsSecondaryEnabled), true);
+
     public static readonly StyledProperty<bool> IsSubmitEnabledProperty = AvaloniaProperty.Register<
         ContentDialog,
         bool
@@ -61,6 +66,8 @@ public partial class ContentDialog : Window
         DataContext = this;
     }
 
+    public event EventHandler? SecondaryRequested;
+
     public string? CopyText
     {
         get => GetValue(CopyTextProperty);
@@ -83,6 +90,12 @@ public partial class ContentDialog : Window
     {
         get => GetValue(IsDangerProperty);
         set => SetValue(IsDangerProperty, value);
+    }
+
+    public bool IsSecondaryEnabled
+    {
+        get => GetValue(IsSecondaryEnabledProperty);
+        set => SetValue(IsSecondaryEnabledProperty, value);
     }
 
     public bool IsSubmitEnabled
@@ -139,7 +152,7 @@ public partial class ContentDialog : Window
 
     private void OnSecondaryClicked(object? sender, RoutedEventArgs e)
     {
-        Close(false);
+        SecondaryRequested?.Invoke(this, EventArgs.Empty);
     }
 
     private void OnSubmitClicked(object? sender, RoutedEventArgs e)

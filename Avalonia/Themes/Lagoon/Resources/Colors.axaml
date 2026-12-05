@@ -29,6 +29,7 @@
     <Color x:Key="SuccessColor">#FF5f8020</Color>
     <Color x:Key="WarningColor">#FF8a6a08</Color>
     <Color x:Key="ErrorColor">#FFc23b3b</Color>
+    <Color x:Key="ErrorDarkColor">#FFa22f2f</Color>
 
     <Color x:Key="BorderLightColor">#FFe1e6e8</Color>
     <Color x:Key="BorderInputColor">#FF84979d</Color>

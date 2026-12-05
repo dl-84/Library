@@ -62,13 +62,13 @@
                         Orientation="Horizontal"
                         Spacing="16">
                 <Path x:Name="IconImage"
-                      Height="48"
+                      Height="32"
                       Stretch="Uniform"
                       StrokeJoin="Round"
                       StrokeLineCap="Round"
-                      StrokeThickness="1.5"
+                      StrokeThickness="2.6"
                       VerticalAlignment="Center"
-                      Width="48" />
+                      Width="32" />
                 <TextBlock Foreground="{DynamicResource TextPrimaryBrush}"
                            MaxWidth="360"
                            Text="{Binding Message}"

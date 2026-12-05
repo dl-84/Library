@@ -36,15 +36,30 @@ public partial class SiteActionBarControl : UserControl
         bool
     >(nameof(IsActionEnabled));
 
+    public static readonly StyledProperty<bool> IsAddVisibleProperty = AvaloniaProperty.Register<
+        SiteActionBarControl,
+        bool
+    >(nameof(IsAddVisible), true);
+
     public static readonly StyledProperty<bool> IsDeleteEnabledProperty = AvaloniaProperty.Register<
         SiteActionBarControl,
         bool
     >(nameof(IsDeleteEnabled), true);
 
+    public static readonly StyledProperty<bool> IsDeleteVisibleProperty = AvaloniaProperty.Register<
+        SiteActionBarControl,
+        bool
+    >(nameof(IsDeleteVisible), true);
+
     public static readonly StyledProperty<bool> IsEditEnabledProperty = AvaloniaProperty.Register<
         SiteActionBarControl,
         bool
     >(nameof(IsEditEnabled), true);
+
+    public static readonly StyledProperty<bool> IsEditVisibleProperty = AvaloniaProperty.Register<
+        SiteActionBarControl,
+        bool
+    >(nameof(IsEditVisible), true);
 
     public static readonly IValueConverter IsNotEmptyConverter = new FuncValueConverter<string?, bool>(value =>
         !string.IsNullOrEmpty(value)
@@ -135,16 +150,34 @@ public partial class SiteActionBarControl : UserControl
         set => SetValue(IsActionEnabledProperty, value);
     }
 
+    public bool IsAddVisible
+    {
+        get => GetValue(IsAddVisibleProperty);
+        set => SetValue(IsAddVisibleProperty, value);
+    }
+
     public bool IsDeleteEnabled
     {
         get => GetValue(IsDeleteEnabledProperty);
         set => SetValue(IsDeleteEnabledProperty, value);
     }
 
+    public bool IsDeleteVisible
+    {
+        get => GetValue(IsDeleteVisibleProperty);
+        set => SetValue(IsDeleteVisibleProperty, value);
+    }
+
     public bool IsEditEnabled
     {
         get => GetValue(IsEditEnabledProperty);
         set => SetValue(IsEditEnabledProperty, value);
+    }
+
+    public bool IsEditVisible
+    {
+        get => GetValue(IsEditVisibleProperty);
+        set => SetValue(IsEditVisibleProperty, value);
     }
 
     public bool IsRefreshVisible

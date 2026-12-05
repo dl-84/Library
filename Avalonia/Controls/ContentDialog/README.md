@@ -53,10 +53,12 @@ new ContentDialog
 | `CopyText` | `string?` | Text, den das Kopieren-Icon im Header in die Zwischenablage legt |
 | `DialogContent` | `object?` | Control das im Inhaltsbereich angezeigt wird |
 | `DialogTitle` | `string?` | Titeltext im Header |
-| `IsDanger` | `bool` | Submit-Button als `danger`-Variante (rot) |
- | `IsSubmitEnabled` | `bool` | Submit-Button aktiv/inaktiv (Standard `true`), z.B. an eine Pflichtfeld-Prüfung binden |
-| `SecondaryIcon` | `Geometry?` | Icon vor dem Text des Secondary-Buttons, z.B. `PowerOutlineIcon` |
-| `SecondaryText` | `string?` | Beschriftung des Secondary-Buttons (`danger`), ohne Text ausgeblendet |
+| `IsDanger` | `bool` | Submit-Button als gefüllte `danger`-Variante (rot) |
+| `IsSecondaryEnabled` | `bool` | Secondary-Button aktiv/inaktiv (Standard `true`) |
+| `IsSubmitEnabled` | `bool` | Submit-Button aktiv/inaktiv (Standard `true`), z.B. an eine Pflichtfeld-Prüfung binden |
+| `SecondaryIcon` | `Geometry?` | Icon vor dem Text des Secondary-Buttons |
+| `SecondaryRequested` | `event` | Klick auf den Secondary-Button, der Dialog bleibt offen bis zum `Close` |
+| `SecondaryText` | `string?` | Beschriftung des Secondary-Buttons (`outline`, links vom Submit-Button), ohne Text ausgeblendet |
 | `SubmitIcon` | `Geometry?` | Icon vor dem Text des Submit-Buttons, z.B. `TrashOutlineIcon` |
 | `SubmitText` | `string?` | Beschriftung des Submit-Buttons, ohne Text ausgeblendet |
 | `SubmitValidator` | `Func<bool>?` | Prüfung vor dem Schließen per Submit — `false` hält den Dialog offen |
