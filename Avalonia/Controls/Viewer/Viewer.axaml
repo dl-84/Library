@@ -1,0 +1,42 @@
+﻿<Window x:Class="Controls.Viewer.Viewer"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:local="using:Controls.Viewer"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Background="Transparent"
+        MinHeight="400"
+        MinWidth="600"
+        TransparencyLevelHint="Transparent"
+        WindowDecorations="BorderOnly"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceInclude Source="avares://Viewer/Resources/Icons.axaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Border x:Name="FrameBorder"
+            ClipToBounds="True"
+            CornerRadius="{DynamicResource CornerRadiusMedium}">
+        <Grid Background="{DynamicResource AppBackgroundAltBrush}"
+              ColumnDefinitions="Auto,*"
+              RowDefinitions="Auto,*">
+
+            <local:ViewerSidebar x:Name="Sidebar"
+                                 Grid.Row="0"
+                                 Grid.Column="0"
+                                 Grid.RowSpan="2" />
+
+            <local:ViewerTitleBar x:Name="TitleBar"
+                                  Grid.Row="0"
+                                  Grid.Column="1" />
+
+            <local:ViewerContent x:Name="PagesContent"
+                                 Grid.Row="1"
+                                 Grid.Column="1" />
+
+        </Grid>
+    </Border>
+</Window>

@@ -1,0 +1,195 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Media.Imaging;
+using Controls.Viewer.Resources.Lang;
+using Controls.Viewer.Services.Files;
+using Controls.Viewer.Services.Localization;
+using Controls.Viewer.Services.Print;
+
+namespace Controls.Viewer;
+
+/// <inheritdoc/>
+public partial class Viewer : Window
+{
+    public static readonly StyledProperty<CultureInfo?> CultureProperty = AvaloniaProperty.Register<
+        Viewer,
+        CultureInfo?
+    >(nameof(Culture));
+
+    public static readonly StyledProperty<byte[]?> DocumentProperty = AvaloniaProperty.Register<Viewer, byte[]?>(
+        nameof(Document)
+    );
+
+    public static readonly StyledProperty<IReadOnlyList<byte[]>?> ImagesProperty = AvaloniaProperty.Register<
+        Viewer,
+        IReadOnlyList<byte[]>?
+    >(nameof(Images));
+
+    public static readonly StyledProperty<string?> SubjectProperty = AvaloniaProperty.Register<Viewer, string?>(
+        nameof(Subject)
+    );
+
+    private const string DocumentExtension = ".pdf";
+
+    private const double HeightRatio = 0.9;
+
+    private const double MaximumHeight = 1080;
+
+    private List<Bitmap> _bitmaps = [];
+
+    public Viewer()
+    {
+        InitializeComponent();
+        UpdateTitle();
+        Sidebar.FitHeightRequested += (_, _) => PagesContent.FitHeight();
+        Sidebar.FitWidthRequested += (_, _) => PagesContent.FitWidth();
+        Sidebar.PrintRequested += (_, _) => _ = RunAsync(PrintAsync);
+        Sidebar.SaveRequested += (_, _) => _ = RunAsync(SaveAsync);
+        Sidebar.ZoomInRequested += (_, _) => PagesContent.ZoomIn();
+        Sidebar.ZoomOutRequested += (_, _) => PagesContent.ZoomOut();
+    }
+
+    public event EventHandler<Exception>? OperationFailed;
+
+    public CultureInfo? Culture
+    {
+        get => GetValue(CultureProperty);
+        set => SetValue(CultureProperty, value);
+    }
+
+    public byte[]? Document
+    {
+        get => GetValue(DocumentProperty);
+        set => SetValue(DocumentProperty, value);
+    }
+
+    public IReadOnlyList<byte[]>? Images
+    {
+        get => GetValue(ImagesProperty);
+        set => SetValue(ImagesProperty, value);
+    }
+
+    public string? Subject
+    {
+        get => GetValue(SubjectProperty);
+        set => SetValue(SubjectProperty, value);
+    }
+
+    public void ShowOnScreenOf(TopLevel reference)
+    {
+        if (reference.Screens?.ScreenFromVisual(reference) is { } screen)
+        {
+            Height = Math.Min(MaximumHeight, screen.WorkingArea.Height / screen.Scaling * HeightRatio);
+            double contentWidth = PagesContent.GetWidthForHeight(Height - TitleBar.Height);
+
+            if (contentWidth > 0)
+            {
+                Width = Math.Min(Sidebar.Width + contentWidth, screen.WorkingArea.Width / screen.Scaling);
+                MinWidth = Width;
+            }
+        }
+
+        Show();
+    }
+
+    protected override void OnClosed(EventArgs e)
+    {
+        base.OnClosed(e);
+        DisposeBitmaps(_bitmaps);
+    }
+
+    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    {
+        base.OnPropertyChanged(change);
+
+        if (change.Property == CultureProperty)
+        {
+            LocalizationService.Instance.SetLanguage(Culture ?? CultureInfo.CurrentUICulture);
+            TitleBar.ShowMaximized(WindowState == WindowState.Maximized);
+            UpdateTitle();
+        }
+
+        if (change.Property == DocumentProperty)
+        {
+            Sidebar.HasDocument = Document is not null;
+        }
+
+        if (change.Property == ImagesProperty)
+        {
+            ShowImages();
+        }
+
+        if (change.Property == SubjectProperty)
+        {
+            UpdateTitle();
+        }
+
+        if (change.Property == WindowStateProperty)
+        {
+            UpdateWindowState();
+        }
+    }
+
+    private static void DisposeBitmaps(List<Bitmap> bitmaps)
+    {
+        foreach (Bitmap bitmap in bitmaps)
+        {
+            bitmap.Dispose();
+        }
+    }
+
+    private static async Task PrintAsync(byte[] document)
+    {
+        await PrintService.PrintAsync(document, DocumentExtension);
+    }
+
+    private async Task RunAsync(Func<byte[], Task> operation)
+    {
+        if (Document is not { } document)
+        {
+            return;
+        }
+
+        try
+        {
+            await operation(document);
+        }
+        catch (Exception exception)
+        {
+            OperationFailed?.Invoke(this, exception);
+        }
+    }
+
+    private async Task SaveAsync(byte[] document)
+    {
+        await FileService.SaveAsync(this, document, Title, DocumentExtension);
+    }
+
+    private void ShowImages()
+    {
+        List<Bitmap> previousBitmaps = _bitmaps;
+        _bitmaps = [.. (Images ?? []).Select(image => new Bitmap(new MemoryStream(image)))];
+        PagesContent.Images = _bitmaps;
+        DisposeBitmaps(previousBitmaps);
+    }
+
+    private void UpdateTitle()
+    {
+        Title = $"{LocalizationService.Instance[nameof(Messages.Title)]} {Subject}".TrimEnd();
+    }
+
+    private void UpdateWindowState()
+    {
+        bool isMaximized = WindowState == WindowState.Maximized;
+        TitleBar.ShowMaximized(isMaximized);
+        FrameBorder.CornerRadius = isMaximized
+            ? new CornerRadius(0)
+            : (CornerRadius)this.FindResource("CornerRadiusMedium")!;
+    }
+}

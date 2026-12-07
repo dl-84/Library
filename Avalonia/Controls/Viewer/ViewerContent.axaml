@@ -1,0 +1,31 @@
+<UserControl x:Class="Controls.Viewer.ViewerContent"
+             x:Name="Root"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:local="using:Controls.Viewer"
+             xmlns:media="using:Avalonia.Media"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:ClassModifier="internal"
+             x:DataType="local:ViewerContent">
+
+    <ScrollViewer x:Name="PagesScrollViewer"
+                  HorizontalScrollBarVisibility="Auto"
+                  VerticalScrollBarVisibility="Auto">
+        <ItemsControl ItemsSource="{Binding Images}"
+                      Margin="24,0,24,24">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <StackPanel Orientation="Vertical"
+                                Spacing="16" />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="media:IImage">
+                    <Image HorizontalAlignment="Center"
+                           Source="{Binding}"
+                           Stretch="Uniform"
+                           Width="{Binding #Root.PageWidth}" />
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </ScrollViewer>
+</UserControl>
