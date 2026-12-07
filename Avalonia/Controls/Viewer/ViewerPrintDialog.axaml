@@ -46,18 +46,37 @@
                 </Grid>
             </Border>
 
-            <StackPanel Grid.Row="1"
+            <ProgressBar x:Name="LoadingBar"
+                         Grid.Row="1"
+                         CornerRadius="0"
+                         Height="2"
+                         IsIndeterminate="True"
+                         MinHeight="2"
+                         MinWidth="0"
+                         VerticalAlignment="Top"
+                         Width="752" />
+
+            <StackPanel x:Name="Form"
+                        Grid.Row="1"
                         Margin="16,24"
-                        Width="720">
+                        Width="720"
+                        IsEnabled="False">
                 <Grid Classes="settings-row"
                       ColumnDefinitions="*,Auto">
-                    <TextBlock Grid.Column="0"
-                               Classes="settings-row-label"
-                               Text="{extensions:Localization Printer}"
-                               VerticalAlignment="Center" />
+                    <StackPanel Grid.Column="0"
+                                Spacing="{DynamicResource SpacingXSmall}"
+                                VerticalAlignment="Center">
+                        <TextBlock Classes="settings-row-label"
+                                   Text="{extensions:Localization Printer}" />
+                        <TextBlock x:Name="DefaultPrinterText"
+                                   Classes="settings-row-description"
+                                   Opacity="0"
+                                   Text="{extensions:Localization DefaultPrinter}" />
+                    </StackPanel>
                     <ComboBox x:Name="PrinterComboBox"
                               Grid.Column="1"
                               AutomationProperties.Name="{extensions:Localization Printer}"
+                              PlaceholderText="{extensions:Localization SearchingPrinters}"
                               SelectionChanged="OnPrinterChanged"
                               VerticalAlignment="Center"
                               Width="420">
@@ -80,9 +99,13 @@
                                 VerticalAlignment="Center">
                         <TextBlock Classes="settings-row-label"
                                    Text="{extensions:Localization ColorPrint}" />
-                        <TextBlock x:Name="ColorUnsupportedText"
+                        <TextBlock x:Name="ColorDescriptionText"
                                    Classes="settings-row-description"
-                                   Text="{extensions:Localization ColorPrintUnsupported}" />
+                                   Text="{extensions:Localization ColorPrintDescription}" />
+                        <TextBlock x:Name="ColorUnavailableText"
+                                   Classes="settings-row-description"
+                                   Text="{extensions:Localization OptionUnavailable}"
+                                   IsVisible="False" />
                     </StackPanel>
                     <ToggleSwitch x:Name="ColorSwitch"
                                   Grid.Column="1"
@@ -100,9 +123,13 @@
                                 VerticalAlignment="Center">
                         <TextBlock Classes="settings-row-label"
                                    Text="{extensions:Localization Duplex}" />
-                        <TextBlock x:Name="DuplexUnsupportedText"
+                        <TextBlock x:Name="DuplexDescriptionText"
                                    Classes="settings-row-description"
-                                   Text="{extensions:Localization DuplexUnsupported}" />
+                                   Text="{extensions:Localization DuplexDescription}" />
+                        <TextBlock x:Name="DuplexUnavailableText"
+                                   Classes="settings-row-description"
+                                   Text="{extensions:Localization OptionUnavailable}"
+                                   IsVisible="False" />
                     </StackPanel>
                     <ToggleSwitch x:Name="DuplexSwitch"
                                   Grid.Column="1"
@@ -114,10 +141,14 @@
                 <Border Classes="settings-row-divider" />
                 <Grid Classes="settings-row"
                       ColumnDefinitions="*,Auto">
-                    <TextBlock Grid.Column="0"
-                               Classes="settings-row-label"
-                               Text="{extensions:Localization Pages}"
-                               VerticalAlignment="Center" />
+                    <StackPanel Grid.Column="0"
+                                Spacing="{DynamicResource SpacingXSmall}"
+                                VerticalAlignment="Center">
+                        <TextBlock Classes="settings-row-label"
+                                   Text="{extensions:Localization Pages}" />
+                        <TextBlock x:Name="PagesDescriptionText"
+                                   Classes="settings-row-description" />
+                    </StackPanel>
                     <StackPanel Grid.Column="1"
                                 Spacing="{DynamicResource SpacingSmall}">
                         <RadioButton Content="{extensions:Localization PagesAll}"
@@ -153,10 +184,14 @@
                 <Border Classes="settings-row-divider" />
                 <Grid Classes="settings-row"
                       ColumnDefinitions="*,Auto">
-                    <TextBlock Grid.Column="0"
-                               Classes="settings-row-label"
-                               Text="{extensions:Localization Copies}"
-                               VerticalAlignment="Center" />
+                    <StackPanel Grid.Column="0"
+                                Spacing="{DynamicResource SpacingXSmall}"
+                                VerticalAlignment="Center">
+                        <TextBlock Classes="settings-row-label"
+                                   Text="{extensions:Localization Copies}" />
+                        <TextBlock Classes="settings-row-description"
+                                   Text="{extensions:Localization CopiesDescription}" />
+                    </StackPanel>
                     <NumericUpDown x:Name="CopiesInput"
                                    Grid.Column="1"
                                    AutomationProperties.Name="{extensions:Localization Copies}"
@@ -165,14 +200,17 @@
                                    Maximum="99"
                                    Minimum="1"
                                    Value="1"
+                                   VerticalAlignment="Center"
                                    Width="98" />
                 </Grid>
             </StackPanel>
 
-            <Button Grid.Row="2"
+            <Button x:Name="PrintButton"
+                    Grid.Row="2"
                     Click="OnPrintClicked"
                     HorizontalAlignment="Right"
-                    Margin="0,0,16,16">
+                    Margin="0,0,16,16"
+                    IsEnabled="False">
                 <StackPanel Classes="button-content">
                     <Viewbox Classes="button-icon">
                         <Path Data="{DynamicResource PrinterOutlineIcon}" />

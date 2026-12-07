@@ -53,7 +53,6 @@ internal sealed class PrinterServiceWindows : IPrinterService
             GrayValue = "Gray",
             IsColorDefault = supportsColor && printer.DefaultPageSettings.Color,
             IsDefault = isDefault,
-            IsDuplexDefault = supportsDuplex && printer.Duplex is Duplex.Horizontal or Duplex.Vertical,
             QueueName = name,
             SupportsDuplex = supportsDuplex,
         };

@@ -6,6 +6,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Media.Imaging;
 using Controls.Viewer.Models;
 using Controls.Viewer.Resources.Lang;
@@ -114,6 +115,16 @@ public partial class Viewer : Window
         DisposeBitmaps(_bitmaps);
     }
 
+    protected override void OnKeyDown(KeyEventArgs e)
+    {
+        base.OnKeyDown(e);
+
+        if (e.Key == Key.Escape)
+        {
+            Close();
+        }
+    }
+
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
     {
         base.OnPropertyChanged(change);
@@ -177,16 +188,34 @@ public partial class Viewer : Window
 
         try
         {
-            IReadOnlyList<PrinterModel> printers = await printerService.GetPrintersAsync();
+            ViewerPrintDialog dialog = new(_bitmaps.Count);
+            Task<PrintSettingsModel?> result = dialog.ShowDialog<PrintSettingsModel?>(this);
 
-            if (printers.Count == 0)
+            try
             {
-                throw new InvalidOperationException(LocalizationService.Instance[nameof(Messages.NoPrinter)]);
+                Task<IReadOnlyList<PrinterModel>> getPrintersTask = printerService.GetPrintersAsync();
+
+                if (await Task.WhenAny(getPrintersTask, result) == result)
+                {
+                    return;
+                }
+
+                IReadOnlyList<PrinterModel> printers = await getPrintersTask;
+
+                if (printers.Count == 0)
+                {
+                    throw new InvalidOperationException(LocalizationService.Instance[nameof(Messages.NoPrinter)]);
+                }
+
+                dialog.ShowPrinters(printers);
+            }
+            catch
+            {
+                dialog.Close();
+                throw;
             }
 
-            ViewerPrintDialog dialog = new(printers, _bitmaps.Count);
-
-            if (await dialog.ShowDialog<PrintSettingsModel?>(this) is { } settings)
+            if (await result is { } settings)
             {
                 await printerService.PrintAsync(
                     document,

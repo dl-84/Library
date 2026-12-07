@@ -1,6 +1,6 @@
 # Viewer — Avalonia Dokument-Betrachter
 
-Zeigt ein Dokument als Seitenbilder untereinander. Schmale Seitenleiste links, nur Icons mit Tooltip: Zoom ein, Zoom aus, Breite anpassen, Höhe anpassen, darunter nach einer Trennlinie Speichern unter und Drucken. Strg bzw. Cmd + Mausrad zoomt ebenfalls. Mit gedrückter linker Maustaste lassen sich die Seiten im Fenster verschieben. Speichern nutzt den Dateidialog von Avalonia, Drucken öffnet auf allen Systemen einen eigenen Druckdialog (`ViewerPrintDialog`). `Viewer` ist ein eigenes Fenster mit eigenem Rahmen mit runden Ecken. Es besteht aus `ViewerSidebar`, `ViewerTitleBar` und `ViewerContent`, die nur innerhalb der Library verwendet werden. Die Seitenleiste reicht bis ganz nach oben, rechts daneben liegt eine Titelleiste im Grau des Seitenbereichs ohne sichtbaren Titel, nur mit den Knöpfen Minimieren, Maximieren bzw. Wiederherstellen und Schließen. Es ist nicht modal und hat keinen Besitzer, damit es sich minimieren lässt und nicht über dem Hauptfenster bleibt; es ist in der Größe änderbar und mehrere Fenster gleichzeitig sind möglich. Es sieht auf macOS, Windows und Linux gleich aus, es nutzt keine Systemknöpfe.
+Zeigt ein Dokument als Seitenbilder untereinander. Schmale Seitenleiste links, nur Icons mit Tooltip: Zoom ein, Zoom aus, Breite anpassen, Höhe anpassen, darunter nach einer Trennlinie Speichern unter und Drucken. Strg bzw. Cmd + Mausrad zoomt ebenfalls, Esc schließt das Fenster. Mit gedrückter linker Maustaste lassen sich die Seiten im Fenster verschieben. Speichern nutzt den Dateidialog von Avalonia, Drucken öffnet auf allen Systemen einen eigenen Druckdialog (`ViewerPrintDialog`). `Viewer` ist ein eigenes Fenster mit eigenem Rahmen mit runden Ecken. Es besteht aus `ViewerSidebar`, `ViewerTitleBar` und `ViewerContent`, die nur innerhalb der Library verwendet werden. Die Seitenleiste reicht bis ganz nach oben, rechts daneben liegt eine Titelleiste im Grau des Seitenbereichs ohne sichtbaren Titel, nur mit den Knöpfen Minimieren, Maximieren bzw. Wiederherstellen und Schließen. Es ist nicht modal und hat keinen Besitzer, damit es sich minimieren lässt und nicht über dem Hauptfenster bleibt; es ist in der Größe änderbar und mehrere Fenster gleichzeitig sind möglich. Es sieht auf macOS, Windows und Linux gleich aus, es nutzt keine Systemknöpfe.
 
 Farben kommen automatisch aus dem Theme via `DynamicResource` — keine Brush-Properties nötig. Die Texte bringt die Library in `Resources/Lang` mit (Deutsch und Englisch), die App gibt nur die Sprache vor.
 
@@ -58,18 +58,12 @@ Der Titel erscheint in Taskleiste und Fensterliste, nicht im Fenster. `Document`
 
 ## Drucken
 
-Eigener Dialog auf allen Systemen: Drucker, Farbdruck, beidseitig (lange Kante), Seiten (alles oder Bereich), Kopien (immer sortiert). Kann ein Drucker etwas nicht, ist der Schalter gesperrt. Fehler und „kein Drucker“ kommen als `OperationFailed`.
+Eigener Dialog auf allen Systemen: Drucker, Farbdruck, beidseitig (lange Kante), Seiten (alles oder Bereich), Kopien (immer sortiert). Beidseitig ist immer zuerst aus. Kann ein Drucker etwas nicht, ist der Schalter gesperrt und darunter steht „Bei diesem Drucker nicht verfügbar“. Der Dialog öffnet sofort und bleibt mit laufendem Balken gesperrt, bis die Drucker abgefragt sind. Fehler und „kein Drucker“ kommen als `OperationFailed`.
 
 | System | Wie |
 |---|---|
 | macOS, Linux | `PrinterServiceUnix`: Drucker und Fähigkeiten aus `lpstat` und `lpoptions`, `lp` druckt die PDF (Vektor). Erkannt werden nur die Optionen `ColorModel` und `Duplex`; Treiber mit eigenen Namen gelten als schwarzweiß bzw. einseitig. Die PDF liegt dafür kurz im Temp-Ordner (`Viewer_<GUID>`) |
 | Windows | `PrinterServiceWindows`: `System.Drawing.Common`, gedruckt werden Seitenbilder (Raster), auf die Blattgröße skaliert. Die Bilder liefert `PrintImagesProvider`, ohne ihn gelten die Vorschaubilder aus `Images` |
-
----|---|
-| macOS, Linux | Eigener Dialog: Drucker, Farbdruck, beidseitig (lange Kante), Seiten (alles oder Bereich), Kopien (immer sortiert). Drucker und Fähigkeiten kommen aus `lpstat` und `lpoptions`, gedruckt wird mit `lp`. Kann ein Drucker etwas nicht, ist der Schalter gesperrt. Erkannt werden nur die Optionen `ColorModel` und `Duplex`; Treiber mit eigenen Namen gelten als schwarzweiß bzw. einseitig. Fehler und „kein Drucker“ kommen als `OperationFailed` |
-| Windows | Das Shell-Verb `print` des Standardprogramms. Kennt das Programm das Verb nicht, wird die Datei normal geöffnet und `OperationFailed` mit einem Hinweis ausgelöst |
-
-Die Druckdatei liegt im Temp-Ordner (`Viewer_<GUID>`), bei macOS und Linux wird sie nach dem Druck gelöscht, unter Windows beim nächsten Druck.
 
 ---
 

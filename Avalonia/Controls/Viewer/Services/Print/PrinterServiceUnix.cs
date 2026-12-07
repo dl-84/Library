@@ -105,7 +105,7 @@ internal sealed class PrinterServiceUnix : IPrinterService
     {
         Match info = Regex.Match(options, @"printer-info=(?:'(?<name>[^']*)'|(?<name>\S+))");
         (string[] colorModels, string? defaultColorModel) = ReadChoices(choices, "ColorModel");
-        (string[] duplexModes, string? defaultDuplexMode) = ReadChoices(choices, "Duplex");
+        string[] duplexModes = ReadChoices(choices, "Duplex").Values;
 
         bool isColorDefault = defaultColorModel is not null && !IsGray(defaultColorModel);
         string? colorValue = isColorDefault ? defaultColorModel : colorModels.FirstOrDefault(value => !IsGray(value));
@@ -118,7 +118,6 @@ internal sealed class PrinterServiceUnix : IPrinterService
             GrayValue = grayValue,
             IsColorDefault = isColorDefault,
             IsDefault = isDefault,
-            IsDuplexDefault = defaultDuplexMode is not null && defaultDuplexMode != "None",
             QueueName = queueName,
             SupportsDuplex = duplexModes.Contains("DuplexNoTumble"),
         };

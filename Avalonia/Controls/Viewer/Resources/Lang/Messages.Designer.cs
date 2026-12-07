@@ -76,11 +76,11 @@ namespace Controls.Viewer.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to This printer prints black and white only.
+        ///   Looks up a localized string similar to Turn off to print in black and white.
         /// </summary>
-        internal static string ColorPrintUnsupported {
+        internal static string ColorPrintDescription {
             get {
-                return ResourceManager.GetString("ColorPrintUnsupported", resourceCulture);
+                return ResourceManager.GetString("ColorPrintDescription", resourceCulture);
             }
         }
         
@@ -94,6 +94,24 @@ namespace Controls.Viewer.Resources.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Copies are printed collated.
+        /// </summary>
+        internal static string CopiesDescription {
+            get {
+                return ResourceManager.GetString("CopiesDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Default printer.
+        /// </summary>
+        internal static string DefaultPrinter {
+            get {
+                return ResourceManager.GetString("DefaultPrinter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Two-sided.
         /// </summary>
         internal static string Duplex {
@@ -103,11 +121,11 @@ namespace Controls.Viewer.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to This printer does not support two-sided printing.
+        ///   Looks up a localized string similar to Flip on the long edge.
         /// </summary>
-        internal static string DuplexUnsupported {
+        internal static string DuplexDescription {
             get {
-                return ResourceManager.GetString("DuplexUnsupported", resourceCulture);
+                return ResourceManager.GetString("DuplexDescription", resourceCulture);
             }
         }
         
@@ -157,6 +175,15 @@ namespace Controls.Viewer.Resources.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Not available on this printer.
+        /// </summary>
+        internal static string OptionUnavailable {
+            get {
+                return ResourceManager.GetString("OptionUnavailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Pages.
         /// </summary>
         internal static string Pages {
@@ -171,6 +198,24 @@ namespace Controls.Viewer.Resources.Lang {
         internal static string PagesAll {
             get {
                 return ResourceManager.GetString("PagesAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The document has {0} pages.
+        /// </summary>
+        internal static string PagesDescription {
+            get {
+                return ResourceManager.GetString("PagesDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The document has 1 page.
+        /// </summary>
+        internal static string PagesDescriptionSingle {
+            get {
+                return ResourceManager.GetString("PagesDescriptionSingle", resourceCulture);
             }
         }
         
@@ -225,6 +270,15 @@ namespace Controls.Viewer.Resources.Lang {
         internal static string SaveAs {
             get {
                 return ResourceManager.GetString("SaveAs", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Searching for printers….
+        /// </summary>
+        internal static string SearchingPrinters {
+            get {
+                return ResourceManager.GetString("SearchingPrinters", resourceCulture);
             }
         }
         

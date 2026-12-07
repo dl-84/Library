@@ -12,8 +12,6 @@ internal class PrinterModel
 
     public required bool IsDefault { get; init; }
 
-    public required bool IsDuplexDefault { get; init; }
-
     public required string QueueName { get; init; }
 
     public required bool SupportsDuplex { get; init; }

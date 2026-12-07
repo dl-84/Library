@@ -5,6 +5,8 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Controls.Viewer.Models;
+using Controls.Viewer.Resources.Lang;
+using Controls.Viewer.Services.Localization;
 
 namespace Controls.Viewer;
 
@@ -13,7 +15,7 @@ internal partial class ViewerPrintDialog : Window
 {
     private const int MaximumPage = 99;
 
-    public ViewerPrintDialog(IReadOnlyList<PrinterModel> printers, int pageCount)
+    public ViewerPrintDialog(int pageCount)
     {
         InitializeComponent();
 
@@ -23,8 +25,20 @@ internal partial class ViewerPrintDialog : Window
         FirstPageInput.Value = 1;
         LastPageInput.Value = pageCount > 0 ? lastPage : 1;
 
+        if (pageCount > 0)
+        {
+            string key = pageCount == 1 ? nameof(Messages.PagesDescriptionSingle) : nameof(Messages.PagesDescription);
+            PagesDescriptionText.Text = string.Format(LocalizationService.Instance[key], pageCount);
+        }
+    }
+
+    public void ShowPrinters(IReadOnlyList<PrinterModel> printers)
+    {
         PrinterComboBox.ItemsSource = printers;
         PrinterComboBox.SelectedItem = printers.FirstOrDefault(printer => printer.IsDefault) ?? printers[0];
+        Form.IsEnabled = true;
+        LoadingBar.IsVisible = false;
+        PrintButton.IsEnabled = true;
     }
 
     protected override void OnKeyDown(KeyEventArgs e)
@@ -76,12 +90,17 @@ internal partial class ViewerPrintDialog : Window
             return;
         }
 
+        bool canChooseColor = printer.ColorValue is not null && printer.GrayValue is not null;
+
+        DefaultPrinterText.Opacity = printer.IsDefault ? 1 : 0;
         ColorSwitch.IsChecked = printer.IsColorDefault;
-        ColorSwitch.IsEnabled = printer.ColorValue is not null && printer.GrayValue is not null;
-        ColorUnsupportedText.IsVisible = printer.ColorValue is null;
-        DuplexSwitch.IsChecked = printer is { SupportsDuplex: true, IsDuplexDefault: true };
+        ColorSwitch.IsEnabled = canChooseColor;
+        ColorDescriptionText.IsVisible = canChooseColor;
+        ColorUnavailableText.IsVisible = !canChooseColor;
+        DuplexSwitch.IsChecked = false;
         DuplexSwitch.IsEnabled = printer.SupportsDuplex;
-        DuplexUnsupportedText.IsVisible = !printer.SupportsDuplex;
+        DuplexDescriptionText.IsVisible = printer.SupportsDuplex;
+        DuplexUnavailableText.IsVisible = !printer.SupportsDuplex;
     }
 
     private void OnPrintClicked(object? sender, RoutedEventArgs e)
