@@ -25,9 +25,7 @@ internal static class FileService
             {
                 DeleteTemporaryFile(path);
             }
-            catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
-            {
-            }
+            catch (Exception exception) when (exception is IOException or UnauthorizedAccessException) { }
         }
     }
 
