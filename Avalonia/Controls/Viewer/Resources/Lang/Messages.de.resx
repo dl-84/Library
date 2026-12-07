@@ -15,6 +15,21 @@
   <data name="Close" xml:space="preserve">
     <value>Schließen</value>
   </data>
+  <data name="ColorPrint" xml:space="preserve">
+    <value>Farbdruck</value>
+  </data>
+  <data name="ColorPrintUnsupported" xml:space="preserve">
+    <value>Dieser Drucker druckt nur schwarzweiß</value>
+  </data>
+  <data name="Copies" xml:space="preserve">
+    <value>Kopien</value>
+  </data>
+  <data name="Duplex" xml:space="preserve">
+    <value>Beidseitig</value>
+  </data>
+  <data name="DuplexUnsupported" xml:space="preserve">
+    <value>Dieser Drucker unterstützt keinen beidseitigen Druck</value>
+  </data>
   <data name="FitHeight" xml:space="preserve">
     <value>Höhe anpassen</value>
   </data>
@@ -27,8 +42,26 @@
   <data name="Minimize" xml:space="preserve">
     <value>Minimieren</value>
   </data>
+  <data name="NoPrinter" xml:space="preserve">
+    <value>Kein Drucker gefunden</value>
+  </data>
+  <data name="Pages" xml:space="preserve">
+    <value>Seiten</value>
+  </data>
+  <data name="PagesAll" xml:space="preserve">
+    <value>Alles</value>
+  </data>
+  <data name="PagesRange" xml:space="preserve">
+    <value>Seitenbereich</value>
+  </data>
+  <data name="PagesTo" xml:space="preserve">
+    <value>bis</value>
+  </data>
   <data name="Print" xml:space="preserve">
     <value>Drucken</value>
+  </data>
+  <data name="Printer" xml:space="preserve">
+    <value>Drucker</value>
   </data>
   <data name="Restore" xml:space="preserve">
     <value>Wiederherstellen</value>

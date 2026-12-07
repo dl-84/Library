@@ -67,6 +67,51 @@ namespace Controls.Viewer.Resources.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Color printing.
+        /// </summary>
+        internal static string ColorPrint {
+            get {
+                return ResourceManager.GetString("ColorPrint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This printer prints black and white only.
+        /// </summary>
+        internal static string ColorPrintUnsupported {
+            get {
+                return ResourceManager.GetString("ColorPrintUnsupported", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Copies.
+        /// </summary>
+        internal static string Copies {
+            get {
+                return ResourceManager.GetString("Copies", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Two-sided.
+        /// </summary>
+        internal static string Duplex {
+            get {
+                return ResourceManager.GetString("Duplex", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This printer does not support two-sided printing.
+        /// </summary>
+        internal static string DuplexUnsupported {
+            get {
+                return ResourceManager.GetString("DuplexUnsupported", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Fit height.
         /// </summary>
         internal static string FitHeight {
@@ -103,11 +148,65 @@ namespace Controls.Viewer.Resources.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to No printer found.
+        /// </summary>
+        internal static string NoPrinter {
+            get {
+                return ResourceManager.GetString("NoPrinter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pages.
+        /// </summary>
+        internal static string Pages {
+            get {
+                return ResourceManager.GetString("Pages", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to All.
+        /// </summary>
+        internal static string PagesAll {
+            get {
+                return ResourceManager.GetString("PagesAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Page range.
+        /// </summary>
+        internal static string PagesRange {
+            get {
+                return ResourceManager.GetString("PagesRange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to to.
+        /// </summary>
+        internal static string PagesTo {
+            get {
+                return ResourceManager.GetString("PagesTo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Print.
         /// </summary>
         internal static string Print {
             get {
                 return ResourceManager.GetString("Print", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Printer.
+        /// </summary>
+        internal static string Printer {
+            get {
+                return ResourceManager.GetString("Printer", resourceCulture);
             }
         }
         

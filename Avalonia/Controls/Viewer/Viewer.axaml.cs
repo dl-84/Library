@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media.Imaging;
+using Controls.Viewer.Models;
 using Controls.Viewer.Resources.Lang;
 using Controls.Viewer.Services.Files;
 using Controls.Viewer.Services.Localization;
@@ -30,6 +31,9 @@ public partial class Viewer : Window
         Viewer,
         IReadOnlyList<byte[]>?
     >(nameof(Images));
+
+    public static readonly StyledProperty<Func<Task<IReadOnlyList<byte[]>>>?> PrintImagesProviderProperty =
+        AvaloniaProperty.Register<Viewer, Func<Task<IReadOnlyList<byte[]>>>?>(nameof(PrintImagesProvider));
 
     public static readonly StyledProperty<string?> SubjectProperty = AvaloniaProperty.Register<Viewer, string?>(
         nameof(Subject)
@@ -73,6 +77,12 @@ public partial class Viewer : Window
     {
         get => GetValue(ImagesProperty);
         set => SetValue(ImagesProperty, value);
+    }
+
+    public Func<Task<IReadOnlyList<byte[]>>>? PrintImagesProvider
+    {
+        get => GetValue(PrintImagesProviderProperty);
+        set => SetValue(PrintImagesProviderProperty, value);
     }
 
     public string? Subject
@@ -136,6 +146,21 @@ public partial class Viewer : Window
         }
     }
 
+    private static IPrinterService CreatePrinterService()
+    {
+        if (OperatingSystem.IsWindows())
+        {
+            return new PrinterServiceWindows();
+        }
+
+        if (OperatingSystem.IsLinux() || OperatingSystem.IsMacOS())
+        {
+            return new PrinterServiceUnix();
+        }
+
+        throw new PlatformNotSupportedException();
+    }
+
     private static void DisposeBitmaps(List<Bitmap> bitmaps)
     {
         foreach (Bitmap bitmap in bitmaps)
@@ -144,9 +169,37 @@ public partial class Viewer : Window
         }
     }
 
-    private static async Task PrintAsync(byte[] document)
+    private async Task PrintAsync(byte[] document)
     {
-        await PrintService.PrintAsync(document, DocumentExtension);
+        IPrinterService printerService = CreatePrinterService();
+
+        DialogOverlay.IsVisible = true;
+
+        try
+        {
+            IReadOnlyList<PrinterModel> printers = await printerService.GetPrintersAsync();
+
+            if (printers.Count == 0)
+            {
+                throw new InvalidOperationException(LocalizationService.Instance[nameof(Messages.NoPrinter)]);
+            }
+
+            ViewerPrintDialog dialog = new(printers, _bitmaps.Count);
+
+            if (await dialog.ShowDialog<PrintSettingsModel?>(this) is { } settings)
+            {
+                await printerService.PrintAsync(
+                    document,
+                    DocumentExtension,
+                    PrintImagesProvider ?? (() => Task.FromResult(Images ?? [])),
+                    settings
+                );
+            }
+        }
+        finally
+        {
+            DialogOverlay.IsVisible = false;
+        }
     }
 
     private async Task RunAsync(Func<byte[], Task> operation)

@@ -15,6 +15,21 @@
   <data name="Close" xml:space="preserve">
     <value>Close</value>
   </data>
+  <data name="ColorPrint" xml:space="preserve">
+    <value>Color printing</value>
+  </data>
+  <data name="ColorPrintUnsupported" xml:space="preserve">
+    <value>This printer prints black and white only</value>
+  </data>
+  <data name="Copies" xml:space="preserve">
+    <value>Copies</value>
+  </data>
+  <data name="Duplex" xml:space="preserve">
+    <value>Two-sided</value>
+  </data>
+  <data name="DuplexUnsupported" xml:space="preserve">
+    <value>This printer does not support two-sided printing</value>
+  </data>
   <data name="FitHeight" xml:space="preserve">
     <value>Fit height</value>
   </data>
@@ -27,8 +42,26 @@
   <data name="Minimize" xml:space="preserve">
     <value>Minimize</value>
   </data>
+  <data name="NoPrinter" xml:space="preserve">
+    <value>No printer found</value>
+  </data>
+  <data name="Pages" xml:space="preserve">
+    <value>Pages</value>
+  </data>
+  <data name="PagesAll" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="PagesRange" xml:space="preserve">
+    <value>Page range</value>
+  </data>
+  <data name="PagesTo" xml:space="preserve">
+    <value>to</value>
+  </data>
   <data name="Print" xml:space="preserve">
     <value>Print</value>
+  </data>
+  <data name="Printer" xml:space="preserve">
+    <value>Printer</value>
   </data>
   <data name="Restore" xml:space="preserve">
     <value>Restore</value>
