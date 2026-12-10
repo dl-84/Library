@@ -180,6 +180,14 @@ public partial class Viewer : Window
         }
     }
 
+    private void OnResizeGripPressed(object? sender, PointerPressedEventArgs e)
+    {
+        if (sender is Control { Tag: WindowEdge edge } && e.GetCurrentPoint(this).Properties.IsLeftButtonPressed)
+        {
+            BeginResizeDrag(edge, e);
+        }
+    }
+
     private async Task PrintAsync(byte[] document)
     {
         IPrinterService printerService = CreatePrinterService();
@@ -189,13 +197,16 @@ public partial class Viewer : Window
         try
         {
             ViewerPrintDialog dialog = new(_bitmaps.Count);
-            Task<PrintSettingsModel?> result = dialog.ShowDialog<PrintSettingsModel?>(this);
+            TaskCompletionSource<PrintSettingsModel?> chosen = new();
+            dialog.Closed += (_, _) => chosen.TrySetResult(null);
+            dialog.PrintRequested += (_, settings) => chosen.TrySetResult(settings);
+            _ = dialog.ShowDialog(this);
 
             try
             {
                 Task<IReadOnlyList<PrinterModel>> getPrintersTask = printerService.GetPrintersAsync();
 
-                if (await Task.WhenAny(getPrintersTask, result) == result)
+                if (await Task.WhenAny(getPrintersTask, chosen.Task) == chosen.Task)
                 {
                     return;
                 }
@@ -215,14 +226,23 @@ public partial class Viewer : Window
                 throw;
             }
 
-            if (await result is { } settings)
+            if (await chosen.Task is { } settings)
             {
-                await printerService.PrintAsync(
-                    document,
-                    DocumentExtension,
-                    PrintImagesProvider ?? (() => Task.FromResult(Images ?? [])),
-                    settings
-                );
+                try
+                {
+                    await printerService.PrintAsync(
+                        document,
+                        DocumentExtension,
+                        PrintImagesProvider ?? (() => Task.FromResult(Images ?? [])),
+                        settings
+                    );
+                }
+                finally
+                {
+                    dialog.Close();
+                }
+
+                Close();
             }
         }
         finally
@@ -269,6 +289,7 @@ public partial class Viewer : Window
     private void UpdateWindowState()
     {
         bool isMaximized = WindowState == WindowState.Maximized;
+        ResizeGrips.IsVisible = !isMaximized;
         TitleBar.ShowMaximized(isMaximized);
         FrameBorder.CornerRadius = isMaximized
             ? new CornerRadius(0)

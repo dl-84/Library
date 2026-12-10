@@ -1,4 +1,4 @@
-<Window x:Class="Controls.Viewer.Viewer"
+﻿<Window x:Class="Controls.Viewer.Viewer"
         xmlns="https://github.com/avaloniaui"
         xmlns:local="using:Controls.Viewer"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -6,7 +6,7 @@
         MinHeight="400"
         MinWidth="600"
         TransparencyLevelHint="Transparent"
-        WindowDecorations="BorderOnly"
+        WindowDecorations="None"
         WindowStartupLocation="CenterScreen">
 
     <Window.Resources>
@@ -42,6 +42,58 @@
             <Border x:Name="DialogOverlay"
                     Background="{DynamicResource OverlayBrush}"
                     IsVisible="False" />
+            <Grid x:Name="ResizeGrips"
+                  ColumnDefinitions="6,*,6"
+                  RowDefinitions="6,*,6">
+                <Border Grid.Row="0"
+                        Grid.Column="0"
+                        Background="Transparent"
+                        Cursor="TopLeftCorner"
+                        PointerPressed="OnResizeGripPressed"
+                        Tag="{x:Static WindowEdge.NorthWest}" />
+                <Border Grid.Row="0"
+                        Grid.Column="1"
+                        Background="Transparent"
+                        Cursor="SizeNorthSouth"
+                        PointerPressed="OnResizeGripPressed"
+                        Tag="{x:Static WindowEdge.North}" />
+                <Border Grid.Row="0"
+                        Grid.Column="2"
+                        Background="Transparent"
+                        Cursor="TopRightCorner"
+                        PointerPressed="OnResizeGripPressed"
+                        Tag="{x:Static WindowEdge.NorthEast}" />
+                <Border Grid.Row="1"
+                        Grid.Column="0"
+                        Background="Transparent"
+                        Cursor="SizeWestEast"
+                        PointerPressed="OnResizeGripPressed"
+                        Tag="{x:Static WindowEdge.West}" />
+                <Border Grid.Row="1"
+                        Grid.Column="2"
+                        Background="Transparent"
+                        Cursor="SizeWestEast"
+                        PointerPressed="OnResizeGripPressed"
+                        Tag="{x:Static WindowEdge.East}" />
+                <Border Grid.Row="2"
+                        Grid.Column="0"
+                        Background="Transparent"
+                        Cursor="BottomLeftCorner"
+                        PointerPressed="OnResizeGripPressed"
+                        Tag="{x:Static WindowEdge.SouthWest}" />
+                <Border Grid.Row="2"
+                        Grid.Column="1"
+                        Background="Transparent"
+                        Cursor="SizeNorthSouth"
+                        PointerPressed="OnResizeGripPressed"
+                        Tag="{x:Static WindowEdge.South}" />
+                <Border Grid.Row="2"
+                        Grid.Column="2"
+                        Background="Transparent"
+                        Cursor="BottomRightCorner"
+                        PointerPressed="OnResizeGripPressed"
+                        Tag="{x:Static WindowEdge.SouthEast}" />
+            </Grid>
         </Panel>
     </Border>
 </Window>

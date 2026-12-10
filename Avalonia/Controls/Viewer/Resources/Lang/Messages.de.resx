@@ -75,6 +75,9 @@
   <data name="Print" xml:space="preserve">
     <value>Drucken</value>
   </data>
+  <data name="PrintPreparing" xml:space="preserve">
+    <value>Druckauftrag wird vorbereitet. Das Fenster schließt danach.</value>
+  </data>
   <data name="Printer" xml:space="preserve">
     <value>Drucker</value>
   </data>

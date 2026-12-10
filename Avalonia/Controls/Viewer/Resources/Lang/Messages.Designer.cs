@@ -256,6 +256,15 @@ namespace Controls.Viewer.Resources.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Preparing print job. This window closes afterwards..
+        /// </summary>
+        internal static string PrintPreparing {
+            get {
+                return ResourceManager.GetString("PrintPreparing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Restore.
         /// </summary>
         internal static string Restore {

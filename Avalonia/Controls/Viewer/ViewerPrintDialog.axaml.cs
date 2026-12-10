@@ -15,6 +15,8 @@ internal partial class ViewerPrintDialog : Window
 {
     private const int MaximumPage = 99;
 
+    private bool _isBusy;
+
     public ViewerPrintDialog(int pageCount)
     {
         InitializeComponent();
@@ -32,6 +34,8 @@ internal partial class ViewerPrintDialog : Window
         }
     }
 
+    public event EventHandler<PrintSettingsModel>? PrintRequested;
+
     public void ShowPrinters(IReadOnlyList<PrinterModel> printers)
     {
         PrinterComboBox.ItemsSource = printers;
@@ -45,7 +49,7 @@ internal partial class ViewerPrintDialog : Window
     {
         base.OnKeyDown(e);
 
-        if (e.Key == Key.Escape)
+        if (e.Key == Key.Escape && !_isBusy)
         {
             Close();
         }
@@ -112,7 +116,15 @@ internal partial class ViewerPrintDialog : Window
 
         bool isRange = PageRangeRadioButton.IsChecked == true;
 
-        Close(
+        _isBusy = true;
+        CloseButton.IsEnabled = false;
+        Form.IsEnabled = false;
+        LoadingBar.IsVisible = true;
+        PrintButton.IsEnabled = false;
+        PrintInfoText.IsVisible = true;
+
+        PrintRequested?.Invoke(
+            this,
             new PrintSettingsModel
             {
                 Copies = (int)(CopiesInput.Value ?? 1),

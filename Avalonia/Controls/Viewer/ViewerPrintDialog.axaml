@@ -34,7 +34,8 @@
                                Classes="h4"
                                Text="{extensions:Localization Print}"
                                VerticalAlignment="Center" />
-                    <Border Grid.Column="1"
+                    <Border x:Name="CloseButton"
+                            Grid.Column="1"
                             AutomationProperties.Name="{extensions:Localization Close}"
                             Classes="icon-action"
                             Padding="6"
@@ -205,19 +206,30 @@
                 </Grid>
             </StackPanel>
 
-            <Button x:Name="PrintButton"
-                    Grid.Row="2"
-                    Click="OnPrintClicked"
-                    HorizontalAlignment="Right"
-                    Margin="0,0,16,16"
-                    IsEnabled="False">
-                <StackPanel Classes="button-content">
-                    <Viewbox Classes="button-icon">
-                        <Path Data="{DynamicResource PrinterOutlineIcon}" />
-                    </Viewbox>
-                    <TextBlock Text="{extensions:Localization Print}" />
-                </StackPanel>
-            </Button>
+            <Border Grid.Row="2"
+                    BorderBrush="{DynamicResource BorderLightBrush}"
+                    BorderThickness="0,1,0,0"
+                    Padding="16">
+                <Grid ColumnDefinitions="*,Auto">
+                    <TextBlock x:Name="PrintInfoText"
+                               Grid.Column="0"
+                               Classes="settings-row-description"
+                               Text="{extensions:Localization PrintPreparing}"
+                               VerticalAlignment="Center"
+                               IsVisible="False" />
+                    <Button x:Name="PrintButton"
+                            Grid.Column="1"
+                            Click="OnPrintClicked"
+                            IsEnabled="False">
+                        <StackPanel Classes="button-content">
+                            <Viewbox Classes="button-icon">
+                                <Path Data="{DynamicResource PrinterOutlineIcon}" />
+                            </Viewbox>
+                            <TextBlock Text="{extensions:Localization Print}" />
+                        </StackPanel>
+                    </Button>
+                </Grid>
+            </Border>
         </Grid>
     </Border>
 </Window>
