@@ -6,8 +6,8 @@
     <Color x:Key="NearBlackColor">#FF161922</Color>
     <Color x:Key="SecondaryColor">#FF8bba30</Color>
     <Color x:Key="SecondaryDarkColor">#FF6f9526</Color>
-    <Color x:Key="InteractiveColor">#FF1b4f5f</Color>
-    <Color x:Key="InteractiveDarkColor">#FF143f4c</Color>
+    <Color x:Key="InteractiveColor">#FF2f6690</Color>
+    <Color x:Key="InteractiveDarkColor">#FF25527a</Color>
     <Color x:Key="NavigationDividerColor">#FF153b48</Color>
     <Color x:Key="NavigationHoverColor">#1AFFFFFF</Color>
     <Color x:Key="NavigationStatusErrorColor">#FFe06666</Color>
@@ -17,24 +17,24 @@
 
     <Color x:Key="TextPrimaryColor">#FF333333</Color>
     <Color x:Key="TextSecondaryColor">#FF626262</Color>
-    <Color x:Key="TextMutedColor">#FF677880</Color>
+    <Color x:Key="TextMutedColor">#FF6e7778</Color>
     <Color x:Key="TextDisabledColor">#FF7d8d93</Color>
     <Color x:Key="TextOnDarkColor">#FFf9f9f9</Color>
     <Color x:Key="TextWhiteColor">#FFFFFFFF</Color>
-    <Color x:Key="TableHeaderTextColor">#FF5e6e78</Color>
+    <Color x:Key="TableHeaderTextColor">#FF666f72</Color>
 
     <Color x:Key="BackgroundWhiteColor">#FFFFFFFF</Color>
-    <Color x:Key="BackgroundLightColor">#FFeef1f2</Color>
-    <Color x:Key="BackgroundMutedColor">#FFf0f4f5</Color>
+    <Color x:Key="BackgroundLightColor">#FFf1f2f0</Color>
+    <Color x:Key="BackgroundMutedColor">#FFf4f4f1</Color>
     <Color x:Key="SuccessColor">#FF5f8020</Color>
     <Color x:Key="WarningColor">#FF8a6a08</Color>
     <Color x:Key="ErrorColor">#FFc23b3b</Color>
     <Color x:Key="ErrorDarkColor">#FFa22f2f</Color>
 
-    <Color x:Key="BorderLightColor">#FFe1e6e8</Color>
+    <Color x:Key="BorderLightColor">#FFe6e7e3</Color>
     <Color x:Key="BorderInputColor">#FF84979d</Color>
     <Color x:Key="BorderMediumColor">#FFcccccc</Color>
-    <Color x:Key="BorderTableColor">#FFd7dee1</Color>
+    <Color x:Key="BorderTableColor">#FFdcdedb</Color>
 
     <Color x:Key="OverlayColor">#99000000</Color>
 </ResourceDictionary>
