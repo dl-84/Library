@@ -53,7 +53,7 @@
     <SolidColorBrush x:Key="InputBorderBrush"
                      Color="{DynamicResource BorderInputColor}" />
     <SolidColorBrush x:Key="InputForegroundBrush"
-                     Color="{DynamicResource TextSecondaryColor}" />
+                     Color="{DynamicResource TextPrimaryColor}" />
     <SolidColorBrush x:Key="InputPlaceholderBrush"
                      Color="{DynamicResource TextMutedColor}" />
 

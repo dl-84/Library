@@ -23,6 +23,10 @@
         <Setter Property="TextElement.Foreground" Value="{DynamicResource PrimaryForegroundBrush}" />
     </Style>
 
+    <Style Selector="Button:focus-visible TextBlock">
+        <Setter Property="TextDecorations" Value="Underline" />
+    </Style>
+
     <Style Selector="Button:pressed /template/ ContentPresenter#PART_ContentPresenter">
         <Setter Property="Background" Value="{DynamicResource InteractiveHoverBrush}" />
         <Setter Property="Opacity" Value="0.85" />

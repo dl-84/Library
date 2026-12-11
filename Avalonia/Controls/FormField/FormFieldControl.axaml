@@ -6,8 +6,14 @@
              x:DataType="local:FormFieldControl">
 
     <StackPanel Spacing="4">
-        <TextBlock Classes="label"
-                   Text="{Binding #Root.Label}" />
+        <StackPanel Orientation="Horizontal"
+                    Spacing="2">
+            <TextBlock Classes="label"
+                       Text="{Binding #Root.Label}" />
+            <TextBlock Classes="label required-marker"
+                       Text="*"
+                       IsVisible="{Binding #Root.IsRequired}" />
+        </StackPanel>
         <TextBox x:Name="InputTextBox"
                  Classes.error="{Binding #Root.IsError}"
                  MaxLength="{Binding #Root.MaxLength}"

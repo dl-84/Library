@@ -62,8 +62,12 @@
         <Setter Property="FontFamily" Value="{DynamicResource FontHeading}" />
         <Setter Property="FontSize" Value="{DynamicResource FontSizeSmall}" />
         <Setter Property="FontWeight" Value="Medium" />
-        <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource TableHeaderTextBrush}" />
         <Setter Property="LetterSpacing" Value="0" />
+    </Style>
+
+    <Style Selector="TextBlock.required-marker">
+        <Setter Property="Foreground" Value="{DynamicResource InteractiveBrush}" />
     </Style>
 
     <Style Selector="TextBlock.on-dark">

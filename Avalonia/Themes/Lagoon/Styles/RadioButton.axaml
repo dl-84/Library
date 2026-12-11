@@ -1,4 +1,4 @@
-<Styles xmlns="https://github.com/avaloniaui"
+﻿<Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <Style Selector="RadioButton">
@@ -29,6 +29,10 @@
 
     <Style Selector="RadioButton:checked /template/ Ellipse#CheckGlyph">
         <Setter Property="Fill" Value="{DynamicResource TextWhiteBrush}" />
+    </Style>
+
+    <Style Selector="RadioButton:focus-visible AccessText">
+        <Setter Property="TextDecorations" Value="Underline" />
     </Style>
 
     <Style Selector="RadioButton:disabled">

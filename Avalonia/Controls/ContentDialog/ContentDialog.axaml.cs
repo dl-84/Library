@@ -26,6 +26,11 @@ public partial class ContentDialog : Window
         string?
     >(nameof(DialogTitle));
 
+    public static readonly StyledProperty<string?> ErrorTextProperty = AvaloniaProperty.Register<
+        ContentDialog,
+        string?
+    >(nameof(ErrorText));
+
     public static readonly StyledProperty<bool> IsDangerProperty = AvaloniaProperty.Register<ContentDialog, bool>(
         nameof(IsDanger)
     );
@@ -60,6 +65,8 @@ public partial class ContentDialog : Window
         string?
     >(nameof(SubmitText));
 
+    private bool _isSubmitting;
+
     public ContentDialog()
     {
         InitializeComponent();
@@ -84,6 +91,12 @@ public partial class ContentDialog : Window
     {
         get => GetValue(DialogTitleProperty);
         set => SetValue(DialogTitleProperty, value);
+    }
+
+    public string? ErrorText
+    {
+        get => GetValue(ErrorTextProperty);
+        set => SetValue(ErrorTextProperty, value);
     }
 
     public bool IsDanger
@@ -128,6 +141,8 @@ public partial class ContentDialog : Window
         set => SetValue(SubmitTextProperty, value);
     }
 
+    public Func<Task<string?>>? SubmitAction { get; set; }
+
     public Func<bool>? SubmitValidator { get; set; }
 
     protected override void OnKeyDown(KeyEventArgs e)
@@ -157,12 +172,7 @@ public partial class ContentDialog : Window
 
     private void OnSubmitClicked(object? sender, RoutedEventArgs e)
     {
-        if (SubmitValidator?.Invoke() == false)
-        {
-            return;
-        }
-
-        Close(true);
+        _ = ExecuteSubmitAsync();
     }
 
     private async Task CopyToClipboardAsync()
@@ -171,5 +181,36 @@ public partial class ContentDialog : Window
         {
             await Clipboard.SetTextAsync(CopyText);
         }
+    }
+
+    private async Task ExecuteSubmitAsync()
+    {
+        if (_isSubmitting || SubmitValidator?.Invoke() == false)
+        {
+            return;
+        }
+
+        if (SubmitAction is not null)
+        {
+            _isSubmitting = true;
+            ErrorText = null;
+
+            try
+            {
+                string? error = await SubmitAction();
+
+                if (error is not null)
+                {
+                    ErrorText = error;
+                    return;
+                }
+            }
+            finally
+            {
+                _isSubmitting = false;
+            }
+        }
+
+        Close(true);
     }
 }

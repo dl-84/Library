@@ -59,6 +59,15 @@
                             Content="{Binding DialogContent}"
                             Margin="16,24" />
 
+            <TextBlock Grid.Row="2"
+                       Classes="hint-error"
+                       FontSize="{DynamicResource FontSizeBody}"
+                       HorizontalAlignment="Left"
+                       Margin="16,0,0,16"
+                       Text="{Binding ErrorText}"
+                       VerticalAlignment="Center"
+                       IsVisible="{Binding ErrorText, Converter={x:Static converters:StringConverters.IsNotNullOrEmpty}}" />
+
             <StackPanel Grid.Row="2"
                         HorizontalAlignment="Right"
                         Margin="0,0,16,16"
