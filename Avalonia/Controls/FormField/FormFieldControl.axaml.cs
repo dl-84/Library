@@ -98,6 +98,11 @@ public partial class FormFieldControl : UserControl
         set => SetValue(TextProperty, value);
     }
 
+    public void FocusInput()
+    {
+        InputTextBox.Focus(NavigationMethod.Tab);
+    }
+
     private void OnClearIconPressed(object? sender, PointerPressedEventArgs e) => InputTextBox.Text = string.Empty;
 
     private void OnTextInput(object? sender, TextInputEventArgs e)
