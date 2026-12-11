@@ -20,6 +20,7 @@
     <StyleInclude Source="avares://Lagoon/Styles/Calendar.axaml" />
     <StyleInclude Source="avares://Lagoon/Styles/CheckBox.axaml" />
     <StyleInclude Source="avares://Lagoon/Styles/ComboBox.axaml" />
+    <StyleInclude Source="avares://Lagoon/Styles/Control.axaml" />
     <StyleInclude Source="avares://Lagoon/Styles/DataGrid.axaml" />
     <StyleInclude Source="avares://Lagoon/Styles/Expander.axaml" />
     <StyleInclude Source="avares://Lagoon/Styles/Grid.axaml" />
