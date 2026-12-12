@@ -21,14 +21,16 @@
                     Background="{DynamicResource SurfaceBrush}"
                     BorderBrush="{DynamicResource BorderLightBrush}"
                     BorderThickness="0,0,0,1"
-                    Padding="16,12">
-                <TextBlock FontSize="16"
-                           Foreground="{DynamicResource PrimaryBrush}"
-                           Text="{Binding DialogTitle}" />
+                    Padding="16,15">
+                <Grid Height="26">
+                    <TextBlock Classes="h4"
+                               Text="{Binding DialogTitle}"
+                               VerticalAlignment="Center" />
+                </Grid>
             </Border>
 
             <StackPanel Grid.Row="1"
-                        Margin="24,20,24,24"
+                        Margin="24"
                         Spacing="12">
                 <ProgressBar Foreground="{DynamicResource SuccessBrush}"
                              IsIndeterminate="True" />

@@ -28,7 +28,7 @@
                     Background="{DynamicResource SurfaceBrush}"
                     BorderBrush="{DynamicResource BorderLightBrush}"
                     BorderThickness="0,0,0,1"
-                    Padding="16,12">
+                    Padding="16,15">
                 <Grid ColumnDefinitions="*,Auto,Auto"
                       ColumnSpacing="{DynamicResource SpacingMedium}">
                     <TextBlock Grid.Column="0"
@@ -60,18 +60,23 @@
                             Content="{Binding DialogContent}"
                             Margin="16,24" />
 
+            <Border Grid.Row="2"
+                    Background="{DynamicResource BorderLightBrush}"
+                    Height="1"
+                    VerticalAlignment="Top" />
+
             <TextBlock Grid.Row="2"
                        Classes="hint-error"
                        FontSize="{DynamicResource FontSizeBody}"
                        HorizontalAlignment="Left"
-                       Margin="16,0,0,16"
+                       Margin="16,17,0,16"
                        Text="{Binding ErrorText}"
                        VerticalAlignment="Center"
                        IsVisible="{Binding ErrorText, Converter={x:Static converters:StringConverters.IsNotNullOrEmpty}}" />
 
             <StackPanel Grid.Row="2"
                         HorizontalAlignment="Right"
-                        Margin="0,0,16,16"
+                        Margin="0,17,16,16"
                         Orientation="Horizontal"
                         Spacing="{DynamicResource SpacingMedium}">
                 <iconButton:IconButtonControl Classes="outline"

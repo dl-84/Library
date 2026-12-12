@@ -29,7 +29,7 @@
                     Background="{DynamicResource SurfaceBrush}"
                     BorderBrush="{DynamicResource BorderLightBrush}"
                     BorderThickness="0,0,0,1"
-                    Padding="16,12">
+                    Padding="16,15">
                 <Grid ColumnDefinitions="*,Auto,Auto"
                       ColumnSpacing="{DynamicResource SpacingMedium}">
                     <TextBlock Grid.Column="0"
@@ -58,7 +58,7 @@
             </Border>
 
             <StackPanel Grid.Row="1"
-                        Margin="24,20,24,20"
+                        Margin="24"
                         Orientation="Horizontal"
                         Spacing="16">
                 <Path x:Name="IconImage"
