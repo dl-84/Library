@@ -18,6 +18,7 @@
     <StyleInclude Source="avares://Lagoon/Styles/Border.axaml" />
     <StyleInclude Source="avares://Lagoon/Styles/Button.axaml" />
     <StyleInclude Source="avares://Lagoon/Styles/Calendar.axaml" />
+    <StyleInclude Source="avares://Lagoon/Styles/CalendarDatePicker.axaml" />
     <StyleInclude Source="avares://Lagoon/Styles/CheckBox.axaml" />
     <StyleInclude Source="avares://Lagoon/Styles/ComboBox.axaml" />
     <StyleInclude Source="avares://Lagoon/Styles/Control.axaml" />

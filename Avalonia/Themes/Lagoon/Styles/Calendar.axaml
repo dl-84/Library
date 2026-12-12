@@ -1,25 +1,195 @@
-<Styles xmlns="https://github.com/avaloniaui"
+﻿<Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <Style Selector="CalendarItem">
         <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderLightBrush}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource CornerRadiusSmall}" />
         <Setter Property="FontFamily" Value="{DynamicResource FontBody}" />
+        <Setter Property="DayTitleTemplate">
+            <Template x:DataType="x:String">
+                <TextBlock FontWeight="Medium"
+                           Foreground="{DynamicResource TableHeaderTextBrush}"
+                           HorizontalAlignment="Center"
+                           Text="{Binding}"
+                           VerticalAlignment="Center" />
+            </Template>
+        </Setter>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        Padding="12">
+                    <Grid Grid.IsSharedSizeScope="True"
+                          RowDefinitions="40,*">
+                        <Grid ColumnDefinitions="Auto,*,Auto">
+                            <Button Grid.Column="0"
+                                    Height="32"
+                                    Name="PART_PreviousButton"
+                                    Width="32">
+                                <Button.Template>
+                                    <ControlTemplate>
+                                        <Border Background="Transparent"
+                                                CornerRadius="16"
+                                                Name="CalendarNavigationFrame">
+                                            <Path Data="M15,6 L9,12 L15,18"
+                                                  Height="14"
+                                                  HorizontalAlignment="Center"
+                                                  Stretch="Uniform"
+                                                  Stroke="{DynamicResource TextPrimaryBrush}"
+                                                  StrokeJoin="Round"
+                                                  StrokeLineCap="Round"
+                                                  StrokeThickness="1.5"
+                                                  VerticalAlignment="Center"
+                                                  Width="14" />
+                                        </Border>
+                                    </ControlTemplate>
+                                </Button.Template>
+                            </Button>
+                            <Button Grid.Column="1"
+                                    HorizontalAlignment="Center"
+                                    Name="PART_HeaderButton"
+                                    VerticalAlignment="Center">
+                                <Button.Template>
+                                    <ControlTemplate>
+                                        <ContentPresenter Content="{TemplateBinding Content}"
+                                                          FontWeight="Medium"
+                                                          Foreground="{DynamicResource TextPrimaryBrush}"
+                                                          Name="CalendarHeaderContent" />
+                                    </ControlTemplate>
+                                </Button.Template>
+                            </Button>
+                            <Button Grid.Column="2"
+                                    Height="32"
+                                    Name="PART_NextButton"
+                                    Width="32">
+                                <Button.Template>
+                                    <ControlTemplate>
+                                        <Border Background="Transparent"
+                                                CornerRadius="16"
+                                                Name="CalendarNavigationFrame">
+                                            <Path Data="M9,6 L15,12 L9,18"
+                                                  Height="14"
+                                                  HorizontalAlignment="Center"
+                                                  Stretch="Uniform"
+                                                  Stroke="{DynamicResource TextPrimaryBrush}"
+                                                  StrokeJoin="Round"
+                                                  StrokeLineCap="Round"
+                                                  StrokeThickness="1.5"
+                                                  VerticalAlignment="Center"
+                                                  Width="14" />
+                                        </Border>
+                                    </ControlTemplate>
+                                </Button.Template>
+                            </Button>
+                        </Grid>
+                        <Border Grid.Row="0"
+                                Background="{DynamicResource BorderLightBrush}"
+                                Height="1"
+                                VerticalAlignment="Bottom" />
+                        <Grid Grid.Row="1"
+                              Name="PART_ElementWeekNumberLabels"
+                              IsVisible="False" />
+                        <Grid Grid.Row="1"
+                              Margin="0,8,0,0"
+                              MinHeight="260"
+                              Name="PART_MonthView"
+                              IsVisible="False">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="36" />
+                                <RowDefinition Height="Auto"
+                                               SharedSizeGroup="CalendarMonthViewWeekRow" />
+                                <RowDefinition Height="Auto"
+                                               SharedSizeGroup="CalendarMonthViewWeekRow" />
+                                <RowDefinition Height="Auto"
+                                               SharedSizeGroup="CalendarMonthViewWeekRow" />
+                                <RowDefinition Height="Auto"
+                                               SharedSizeGroup="CalendarMonthViewWeekRow" />
+                                <RowDefinition Height="Auto"
+                                               SharedSizeGroup="CalendarMonthViewWeekRow" />
+                                <RowDefinition Height="Auto"
+                                               SharedSizeGroup="CalendarMonthViewWeekRow" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                        </Grid>
+                        <Grid Grid.Row="1"
+                              MinHeight="260"
+                              Name="PART_YearView"
+                              IsVisible="False">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                        </Grid>
+                    </Grid>
+                </Border>
+            </ControlTemplate>
+        </Setter>
     </Style>
 
-    <Style Selector="CalendarDayButton:selected">
-        <Setter Property="Background" Value="{DynamicResource InteractiveBrush}" />
-        <Setter Property="Foreground" Value="{DynamicResource TextWhiteBrush}" />
-    </Style>
-
-    <Style Selector="CalendarDayButton:today">
+    <Style Selector="CalendarItem /template/ Button:pointerover /template/ Border#CalendarNavigationFrame">
         <Setter Property="Background" Value="{DynamicResource AppBackgroundTintBrush}" />
+    </Style>
+
+    <Style Selector="CalendarDayButton">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Margin" Value="1" />
+        <Setter Property="MinHeight" Value="36" />
+        <Setter Property="MinWidth" Value="36" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="{TemplateBinding Background}"
+                        CornerRadius="18"
+                        Name="CalendarDayFrame">
+                    <ContentPresenter Content="{TemplateBinding Content}"
+                                      HorizontalAlignment="Center"
+                                      Name="CalendarDayContent"
+                                      VerticalAlignment="Center" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+
+    <Style Selector="CalendarDayButton /template/ ContentPresenter#CalendarDayContent">
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    </Style>
+
+    <Style Selector="CalendarDayButton:inactive /template/ ContentPresenter#CalendarDayContent">
+        <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+    </Style>
+
+    <Style Selector="CalendarDayButton:today /template/ ContentPresenter#CalendarDayContent">
+        <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="Foreground" Value="{DynamicResource InteractiveBrush}" />
-        <Setter Property="FontWeight" Value="Bold" />
     </Style>
 
-    <Style Selector="CalendarDayButton:pointerover">
+    <Style Selector="CalendarDayButton:blackout /template/ ContentPresenter#CalendarDayContent, CalendarDayButton:disabled /template/ ContentPresenter#CalendarDayContent">
+        <Setter Property="Foreground" Value="{DynamicResource TextDisabledBrush}" />
+    </Style>
+
+    <Style Selector="CalendarDayButton:pointerover /template/ Border#CalendarDayFrame">
         <Setter Property="Background" Value="{DynamicResource AppBackgroundTintBrush}" />
+    </Style>
+
+    <Style Selector="CalendarDayButton:selected /template/ Border#CalendarDayFrame">
+        <Setter Property="Background" Value="{DynamicResource BorderLightBrush}" />
     </Style>
 
 </Styles>

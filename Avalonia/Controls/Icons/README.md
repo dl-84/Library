@@ -103,6 +103,7 @@ Ohne die `icon-action`-Klasse (aus dem Lagoon-Theme) hat der `Path` keinen `Stro
 | `RotateCcwOutlineIcon` | [`rotate-ccw`](https://lucide.dev/icons/rotate-ccw) |
 | `SaveOutlineIcon` | [`save`](https://lucide.dev/icons/save) |
 | `ScaleOutlineIcon` | [`scale`](https://lucide.dev/icons/scale) |
+| `SearchOutlineIcon` | [`search`](https://lucide.dev/icons/search) |
 | `SettingsOutlineIcon` | [`settings`](https://lucide.dev/icons/settings) |
 | `SquareOutlineIcon` | [`square`](https://lucide.dev/icons/square) |
 | `TargetOutlineIcon` | [`target`](https://lucide.dev/icons/target) |
