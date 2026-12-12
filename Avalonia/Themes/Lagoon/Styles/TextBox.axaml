@@ -17,6 +17,10 @@
         <Setter Property="VerticalContentAlignment" Value="Center" />
     </Style>
 
+    <Style Selector="TextBox[AcceptsReturn=False]">
+        <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Disabled" />
+    </Style>
+
     <Style Selector="TextBox /template/ TextBlock#PART_Watermark">
         <Setter Property="Foreground" Value="{DynamicResource InputPlaceholderBrush}" />
     </Style>
