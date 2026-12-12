@@ -1,0 +1,133 @@
+﻿<UserControl x:Class="Controls.TimeInput.TimeInputControl"
+             x:Name="Root"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:converters="using:Avalonia.Data.Converters"
+             xmlns:local="using:Controls.TimeInput"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:DataType="local:TimeInputControl">
+
+    <StackPanel HorizontalAlignment="Left"
+                Spacing="4"
+                Width="170">
+        <StackPanel Orientation="Horizontal"
+                    Spacing="2"
+                    IsVisible="{Binding #Root.Label, Converter={x:Static converters:StringConverters.IsNotNullOrEmpty}}">
+            <TextBlock Classes="label"
+                       Text="{Binding #Root.Label}" />
+            <TextBlock Classes="label required-marker"
+                       Text="*"
+                       IsVisible="{Binding #Root.IsRequired}" />
+        </StackPanel>
+
+        <Grid x:Name="InputRow"
+              ColumnDefinitions="*,Auto">
+            <Grid.Styles>
+                <Style Selector="Button#ClockButton:pointerover /template/ Border#ClockButtonFrame">
+                    <Setter Property="Background" Value="{DynamicResource AppBackgroundTintBrush}" />
+                </Style>
+            </Grid.Styles>
+
+            <TextBox x:Name="InputTextBox"
+                     Grid.Column="0"
+                     CornerRadius="5,0,0,5"
+                     MaxLength="5" />
+
+            <Button x:Name="ClockButton"
+                    Grid.Column="1"
+                    Click="OnClockButtonClicked"
+                    Focusable="False"
+                    Height="36"
+                    Margin="-1,0,0,0"
+                    Width="36">
+                <Button.Template>
+                    <ControlTemplate>
+                        <Border x:Name="ClockButtonFrame"
+                                Background="{DynamicResource AppBackgroundAltBrush}"
+                                BorderBrush="{DynamicResource InputBorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="0,5,5,0">
+                            <Path Data="M12,6 L12,12 L16,14 M2,12 A10,10 0 1 0 22,12 A10,10 0 1 0 2,12"
+                                  Height="16"
+                                  HorizontalAlignment="Center"
+                                  Stretch="Uniform"
+                                  Stroke="{DynamicResource InteractiveBrush}"
+                                  StrokeJoin="Round"
+                                  StrokeLineCap="Round"
+                                  StrokeThickness="1.5"
+                                  VerticalAlignment="Center"
+                                  Width="16" />
+                        </Border>
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
+
+            <Popup x:Name="TimePopup"
+                   Grid.Column="0"
+                   IsLightDismissEnabled="True"
+                   Placement="BottomEdgeAlignedLeft"
+                   PlacementTarget="{Binding #InputRow}">
+                <Border Background="{DynamicResource SurfaceBrush}"
+                        BorderBrush="{DynamicResource BorderLightBrush}"
+                        BorderThickness="1"
+                        CornerRadius="{DynamicResource CornerRadiusSmall}"
+                        Margin="0,4,0,0"
+                        MinWidth="{Binding #InputRow.Bounds.Width}"
+                        Padding="24,16">
+                    <StackPanel HorizontalAlignment="Center"
+                                Orientation="Horizontal"
+                                Spacing="24">
+                        <StackPanel Spacing="8">
+                            <Border Classes="icon-action"
+                                    HorizontalAlignment="Center"
+                                    Padding="8"
+                                    PointerPressed="OnHourUpPressed">
+                                <Path Data="M6,15 L12,9 L18,15"
+                                      Height="14"
+                                      Width="14" />
+                            </Border>
+                            <TextBlock x:Name="HourText"
+                                       Foreground="{DynamicResource TextPrimaryBrush}"
+                                       HorizontalAlignment="Center"
+                                       Text="--" />
+                            <Border Classes="icon-action"
+                                    HorizontalAlignment="Center"
+                                    Padding="8"
+                                    PointerPressed="OnHourDownPressed">
+                                <Path Data="M6,9 L12,15 L18,9"
+                                      Height="14"
+                                      Width="14" />
+                            </Border>
+                        </StackPanel>
+
+                        <TextBlock Foreground="{DynamicResource TextPrimaryBrush}"
+                                   Text=":"
+                                   VerticalAlignment="Center" />
+
+                        <StackPanel Spacing="8">
+                            <Border Classes="icon-action"
+                                    HorizontalAlignment="Center"
+                                    Padding="8"
+                                    PointerPressed="OnMinuteUpPressed">
+                                <Path Data="M6,15 L12,9 L18,15"
+                                      Height="14"
+                                      Width="14" />
+                            </Border>
+                            <TextBlock x:Name="MinuteText"
+                                       Foreground="{DynamicResource TextPrimaryBrush}"
+                                       HorizontalAlignment="Center"
+                                       Text="--" />
+                            <Border Classes="icon-action"
+                                    HorizontalAlignment="Center"
+                                    Padding="8"
+                                    PointerPressed="OnMinuteDownPressed">
+                                <Path Data="M6,9 L12,15 L18,9"
+                                      Height="14"
+                                      Width="14" />
+                            </Border>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </Popup>
+        </Grid>
+    </StackPanel>
+</UserControl>
