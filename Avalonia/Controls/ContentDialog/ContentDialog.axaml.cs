@@ -16,9 +16,19 @@ namespace Controls.ContentDialog;
 /// <inheritdoc/>
 public partial class ContentDialog : Window
 {
+    public static readonly StyledProperty<string?> CopiedToolTipProperty = AvaloniaProperty.Register<
+        ContentDialog,
+        string?
+    >(nameof(CopiedToolTip));
+
     public static readonly StyledProperty<string?> CopyTextProperty = AvaloniaProperty.Register<ContentDialog, string?>(
         nameof(CopyText)
     );
+
+    public static readonly StyledProperty<string?> CopyToolTipProperty = AvaloniaProperty.Register<
+        ContentDialog,
+        string?
+    >(nameof(CopyToolTip));
 
     public static readonly StyledProperty<object?> DialogContentProperty = AvaloniaProperty.Register<
         ContentDialog,
@@ -79,10 +89,22 @@ public partial class ContentDialog : Window
 
     public event EventHandler? SecondaryRequested;
 
+    public string? CopiedToolTip
+    {
+        get => GetValue(CopiedToolTipProperty);
+        set => SetValue(CopiedToolTipProperty, value);
+    }
+
     public string? CopyText
     {
         get => GetValue(CopyTextProperty);
         set => SetValue(CopyTextProperty, value);
+    }
+
+    public string? CopyToolTip
+    {
+        get => GetValue(CopyToolTipProperty);
+        set => SetValue(CopyToolTipProperty, value);
     }
 
     public object? DialogContent
@@ -187,6 +209,7 @@ public partial class ContentDialog : Window
         CopyIcon.Margin = new Thickness((Constants.CopyIconSize - Constants.CopiedIconSize) / 2);
         CopyIcon.VerticalAlignment = VerticalAlignment.Center;
         CopyIcon.Width = Constants.CopiedIconSize;
+        ToolTip.SetTip(CopyButton, CopiedToolTip);
     }
 
     private void ShowCopyIcon()
@@ -197,6 +220,8 @@ public partial class ContentDialog : Window
         CopyIcon.Margin = new Thickness(0);
         CopyIcon.ClearValue(Layoutable.VerticalAlignmentProperty);
         CopyIcon.Width = Constants.CopyIconSize;
+        ToolTip.SetIsOpen(CopyButton, false);
+        ToolTip.SetTip(CopyButton, CopyToolTip);
     }
 
     private async Task CopyToClipboardAsync()
@@ -209,7 +234,9 @@ public partial class ContentDialog : Window
         await Clipboard.SetTextAsync(CopyText);
 
         ShowCopiedIcon();
-        await Task.Delay(Constants.CopiedIconDurationMilliseconds);
+        await Task.Delay(Constants.CopiedToolTipDelayMilliseconds);
+        ToolTip.SetIsOpen(CopyButton, true);
+        await Task.Delay(Constants.CopiedIconDurationMilliseconds - Constants.CopiedToolTipDelayMilliseconds);
         ShowCopyIcon();
     }
 

@@ -4,6 +4,8 @@ internal static class Constants
 {
     public const int CopiedIconDurationMilliseconds = 1000;
 
+    public const int CopiedToolTipDelayMilliseconds = 150;
+
     public const double CopiedIconSize = 18;
 
     public const string CopiedIconKey = "CheckOutlineIcon";

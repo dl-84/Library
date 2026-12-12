@@ -42,6 +42,7 @@
                             Classes="icon-action"
                             Padding="6"
                             PointerPressed="OnCopyClicked"
+                            ToolTip.Tip="{Binding CopyToolTip}"
                             IsVisible="False">
                         <Path Data="{DynamicResource CopyOutlineIcon}"
                               Height="14"

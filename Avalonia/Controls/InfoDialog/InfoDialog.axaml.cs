@@ -16,6 +16,10 @@ public partial class InfoDialog : Window
         nameof(CloseText)
     );
 
+    public static readonly StyledProperty<string?> CopyToolTipProperty = AvaloniaProperty.Register<InfoDialog, string?>(
+        nameof(CopyToolTip)
+    );
+
     public static readonly StyledProperty<string?> DialogTitleProperty = AvaloniaProperty.Register<InfoDialog, string?>(
         nameof(DialogTitle)
     );
@@ -39,6 +43,12 @@ public partial class InfoDialog : Window
     {
         get => GetValue(CloseTextProperty);
         set => SetValue(CloseTextProperty, value);
+    }
+
+    public string? CopyToolTip
+    {
+        get => GetValue(CopyToolTipProperty);
+        set => SetValue(CopyToolTipProperty, value);
     }
 
     public string? DialogTitle
