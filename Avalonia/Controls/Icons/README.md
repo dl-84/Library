@@ -80,6 +80,7 @@ Ohne die `icon-action`-Klasse (aus dem Lagoon-Theme) hat der `Path` keinen `Stro
 | `ArrowLeftOutlineIcon` | [`arrow-left`](https://lucide.dev/icons/arrow-left) |
 | `AsteriskOutlineIcon` | [`asterisk`](https://lucide.dev/icons/asterisk) |
 | `ChartLineOutlineIcon` | [`chart-line`](https://lucide.dev/icons/chart-line) |
+| `CheckOutlineIcon` | [`check`](https://lucide.dev/icons/check) |
 | `CircleCheckOutlineIcon` | [`circle-check`](https://lucide.dev/icons/circle-check) |
 | `CopyrightOutlineIcon` | [`copyright`](https://lucide.dev/icons/copyright) |
 | `DatabaseOutlineIcon` | [`database`](https://lucide.dev/icons/database) |

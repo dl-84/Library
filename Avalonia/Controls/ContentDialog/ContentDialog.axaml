@@ -40,7 +40,8 @@
                             Padding="6"
                             PointerPressed="OnCopyClicked"
                             IsVisible="{Binding CopyText, Converter={x:Static converters:StringConverters.IsNotNullOrEmpty}}">
-                        <Path Data="{DynamicResource CopyOutlineIcon}"
+                        <Path x:Name="CopyIcon"
+                              Data="{DynamicResource CopyOutlineIcon}"
                               Height="14"
                               Width="14" />
                     </Border>

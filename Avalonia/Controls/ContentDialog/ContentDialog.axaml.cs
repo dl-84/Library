@@ -2,10 +2,14 @@ using System;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Shapes;
 using Avalonia.Input;
 using Avalonia.Input.Platform;
 using Avalonia.Interactivity;
+using Avalonia.Layout;
+using Avalonia.Markup.Xaml.MarkupExtensions;
 using Avalonia.Media;
+using Controls.ContentDialog.Utils;
 
 namespace Controls.ContentDialog;
 
@@ -175,12 +179,38 @@ public partial class ContentDialog : Window
         _ = ExecuteSubmitAsync();
     }
 
+    private void ShowCopiedIcon()
+    {
+        CopyIcon.Bind(Path.DataProperty, new DynamicResourceExtension(Constants.CopiedIconKey));
+        CopyIcon.Bind(Shape.StrokeProperty, new DynamicResourceExtension(Constants.CopiedIconStrokeKey));
+        CopyIcon.Height = double.NaN;
+        CopyIcon.Margin = new Thickness((Constants.CopyIconSize - Constants.CopiedIconSize) / 2);
+        CopyIcon.VerticalAlignment = VerticalAlignment.Center;
+        CopyIcon.Width = Constants.CopiedIconSize;
+    }
+
+    private void ShowCopyIcon()
+    {
+        CopyIcon.Bind(Path.DataProperty, new DynamicResourceExtension(Constants.CopyIconKey));
+        CopyIcon.ClearValue(Shape.StrokeProperty);
+        CopyIcon.Height = Constants.CopyIconSize;
+        CopyIcon.Margin = new Thickness(0);
+        CopyIcon.ClearValue(Layoutable.VerticalAlignmentProperty);
+        CopyIcon.Width = Constants.CopyIconSize;
+    }
+
     private async Task CopyToClipboardAsync()
     {
-        if (CopyText is not null && Clipboard is not null)
+        if (CopyText is null || Clipboard is null)
         {
-            await Clipboard.SetTextAsync(CopyText);
+            return;
         }
+
+        await Clipboard.SetTextAsync(CopyText);
+
+        ShowCopiedIcon();
+        await Task.Delay(Constants.CopiedIconDurationMilliseconds);
+        ShowCopyIcon();
     }
 
     private async Task ExecuteSubmitAsync()
