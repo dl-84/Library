@@ -5,7 +5,10 @@ using Avalonia.Controls.Shapes;
 using Avalonia.Input;
 using Avalonia.Input.Platform;
 using Avalonia.Interactivity;
+using Avalonia.Layout;
+using Avalonia.Markup.Xaml.MarkupExtensions;
 using Controls.InfoDialog.Enum;
+using Controls.InfoDialog.Utils;
 
 namespace Controls.InfoDialog;
 
@@ -15,6 +18,11 @@ public partial class InfoDialog : Window
     public static readonly StyledProperty<string?> CloseTextProperty = AvaloniaProperty.Register<InfoDialog, string?>(
         nameof(CloseText)
     );
+
+    public static readonly StyledProperty<string?> CopiedToolTipProperty = AvaloniaProperty.Register<
+        InfoDialog,
+        string?
+    >(nameof(CopiedToolTip));
 
     public static readonly StyledProperty<string?> CopyToolTipProperty = AvaloniaProperty.Register<InfoDialog, string?>(
         nameof(CopyToolTip)
@@ -43,6 +51,12 @@ public partial class InfoDialog : Window
     {
         get => GetValue(CloseTextProperty);
         set => SetValue(CloseTextProperty, value);
+    }
+
+    public string? CopiedToolTip
+    {
+        get => GetValue(CopiedToolTipProperty);
+        set => SetValue(CopiedToolTipProperty, value);
     }
 
     public string? CopyToolTip
@@ -111,10 +125,41 @@ public partial class InfoDialog : Window
 
     private async Task CopyToClipboardAsync()
     {
-        if (Message is not null && Clipboard is not null)
+        if (Message is null || Clipboard is null)
         {
-            await Clipboard.SetTextAsync(Message);
+            return;
         }
+
+        await Clipboard.SetTextAsync(Message);
+
+        ShowCopiedIcon();
+        await Task.Delay(Constants.CopiedToolTipDelayMilliseconds);
+        ToolTip.SetIsOpen(CopyButton, true);
+        await Task.Delay(Constants.CopiedIconDurationMilliseconds - Constants.CopiedToolTipDelayMilliseconds);
+        ShowCopyIcon();
+    }
+
+    private void ShowCopiedIcon()
+    {
+        CopyIcon.Bind(Path.DataProperty, new DynamicResourceExtension(Constants.CopiedIconKey));
+        CopyIcon.Bind(Shape.StrokeProperty, new DynamicResourceExtension(Constants.CopiedIconStrokeKey));
+        CopyIcon.Height = double.NaN;
+        CopyIcon.Margin = new Thickness((Constants.CopyIconSize - Constants.CopiedIconSize) / 2);
+        CopyIcon.VerticalAlignment = VerticalAlignment.Center;
+        CopyIcon.Width = Constants.CopiedIconSize;
+        ToolTip.SetTip(CopyButton, CopiedToolTip);
+    }
+
+    private void ShowCopyIcon()
+    {
+        CopyIcon.Bind(Path.DataProperty, new DynamicResourceExtension(Constants.CopyIconKey));
+        CopyIcon.ClearValue(Shape.StrokeProperty);
+        CopyIcon.Height = Constants.CopyIconSize;
+        CopyIcon.Margin = new Thickness(0);
+        CopyIcon.ClearValue(Layoutable.VerticalAlignmentProperty);
+        CopyIcon.Width = Constants.CopyIconSize;
+        ToolTip.SetIsOpen(CopyButton, false);
+        ToolTip.SetTip(CopyButton, CopyToolTip);
     }
 
     private void UpdateIcon()

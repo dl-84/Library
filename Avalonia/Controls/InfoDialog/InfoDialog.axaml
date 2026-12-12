@@ -44,7 +44,8 @@
                             PointerPressed="OnCopyClicked"
                             ToolTip.Tip="{Binding CopyToolTip}"
                             IsVisible="False">
-                        <Path Data="{DynamicResource CopyOutlineIcon}"
+                        <Path x:Name="CopyIcon"
+                              Data="{DynamicResource CopyOutlineIcon}"
                               Height="14"
                               Width="14" />
                     </Border>

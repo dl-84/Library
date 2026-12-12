@@ -44,6 +44,9 @@
                     IsVisible="False" />
             <Grid x:Name="ResizeGrips"
                   ColumnDefinitions="6,*,6"
+                  PointerCaptureLost="OnResizeGripCaptureLost"
+                  PointerMoved="OnResizeGripMoved"
+                  PointerReleased="OnResizeGripReleased"
                   RowDefinitions="6,*,6">
                 <Border Grid.Row="0"
                         Grid.Column="0"

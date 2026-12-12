@@ -48,6 +48,14 @@ public partial class Viewer : Window
 
     private List<Bitmap> _bitmaps = [];
 
+    private WindowEdge? _resizeEdge;
+
+    private PixelPoint _resizeStartPointer;
+
+    private PixelPoint _resizeStartPosition;
+
+    private Size _resizeStartSize;
+
     public Viewer()
     {
         InitializeComponent();
@@ -97,6 +105,7 @@ public partial class Viewer : Window
         if (reference.Screens?.ScreenFromVisual(reference) is { } screen)
         {
             Height = Math.Min(MaximumHeight, screen.WorkingArea.Height / screen.Scaling * HeightRatio);
+            MinHeight = Height;
             double contentWidth = PagesContent.GetWidthForHeight(Height - TitleBar.Height);
 
             if (contentWidth > 0)
@@ -180,12 +189,70 @@ public partial class Viewer : Window
         }
     }
 
+    private void OnResizeGripCaptureLost(object? sender, PointerCaptureLostEventArgs e)
+    {
+        _resizeEdge = null;
+    }
+
+    private void OnResizeGripMoved(object? sender, PointerEventArgs e)
+    {
+        if (_resizeEdge is not { } edge)
+        {
+            return;
+        }
+
+        PixelPoint pointer = this.PointToScreen(e.GetPosition(this));
+        double deltaX = (pointer.X - _resizeStartPointer.X) / RenderScaling;
+        double deltaY = (pointer.Y - _resizeStartPointer.Y) / RenderScaling;
+        double width = _resizeStartSize.Width;
+        double height = _resizeStartSize.Height;
+        int positionX = _resizeStartPosition.X;
+        int positionY = _resizeStartPosition.Y;
+
+        if (edge is WindowEdge.East or WindowEdge.NorthEast or WindowEdge.SouthEast)
+        {
+            width = Math.Max(MinWidth, _resizeStartSize.Width + deltaX);
+        }
+
+        if (edge is WindowEdge.West or WindowEdge.NorthWest or WindowEdge.SouthWest)
+        {
+            width = Math.Max(MinWidth, _resizeStartSize.Width - deltaX);
+            positionX += (int)Math.Round((_resizeStartSize.Width - width) * RenderScaling);
+        }
+
+        if (edge is WindowEdge.South or WindowEdge.SouthEast or WindowEdge.SouthWest)
+        {
+            height = Math.Max(MinHeight, _resizeStartSize.Height + deltaY);
+        }
+
+        if (edge is WindowEdge.North or WindowEdge.NorthEast or WindowEdge.NorthWest)
+        {
+            height = Math.Max(MinHeight, _resizeStartSize.Height - deltaY);
+            positionY += (int)Math.Round((_resizeStartSize.Height - height) * RenderScaling);
+        }
+
+        Width = width;
+        Height = height;
+        Position = new PixelPoint(positionX, positionY);
+    }
+
     private void OnResizeGripPressed(object? sender, PointerPressedEventArgs e)
     {
-        if (sender is Control { Tag: WindowEdge edge } && e.GetCurrentPoint(this).Properties.IsLeftButtonPressed)
+        if (sender is Control { Tag: WindowEdge edge } grip && e.GetCurrentPoint(this).Properties.IsLeftButtonPressed)
         {
-            BeginResizeDrag(edge, e);
+            _resizeEdge = edge;
+            _resizeStartPointer = this.PointToScreen(e.GetPosition(this));
+            _resizeStartPosition = Position;
+            _resizeStartSize = ClientSize;
+            e.Pointer.Capture(grip);
+            e.Handled = true;
         }
+    }
+
+    private void OnResizeGripReleased(object? sender, PointerReleasedEventArgs e)
+    {
+        _resizeEdge = null;
+        e.Pointer.Capture(null);
     }
 
     private async Task PrintAsync(byte[] document)
