@@ -5,10 +5,9 @@
         x:DataType="local:WaitingDialog"
         Background="Transparent"
         CanResize="False"
-        MinWidth="400"
         SizeToContent="Height"
         TransparencyLevelHint="Transparent"
-        Width="480"
+        Width="752"
         WindowDecorations="None"
         WindowStartupLocation="CenterOwner">
 

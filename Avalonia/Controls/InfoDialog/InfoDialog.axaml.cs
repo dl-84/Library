@@ -4,6 +4,7 @@ using Avalonia.Controls;
 using Avalonia.Controls.Shapes;
 using Avalonia.Input;
 using Avalonia.Input.Platform;
+using Avalonia.Interactivity;
 using Controls.InfoDialog.Enum;
 
 namespace Controls.InfoDialog;
@@ -11,6 +12,10 @@ namespace Controls.InfoDialog;
 /// <inheritdoc/>
 public partial class InfoDialog : Window
 {
+    public static readonly StyledProperty<string?> CloseTextProperty = AvaloniaProperty.Register<InfoDialog, string?>(
+        nameof(CloseText)
+    );
+
     public static readonly StyledProperty<string?> DialogTitleProperty = AvaloniaProperty.Register<InfoDialog, string?>(
         nameof(DialogTitle)
     );
@@ -28,6 +33,12 @@ public partial class InfoDialog : Window
         InitializeComponent();
         DataContext = this;
         UpdateIcon();
+    }
+
+    public string? CloseText
+    {
+        get => GetValue(CloseTextProperty);
+        set => SetValue(CloseTextProperty, value);
     }
 
     public string? DialogTitle
@@ -71,6 +82,11 @@ public partial class InfoDialog : Window
         {
             CopyButton.IsVisible = IconType != IconType.Info && !string.IsNullOrEmpty(Message);
         }
+    }
+
+    private void OnCloseButtonClicked(object? sender, RoutedEventArgs e)
+    {
+        Close();
     }
 
     private void OnCloseClicked(object? sender, PointerPressedEventArgs e)

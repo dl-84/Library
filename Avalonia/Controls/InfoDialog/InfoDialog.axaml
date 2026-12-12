@@ -1,14 +1,15 @@
 ﻿<Window x:Class="Controls.InfoDialog.InfoDialog"
         xmlns="https://github.com/avaloniaui"
+        xmlns:converters="using:Avalonia.Data.Converters"
+        xmlns:iconButton="using:Controls.IconButton"
         xmlns:local="using:Controls.InfoDialog"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:DataType="local:InfoDialog"
         Background="Transparent"
         CanResize="False"
-        MinWidth="400"
         SizeToContent="Height"
         TransparencyLevelHint="Transparent"
-        Width="480"
+        Width="752"
         WindowDecorations="None"
         WindowStartupLocation="CenterOwner">
 
@@ -23,7 +24,7 @@
     <Border ClipToBounds="True"
             CornerRadius="{DynamicResource CornerRadiusMedium}">
         <Grid Background="{DynamicResource SurfaceBrush}"
-              RowDefinitions="Auto,*">
+              RowDefinitions="Auto,*,Auto">
 
             <Border Grid.Row="0"
                     Background="{DynamicResource SurfaceBrush}"
@@ -70,11 +71,21 @@
                       VerticalAlignment="Center"
                       Width="32" />
                 <TextBlock Foreground="{DynamicResource TextPrimaryBrush}"
-                           MaxWidth="360"
                            Text="{Binding Message}"
                            TextWrapping="Wrap"
                            VerticalAlignment="Center" />
             </StackPanel>
+
+            <Border Grid.Row="2"
+                    BorderBrush="{DynamicResource BorderLightBrush}"
+                    BorderThickness="0,1,0,0"
+                    Padding="16"
+                    IsVisible="{Binding CloseText, Converter={x:Static converters:StringConverters.IsNotNullOrEmpty}}">
+                <iconButton:IconButtonControl Classes="filled"
+                                              Click="OnCloseButtonClicked"
+                                              HorizontalAlignment="Right"
+                                              Text="{Binding CloseText}" />
+            </Border>
 
         </Grid>
     </Border>
