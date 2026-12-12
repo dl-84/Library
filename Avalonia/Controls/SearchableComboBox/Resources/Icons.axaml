@@ -1,0 +1,6 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <StreamGeometry x:Key="SearchOutlineIcon">M21 21 16.66 16.66 M19 11A8 8 0 1 1 3 11A8 8 0 1 1 19 11</StreamGeometry>
+    <StreamGeometry x:Key="XOutlineIcon">M18 6 6 18 M6,6 l12,12</StreamGeometry>
+</ResourceDictionary>
