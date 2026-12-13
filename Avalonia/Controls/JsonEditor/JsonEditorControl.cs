@@ -32,6 +32,8 @@ public class JsonEditorControl : UserControl
 
     private readonly TextEditor _editor;
 
+    private TextMate.Installation? _textMate;
+
     private bool _updating;
 
     public JsonEditorControl()
@@ -55,9 +57,6 @@ public class JsonEditorControl : UserControl
             new DynamicResourceExtension(Constants.SelectionForegroundBrushKey)
         );
 
-        _editor
-            .InstallTextMate(TextMateRegistryOptions)
-            .SetGrammar(TextMateRegistryOptions.GetScopeByLanguageId(Constants.LanguageId));
         _editor.Document.TextChanged += OnEditorTextChanged;
 
         Content = _editor;
@@ -79,6 +78,22 @@ public class JsonEditorControl : UserControl
     {
         get => GetValue(TextProperty);
         set => SetValue(TextProperty, value);
+    }
+
+    protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        base.OnAttachedToVisualTree(e);
+
+        _textMate = _editor.InstallTextMate(TextMateRegistryOptions);
+        _textMate.SetGrammar(TextMateRegistryOptions.GetScopeByLanguageId(Constants.LanguageId));
+    }
+
+    protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        base.OnDetachedFromVisualTree(e);
+
+        _textMate?.Dispose();
+        _textMate = null;
     }
 
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
