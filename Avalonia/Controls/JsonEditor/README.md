@@ -1,4 +1,4 @@
-# TextEditor — Avalonia JSON-Editor
+# JsonEditor — Avalonia JSON-Editor
 
 Wrapper um AvaloniaEdit mit JSON-Syntax-Highlighting (TextMate, LightPlus-Theme), Zeilennummern und optionalem Read-only-Modus. Unterstützt Two-Way-Binding auf `Text` und meldet Änderungen über `IsModified`.
 
@@ -11,7 +11,7 @@ Wrapper um AvaloniaEdit mit JSON-Syntax-Highlighting (TextMate, LightPlus-Theme)
 ```xml
 <!-- YourApp.csproj -->
 <ItemGroup>
-  <ProjectReference Include="..\Controls\TextEditor\TextEditor.csproj" />
+  <ProjectReference Include="..\Controls\JsonEditor\JsonEditor.csproj" />
 </ItemGroup>
 ```
 

@@ -5,6 +5,7 @@ using Avalonia.Markup.Xaml.MarkupExtensions;
 using AvaloniaEdit;
 using AvaloniaEdit.Editing;
 using AvaloniaEdit.TextMate;
+using Controls.JsonEditor.Utils;
 using TextMateSharp.Grammars;
 
 namespace Controls.JsonEditor;
@@ -38,19 +39,25 @@ public class JsonEditorControl : UserControl
         _editor = new TextEditor
         {
             Background = Avalonia.Media.Brushes.Transparent,
-            FontFamily = new Avalonia.Media.FontFamily("Consolas,Courier New,monospace"),
-            FontSize = 15,
+            FontFamily = new Avalonia.Media.FontFamily(Constants.FontFamilyNames),
+            FontSize = Constants.FontSize,
             ShowLineNumbers = true,
             WordWrap = false,
             Options = { AllowScrollBelowDocument = false },
         };
 
-        _editor.TextArea.Bind(TextArea.SelectionBrushProperty, new DynamicResourceExtension("InteractiveBrush"));
-        _editor.TextArea.Bind(TextArea.SelectionForegroundProperty, new DynamicResourceExtension("TextWhiteBrush"));
+        _editor.TextArea.Bind(
+            TextArea.SelectionBrushProperty,
+            new DynamicResourceExtension(Constants.SelectionBrushKey)
+        );
+        _editor.TextArea.Bind(
+            TextArea.SelectionForegroundProperty,
+            new DynamicResourceExtension(Constants.SelectionForegroundBrushKey)
+        );
 
         _editor
             .InstallTextMate(TextMateRegistryOptions)
-            .SetGrammar(TextMateRegistryOptions.GetScopeByLanguageId("json"));
+            .SetGrammar(TextMateRegistryOptions.GetScopeByLanguageId(Constants.LanguageId));
         _editor.Document.TextChanged += OnEditorTextChanged;
 
         Content = _editor;
