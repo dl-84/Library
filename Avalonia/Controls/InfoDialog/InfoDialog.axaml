@@ -60,23 +60,26 @@
                 </Grid>
             </Border>
 
-            <StackPanel Grid.Row="1"
-                        Margin="24"
-                        Orientation="Horizontal"
-                        Spacing="16">
+            <Grid Grid.Row="1"
+                  ColumnDefinitions="Auto,*"
+                  ColumnSpacing="16"
+                  Margin="24">
                 <Path x:Name="IconImage"
+                      Grid.Column="0"
                       Height="32"
                       Stretch="Uniform"
                       StrokeJoin="Round"
                       StrokeLineCap="Round"
                       StrokeThickness="2.6"
-                      VerticalAlignment="Center"
+                      VerticalAlignment="Top"
                       Width="32" />
-                <TextBlock Foreground="{DynamicResource TextPrimaryBrush}"
+                <TextBlock Grid.Column="1"
+                           Foreground="{DynamicResource TextPrimaryBrush}"
+                           Margin="0,4,0,0"
                            Text="{Binding Message}"
                            TextWrapping="Wrap"
-                           VerticalAlignment="Center" />
-            </StackPanel>
+                           VerticalAlignment="Top" />
+            </Grid>
 
             <Border Grid.Row="2"
                     BorderBrush="{DynamicResource BorderLightBrush}"
