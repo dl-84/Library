@@ -2,17 +2,26 @@ using System.Text.Json.Serialization;
 
 namespace Controls.LicenseView.Models;
 
-public record PackageModel(
-    [property: JsonPropertyName("PackageName")] string Name,
-    [property: JsonPropertyName("PackageVersion")] string Version,
-    string LicenseType,
-    string? LicenseUrl,
-    [property: JsonIgnore] string? LicenseContent,
-    string Copyright = "",
-    string? PackageUrl = null
-)
+public class PackageModel
 {
+    public string Copyright { get; init; } = string.Empty;
+
     public bool HasLicenseLink => LicenseUrl is not null || LicenseContent is not null;
 
     public bool HasPackageUrl => PackageUrl is not null;
+
+    [JsonIgnore]
+    public string? LicenseContent { get; init; }
+
+    public required string LicenseType { get; set; }
+
+    public string? LicenseUrl { get; init; }
+
+    [JsonPropertyName("PackageName")]
+    public required string Name { get; init; }
+
+    public string? PackageUrl { get; init; }
+
+    [JsonPropertyName("PackageVersion")]
+    public required string Version { get; init; }
 }
