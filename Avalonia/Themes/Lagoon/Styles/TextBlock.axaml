@@ -84,7 +84,7 @@
         <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}" />
     </Style>
 
-    <Style Selector="TextBlock.table-header">
+    <Style Selector="TextBlock.table-header, DataGridColumnHeader TextBlock">
         <Setter Property="FontSize" Value="{DynamicResource FontSizeSmall}" />
         <Setter Property="FontWeight" Value="Medium" />
         <Setter Property="Foreground" Value="{DynamicResource TableHeaderTextBrush}" />
