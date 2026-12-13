@@ -62,31 +62,9 @@ string message = FindUser(42).Match(
 
 ---
 
-## Operationen
-
-### `Map` — Erfolgswert transformieren
-
-Wendet eine Funktion auf den Erfolgswert an. Bei einem Fehler wird dieser unverändert durchgereicht.
-
-```csharp
-Result<int, string> länge = FindUser(42).Map(user => user.Name.Length);
-```
-
-### `AndThen` — Schritte verketten
-
-Führt einen weiteren Schritt aus, der selbst fehlschlagen kann. Schlägt einer der Schritte fehl, wird der Fehler sofort weitergereicht — die nachfolgenden Schritte werden nicht mehr ausgeführt.
-
-```csharp
-Result<Invoice, string> rechnung = FindUser(42)
-    .AndThen(user => FindAccount(user.AccountId))
-    .AndThen(account => GenerateInvoice(account));
-```
-
----
-
 ## Fehler prüfen ohne Match
 
-Für einfache Fallunterscheidungen stehen `IsSuccess` und `IsError` zur Verfügung. Der Zugriff auf den Wert selbst ist nur über `Match` möglich.
+Für einfache Fallunterscheidungen steht `IsError` zur Verfügung. Der Zugriff auf den Wert selbst ist nur über `Match` möglich.
 
 ```csharp
 Result<User, string> result = FindUser(42);

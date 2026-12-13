@@ -25,8 +25,6 @@ public readonly struct Result<TValue, TError>
 
     public bool IsError { get; }
 
-    public bool IsSuccess => !IsError;
-
     public static implicit operator Result<TValue, TError>(TValue value) => new(value);
 
     public static implicit operator Result<TValue, TError>(Error<TError> error) => new(error);
@@ -45,10 +43,4 @@ public readonly struct Result<TValue, TError>
             failure(_error!.Value);
         }
     }
-
-    public Result<TNewValue, TError> AndThen<TNewValue>(Func<TValue, Result<TNewValue, TError>> mapper) =>
-        Match<Result<TNewValue, TError>>(mapper, error => error);
-
-    public Result<TNewValue, TError> Map<TNewValue>(Func<TValue, TNewValue> mapper) =>
-        Match<Result<TNewValue, TError>>(value => mapper(value), error => error);
 }

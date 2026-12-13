@@ -29,8 +29,7 @@
                     Margin="0,0,10,0"
                     Orientation="Horizontal"
                     Spacing="{DynamicResource SpacingMedium}"
-                    VerticalAlignment="Center"
-                    IsVisible="{Binding #Root.AreActionsVisible}">
+                    VerticalAlignment="Center">
             <Border Classes="icon-action"
                     Padding="6"
                     PointerPressed="OnRefreshIconPressed"

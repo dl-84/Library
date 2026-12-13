@@ -54,7 +54,6 @@ new ContentDialog
 | `DialogContent` | `object?` | Control das im Inhaltsbereich angezeigt wird |
 | `DialogTitle` | `string?` | Titeltext im Header |
 | `IsDanger` | `bool` | Submit-Button als gefüllte `danger`-Variante (rot) |
-| `IsSecondaryEnabled` | `bool` | Secondary-Button aktiv/inaktiv (Standard `true`) |
 | `IsSubmitEnabled` | `bool` | Submit-Button aktiv/inaktiv (Standard `true`), z.B. an eine Pflichtfeld-Prüfung binden |
 | `SecondaryIcon` | `Geometry?` | Icon vor dem Text des Secondary-Buttons |
 | `SecondaryRequested` | `event` | Klick auf den Secondary-Button, der Dialog bleibt offen bis zum `Close` |

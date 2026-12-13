@@ -13,10 +13,6 @@ namespace Controls.TimeInput;
 /// <inheritdoc/>
 public partial class TimeInputControl : UserControl
 {
-    public static readonly StyledProperty<bool> IsRequiredProperty = AvaloniaProperty.Register<TimeInputControl, bool>(
-        nameof(IsRequired)
-    );
-
     public static readonly StyledProperty<string?> LabelProperty = AvaloniaProperty.Register<TimeInputControl, string?>(
         nameof(Label)
     );
@@ -36,12 +32,6 @@ public partial class TimeInputControl : UserControl
         InputTextBox.TextChanged += OnInputTextChanged;
     }
 
-    public bool IsRequired
-    {
-        get => GetValue(IsRequiredProperty);
-        set => SetValue(IsRequiredProperty, value);
-    }
-
     public string? Label
     {
         get => GetValue(LabelProperty);
@@ -52,11 +42,6 @@ public partial class TimeInputControl : UserControl
     {
         get => GetValue(TimeProperty);
         set => SetValue(TimeProperty, value);
-    }
-
-    public void FocusInput()
-    {
-        InputTextBox.Focus(NavigationMethod.Tab);
     }
 
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)

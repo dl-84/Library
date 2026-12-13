@@ -16,11 +16,6 @@ public partial class SiteActionBarControl : UserControl
         string?
     >(nameof(AddTooltip));
 
-    public static readonly StyledProperty<bool> AreActionsVisibleProperty = AvaloniaProperty.Register<
-        SiteActionBarControl,
-        bool
-    >(nameof(AreActionsVisible), true);
-
     public static readonly StyledProperty<string?> DeleteTooltipProperty = AvaloniaProperty.Register<
         SiteActionBarControl,
         string?
@@ -124,12 +119,6 @@ public partial class SiteActionBarControl : UserControl
     {
         get => GetValue(AddTooltipProperty);
         set => SetValue(AddTooltipProperty, value);
-    }
-
-    public bool AreActionsVisible
-    {
-        get => GetValue(AreActionsVisibleProperty);
-        set => SetValue(AreActionsVisibleProperty, value);
     }
 
     public string? DeleteTooltip

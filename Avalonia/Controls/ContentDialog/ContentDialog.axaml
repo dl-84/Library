@@ -85,7 +85,6 @@
                                               Click="OnSecondaryClicked"
                                               Icon="{Binding SecondaryIcon}"
                                               Text="{Binding SecondaryText}"
-                                              IsEnabled="{Binding IsSecondaryEnabled}"
                                               IsVisible="{Binding SecondaryText, Converter={x:Static converters:StringConverters.IsNotNullOrEmpty}}" />
                 <iconButton:IconButtonControl Classes="filled"
                                               Classes.danger="{Binding IsDanger}"

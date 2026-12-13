@@ -49,11 +49,6 @@ public partial class ContentDialog : Window
         nameof(IsDanger)
     );
 
-    public static readonly StyledProperty<bool> IsSecondaryEnabledProperty = AvaloniaProperty.Register<
-        ContentDialog,
-        bool
-    >(nameof(IsSecondaryEnabled), true);
-
     public static readonly StyledProperty<bool> IsSubmitEnabledProperty = AvaloniaProperty.Register<
         ContentDialog,
         bool
@@ -129,12 +124,6 @@ public partial class ContentDialog : Window
     {
         get => GetValue(IsDangerProperty);
         set => SetValue(IsDangerProperty, value);
-    }
-
-    public bool IsSecondaryEnabled
-    {
-        get => GetValue(IsSecondaryEnabledProperty);
-        set => SetValue(IsSecondaryEnabledProperty, value);
     }
 
     public bool IsSubmitEnabled

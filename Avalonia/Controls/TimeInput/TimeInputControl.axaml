@@ -14,9 +14,6 @@
                     IsVisible="{Binding #Root.Label, Converter={x:Static converters:StringConverters.IsNotNullOrEmpty}}">
             <TextBlock Classes="label"
                        Text="{Binding #Root.Label}" />
-            <TextBlock Classes="label required-marker"
-                       Text="*"
-                       IsVisible="{Binding #Root.IsRequired}" />
         </StackPanel>
 
         <Grid x:Name="InputRow"

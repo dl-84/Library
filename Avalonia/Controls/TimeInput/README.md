@@ -17,8 +17,7 @@ Label + Textfeld (`HH:mm`, 24h) mit Uhr-Symbol. Ein Klick auf das Symbol öffnet
 <!-- YourView.axaml -->
 xmlns:ti="using:Controls.TimeInput"
 
-<ti:TimeInputControl IsRequired="True"
-                     Label="Uhrzeit"
+<ti:TimeInputControl Label="Uhrzeit"
                      Time="{Binding Time}" />
 ```
 
@@ -29,7 +28,6 @@ xmlns:ti="using:Controls.TimeInput"
 | Eigenschaft  | Typ         | Beschreibung                                          |
 | ------------ | ----------- | ----------------------------------------------------- |
 | `Label`      | `string?`   | Beschriftung über dem Feld                            |
-| `IsRequired` | `bool`      | Zeigt ein `*` hinter dem Label                        |
 | `Time`       | `TimeOnly?` | Aktuelle Uhrzeit, `null` bei leerer oder ungültiger Eingabe |
 
-Das Control erwartet das Lagoon-Theme (`label`, `required-marker`, `icon-action`).
+Das Control erwartet das Lagoon-Theme (`label`, `icon-action`).
