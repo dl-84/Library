@@ -7,21 +7,20 @@ using Avalonia.Interactivity;
 using Controls.Viewer.Models;
 using Controls.Viewer.Resources.Lang;
 using Controls.Viewer.Services.Localization;
+using Controls.Viewer.Utils;
 
 namespace Controls.Viewer;
 
 /// <inheritdoc/>
 internal partial class ViewerPrintDialog : Window
 {
-    private const int MaximumPage = 99;
-
     private bool _isBusy;
 
     public ViewerPrintDialog(int pageCount)
     {
         InitializeComponent();
 
-        int lastPage = pageCount > 0 ? Math.Min(pageCount, MaximumPage) : MaximumPage;
+        int lastPage = pageCount > 0 ? Math.Min(pageCount, Constants.MaximumPage) : Constants.MaximumPage;
         FirstPageInput.Maximum = lastPage;
         LastPageInput.Maximum = lastPage;
         FirstPageInput.Value = 1;

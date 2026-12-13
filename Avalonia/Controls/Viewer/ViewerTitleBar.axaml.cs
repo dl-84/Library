@@ -4,6 +4,7 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Controls.Viewer.Resources.Lang;
 using Controls.Viewer.Services.Localization;
+using Controls.Viewer.Utils;
 
 namespace Controls.Viewer;
 
@@ -38,7 +39,7 @@ internal partial class ViewerTitleBar : UserControl
         ];
         MaximizeIcon.Bind(
             Avalonia.Controls.Shapes.Path.DataProperty,
-            this.GetResourceObservable(isMaximized ? "Minimize2OutlineIcon" : "ExpandOutlineIcon")
+            this.GetResourceObservable(isMaximized ? Constants.RestoreIconKey : Constants.MaximizeIconKey)
         );
     }
 

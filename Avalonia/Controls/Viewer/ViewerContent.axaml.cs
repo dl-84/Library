@@ -6,6 +6,7 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
+using Controls.Viewer.Utils;
 
 namespace Controls.Viewer;
 
@@ -24,18 +25,8 @@ internal partial class ViewerContent : UserControl
     public static readonly StyledProperty<double> ZoomProperty = AvaloniaProperty.Register<ViewerContent, double>(
         nameof(Zoom),
         1,
-        coerce: (_, value) => Math.Clamp(value, MinimumZoom, MaximumZoom)
+        coerce: (_, value) => Math.Clamp(value, Constants.MinimumZoom, Constants.MaximumZoom)
     );
-
-    private const double MaximumZoom = 4;
-
-    private const double MinimumZoom = 0.25;
-
-    private const double PageMargin = 24;
-
-    private const double PageMarginBottom = 24;
-
-    private const double ZoomStep = 0.25;
 
     private Point? _dragStart;
 
@@ -100,17 +91,18 @@ internal partial class ViewerContent : UserControl
             return 0;
         }
 
-        return ((height - PageMarginBottom) * firstPage.Size.Width / firstPage.Size.Height) + (2 * PageMargin);
+        return ((height - Constants.PageMargin) * firstPage.Size.Width / firstPage.Size.Height)
+            + (2 * Constants.PageMargin);
     }
 
     public void ZoomIn()
     {
-        ZoomBy(ZoomStep);
+        ZoomBy(Constants.ZoomStep);
     }
 
     public void ZoomOut()
     {
-        ZoomBy(-ZoomStep);
+        ZoomBy(-Constants.ZoomStep);
     }
 
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
@@ -136,12 +128,12 @@ internal partial class ViewerContent : UserControl
         }
 
         double pageHeightPerZoom = GetAvailableWidth() * firstPage.Size.Height / firstPage.Size.Width;
-        Zoom = (PagesScrollViewer.Bounds.Height - PageMarginBottom) / pageHeightPerZoom;
+        Zoom = (PagesScrollViewer.Bounds.Height - Constants.PageMargin) / pageHeightPerZoom;
     }
 
     private double GetAvailableWidth()
     {
-        return Math.Max(0, PagesScrollViewer.Bounds.Width - (2 * PageMargin));
+        return Math.Max(0, PagesScrollViewer.Bounds.Width - (2 * Constants.PageMargin));
     }
 
     private void OnPagesPointerMoved(object? sender, PointerEventArgs e)
@@ -183,7 +175,7 @@ internal partial class ViewerContent : UserControl
             return;
         }
 
-        ZoomBy(e.Delta.Y > 0 ? ZoomStep : -ZoomStep);
+        ZoomBy(e.Delta.Y > 0 ? Constants.ZoomStep : -Constants.ZoomStep);
         e.Handled = true;
     }
 

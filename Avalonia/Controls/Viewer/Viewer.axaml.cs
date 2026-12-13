@@ -13,6 +13,7 @@ using Controls.Viewer.Resources.Lang;
 using Controls.Viewer.Services.Files;
 using Controls.Viewer.Services.Localization;
 using Controls.Viewer.Services.Print;
+using Controls.Viewer.Utils;
 
 namespace Controls.Viewer;
 
@@ -40,14 +41,6 @@ public partial class Viewer : Window
         nameof(Subject)
     );
 
-    private const string DocumentExtension = ".pdf";
-
-    private const double HeightRatio = 0.9;
-
-    private const double MaximumHeight = 1080;
-
-    private const double ShadowMargin = 32;
-
     private List<Bitmap> _bitmaps = [];
 
     private WindowEdge? _resizeEdge;
@@ -61,8 +54,8 @@ public partial class Viewer : Window
     public Viewer()
     {
         InitializeComponent();
-        ShadowBorder.BorderThickness = new Thickness(1);
-        ShadowBorder.Margin = new Thickness(ShadowMargin);
+        ShadowBorder.BorderThickness = new Thickness(Constants.ShadowBorderThickness);
+        ShadowBorder.Margin = new Thickness(Constants.ShadowMargin);
         UpdateTitle();
         Sidebar.FitHeightRequested += (_, _) => PagesContent.FitHeight();
         Sidebar.FitWidthRequested += (_, _) => PagesContent.FitWidth();
@@ -108,7 +101,10 @@ public partial class Viewer : Window
     {
         if (reference.Screens?.ScreenFromVisual(reference) is { } screen)
         {
-            Height = Math.Min(MaximumHeight, screen.WorkingArea.Height / screen.Scaling * HeightRatio);
+            Height = Math.Min(
+                Constants.MaximumHeight,
+                screen.WorkingArea.Height / screen.Scaling * Constants.HeightRatio
+            );
             MinHeight = Height;
             double frameSize = 2 * (ShadowBorder.Margin.Left + ShadowBorder.BorderThickness.Left);
             double contentWidth = PagesContent.GetWidthForHeight(Height - frameSize - TitleBar.Height);
@@ -312,7 +308,7 @@ public partial class Viewer : Window
                 {
                     await printerService.PrintAsync(
                         document,
-                        DocumentExtension,
+                        Constants.DocumentExtension,
                         PrintImagesProvider ?? (() => Task.FromResult(Images ?? [])),
                         settings
                     );
@@ -350,7 +346,7 @@ public partial class Viewer : Window
 
     private async Task SaveAsync(byte[] document)
     {
-        await FileService.SaveAsync(this, document, Title, DocumentExtension);
+        await FileService.SaveAsync(this, document, Title, Constants.DocumentExtension);
     }
 
     private void ShowImages()
@@ -374,10 +370,10 @@ public partial class Viewer : Window
         TitleBar.ShowMaximized(isMaximized);
         FrameBorder.CornerRadius = isMaximized
             ? new CornerRadius(0)
-            : (CornerRadius)this.FindResource("CornerRadiusMedium")!;
+            : (CornerRadius)this.FindResource(Constants.CornerRadiusKey)!;
 
-        ShadowBorder.BorderThickness = new Thickness(isMaximized ? 0 : 1);
+        ShadowBorder.BorderThickness = new Thickness(isMaximized ? 0 : Constants.ShadowBorderThickness);
         ShadowBorder.CornerRadius = FrameBorder.CornerRadius;
-        ShadowBorder.Margin = new Thickness(isMaximized ? 0 : ShadowMargin);
+        ShadowBorder.Margin = new Thickness(isMaximized ? 0 : Constants.ShadowMargin);
     }
 }
