@@ -108,21 +108,6 @@ public partial class InfoDialog : Window
         }
     }
 
-    private void OnCloseButtonClicked(object? sender, RoutedEventArgs e)
-    {
-        Close();
-    }
-
-    private void OnCloseClicked(object? sender, PointerPressedEventArgs e)
-    {
-        Close();
-    }
-
-    private void OnCopyClicked(object? sender, PointerPressedEventArgs e)
-    {
-        _ = CopyToClipboardAsync();
-    }
-
     private async Task CopyToClipboardAsync()
     {
         if (Message is null || Clipboard is null)
@@ -137,6 +122,21 @@ public partial class InfoDialog : Window
         ToolTip.SetIsOpen(CopyButton, true);
         await Task.Delay(Constants.CopiedIconDurationMilliseconds - Constants.CopiedToolTipDelayMilliseconds);
         ShowCopyIcon();
+    }
+
+    private void OnCloseButtonClicked(object? sender, RoutedEventArgs e)
+    {
+        Close();
+    }
+
+    private void OnCloseClicked(object? sender, PointerPressedEventArgs e)
+    {
+        Close();
+    }
+
+    private void OnCopyClicked(object? sender, PointerPressedEventArgs e)
+    {
+        _ = CopyToClipboardAsync();
     }
 
     private void ShowCopiedIcon()
@@ -166,15 +166,15 @@ public partial class InfoDialog : Window
     {
         string iconKey = IconType switch
         {
-            IconType.Info => "InfoOutlineIcon",
-            IconType.Error => "ErrorOutlineIcon",
-            _ => "WarningOutlineIcon",
+            IconType.Info => Constants.InfoIconKey,
+            IconType.Error => Constants.ErrorIconKey,
+            _ => Constants.WarningIconKey,
         };
         string brushKey = IconType switch
         {
-            IconType.Warning => "WarningBrush",
-            IconType.Error => "ErrorBrush",
-            _ => "InteractiveBrush",
+            IconType.Warning => Constants.WarningBrushKey,
+            IconType.Error => Constants.ErrorBrushKey,
+            _ => Constants.InfoBrushKey,
         };
 
         IconImage.Bind(Path.DataProperty, IconImage.GetResourceObservable(iconKey));
