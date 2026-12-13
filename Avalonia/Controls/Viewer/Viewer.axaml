@@ -17,86 +17,91 @@
         </ResourceDictionary>
     </Window.Resources>
 
-    <Border x:Name="FrameBorder"
-            ClipToBounds="True"
+    <Border x:Name="ShadowBorder"
+            BorderBrush="{DynamicResource BorderMediumBrush}"
+            BoxShadow="{DynamicResource WindowShadow}"
             CornerRadius="{DynamicResource CornerRadiusMedium}">
-        <Panel>
-            <Grid Background="{DynamicResource AppBackgroundAltBrush}"
-                  ColumnDefinitions="Auto,*"
-                  RowDefinitions="Auto,*">
+        <Border x:Name="FrameBorder"
+                ClipToBounds="True"
+                CornerRadius="{DynamicResource CornerRadiusMedium}">
+            <Panel>
+                <Grid Background="{DynamicResource AppBackgroundAltBrush}"
+                      ColumnDefinitions="Auto,*"
+                      RowDefinitions="Auto,*">
 
-                <local:ViewerSidebar x:Name="Sidebar"
-                                     Grid.Row="0"
-                                     Grid.Column="0"
-                                     Grid.RowSpan="2" />
+                    <local:ViewerSidebar x:Name="Sidebar"
+                                         Grid.Row="0"
+                                         Grid.Column="0"
+                                         Grid.RowSpan="2" />
 
-                <local:ViewerTitleBar x:Name="TitleBar"
-                                      Grid.Row="0"
-                                      Grid.Column="1" />
+                    <local:ViewerTitleBar x:Name="TitleBar"
+                                          Grid.Row="0"
+                                          Grid.Column="1" />
 
-                <local:ViewerContent x:Name="PagesContent"
-                                     Grid.Row="1"
-                                     Grid.Column="1" />
+                    <local:ViewerContent x:Name="PagesContent"
+                                         Grid.Row="1"
+                                         Grid.Column="1" />
 
-            </Grid>
-            <Border x:Name="DialogOverlay"
-                    Background="{DynamicResource OverlayBrush}"
-                    IsVisible="False" />
-            <Grid x:Name="ResizeGrips"
-                  ColumnDefinitions="6,*,6"
-                  PointerCaptureLost="OnResizeGripCaptureLost"
-                  PointerMoved="OnResizeGripMoved"
-                  PointerReleased="OnResizeGripReleased"
-                  RowDefinitions="6,*,6">
-                <Border Grid.Row="0"
-                        Grid.Column="0"
-                        Background="Transparent"
-                        Cursor="TopLeftCorner"
-                        PointerPressed="OnResizeGripPressed"
-                        Tag="{x:Static WindowEdge.NorthWest}" />
-                <Border Grid.Row="0"
-                        Grid.Column="1"
-                        Background="Transparent"
-                        Cursor="SizeNorthSouth"
-                        PointerPressed="OnResizeGripPressed"
-                        Tag="{x:Static WindowEdge.North}" />
-                <Border Grid.Row="0"
-                        Grid.Column="2"
-                        Background="Transparent"
-                        Cursor="TopRightCorner"
-                        PointerPressed="OnResizeGripPressed"
-                        Tag="{x:Static WindowEdge.NorthEast}" />
-                <Border Grid.Row="1"
-                        Grid.Column="0"
-                        Background="Transparent"
-                        Cursor="SizeWestEast"
-                        PointerPressed="OnResizeGripPressed"
-                        Tag="{x:Static WindowEdge.West}" />
-                <Border Grid.Row="1"
-                        Grid.Column="2"
-                        Background="Transparent"
-                        Cursor="SizeWestEast"
-                        PointerPressed="OnResizeGripPressed"
-                        Tag="{x:Static WindowEdge.East}" />
-                <Border Grid.Row="2"
-                        Grid.Column="0"
-                        Background="Transparent"
-                        Cursor="BottomLeftCorner"
-                        PointerPressed="OnResizeGripPressed"
-                        Tag="{x:Static WindowEdge.SouthWest}" />
-                <Border Grid.Row="2"
-                        Grid.Column="1"
-                        Background="Transparent"
-                        Cursor="SizeNorthSouth"
-                        PointerPressed="OnResizeGripPressed"
-                        Tag="{x:Static WindowEdge.South}" />
-                <Border Grid.Row="2"
-                        Grid.Column="2"
-                        Background="Transparent"
-                        Cursor="BottomRightCorner"
-                        PointerPressed="OnResizeGripPressed"
-                        Tag="{x:Static WindowEdge.SouthEast}" />
-            </Grid>
-        </Panel>
+                </Grid>
+                <Border x:Name="DialogOverlay"
+                        Background="{DynamicResource OverlayBrush}"
+                        IsVisible="False" />
+                <Grid x:Name="ResizeGrips"
+                      ColumnDefinitions="6,*,6"
+                      PointerCaptureLost="OnResizeGripCaptureLost"
+                      PointerMoved="OnResizeGripMoved"
+                      PointerReleased="OnResizeGripReleased"
+                      RowDefinitions="6,*,6">
+                    <Border Grid.Row="0"
+                            Grid.Column="0"
+                            Background="Transparent"
+                            Cursor="TopLeftCorner"
+                            PointerPressed="OnResizeGripPressed"
+                            Tag="{x:Static WindowEdge.NorthWest}" />
+                    <Border Grid.Row="0"
+                            Grid.Column="1"
+                            Background="Transparent"
+                            Cursor="SizeNorthSouth"
+                            PointerPressed="OnResizeGripPressed"
+                            Tag="{x:Static WindowEdge.North}" />
+                    <Border Grid.Row="0"
+                            Grid.Column="2"
+                            Background="Transparent"
+                            Cursor="TopRightCorner"
+                            PointerPressed="OnResizeGripPressed"
+                            Tag="{x:Static WindowEdge.NorthEast}" />
+                    <Border Grid.Row="1"
+                            Grid.Column="0"
+                            Background="Transparent"
+                            Cursor="SizeWestEast"
+                            PointerPressed="OnResizeGripPressed"
+                            Tag="{x:Static WindowEdge.West}" />
+                    <Border Grid.Row="1"
+                            Grid.Column="2"
+                            Background="Transparent"
+                            Cursor="SizeWestEast"
+                            PointerPressed="OnResizeGripPressed"
+                            Tag="{x:Static WindowEdge.East}" />
+                    <Border Grid.Row="2"
+                            Grid.Column="0"
+                            Background="Transparent"
+                            Cursor="BottomLeftCorner"
+                            PointerPressed="OnResizeGripPressed"
+                            Tag="{x:Static WindowEdge.SouthWest}" />
+                    <Border Grid.Row="2"
+                            Grid.Column="1"
+                            Background="Transparent"
+                            Cursor="SizeNorthSouth"
+                            PointerPressed="OnResizeGripPressed"
+                            Tag="{x:Static WindowEdge.South}" />
+                    <Border Grid.Row="2"
+                            Grid.Column="2"
+                            Background="Transparent"
+                            Cursor="BottomRightCorner"
+                            PointerPressed="OnResizeGripPressed"
+                            Tag="{x:Static WindowEdge.SouthEast}" />
+                </Grid>
+            </Panel>
+        </Border>
     </Border>
 </Window>

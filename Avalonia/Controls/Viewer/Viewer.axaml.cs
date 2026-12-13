@@ -46,6 +46,8 @@ public partial class Viewer : Window
 
     private const double MaximumHeight = 1080;
 
+    private const double ShadowMargin = 32;
+
     private List<Bitmap> _bitmaps = [];
 
     private WindowEdge? _resizeEdge;
@@ -59,6 +61,8 @@ public partial class Viewer : Window
     public Viewer()
     {
         InitializeComponent();
+        ShadowBorder.BorderThickness = new Thickness(1);
+        ShadowBorder.Margin = new Thickness(ShadowMargin);
         UpdateTitle();
         Sidebar.FitHeightRequested += (_, _) => PagesContent.FitHeight();
         Sidebar.FitWidthRequested += (_, _) => PagesContent.FitWidth();
@@ -106,13 +110,21 @@ public partial class Viewer : Window
         {
             Height = Math.Min(MaximumHeight, screen.WorkingArea.Height / screen.Scaling * HeightRatio);
             MinHeight = Height;
-            double contentWidth = PagesContent.GetWidthForHeight(Height - TitleBar.Height);
+            double frameSize = 2 * (ShadowBorder.Margin.Left + ShadowBorder.BorderThickness.Left);
+            double contentWidth = PagesContent.GetWidthForHeight(Height - frameSize - TitleBar.Height);
 
             if (contentWidth > 0)
             {
-                Width = Math.Min(Sidebar.Width + contentWidth, screen.WorkingArea.Width / screen.Scaling);
+                Width = Math.Min(Sidebar.Width + contentWidth + frameSize, screen.WorkingArea.Width / screen.Scaling);
                 MinWidth = Width;
             }
+
+            PixelSize size = PixelSize.FromSize(
+                new Size(double.IsNaN(Width) ? MinWidth : Width, Height),
+                screen.Scaling
+            );
+            WindowStartupLocation = WindowStartupLocation.Manual;
+            Position = screen.WorkingArea.CenterRect(new PixelRect(size)).Position;
         }
 
         Show();
@@ -265,8 +277,9 @@ public partial class Viewer : Window
         {
             ViewerPrintDialog dialog = new(_bitmaps.Count);
             TaskCompletionSource<PrintSettingsModel?> chosen = new();
+
             dialog.Closed += (_, _) => chosen.TrySetResult(null);
-            dialog.PrintRequested += (_, settings) => chosen.TrySetResult(settings);
+            dialog.PrintRequested += (_, printSettings) => chosen.TrySetResult(printSettings);
             _ = dialog.ShowDialog(this);
 
             try
@@ -356,10 +369,15 @@ public partial class Viewer : Window
     private void UpdateWindowState()
     {
         bool isMaximized = WindowState == WindowState.Maximized;
+
         ResizeGrips.IsVisible = !isMaximized;
         TitleBar.ShowMaximized(isMaximized);
         FrameBorder.CornerRadius = isMaximized
             ? new CornerRadius(0)
             : (CornerRadius)this.FindResource("CornerRadiusMedium")!;
+
+        ShadowBorder.BorderThickness = new Thickness(isMaximized ? 0 : 1);
+        ShadowBorder.CornerRadius = FrameBorder.CornerRadius;
+        ShadowBorder.Margin = new Thickness(isMaximized ? 0 : ShadowMargin);
     }
 }
