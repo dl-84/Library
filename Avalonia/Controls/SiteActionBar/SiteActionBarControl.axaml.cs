@@ -4,6 +4,7 @@ using Avalonia.Controls;
 using Avalonia.Data;
 using Avalonia.Data.Converters;
 using Avalonia.Input;
+using Avalonia.Interactivity;
 using Avalonia.Media;
 
 namespace Controls.SiteActionBar;
@@ -11,20 +12,20 @@ namespace Controls.SiteActionBar;
 /// <inheritdoc/>
 public partial class SiteActionBarControl : UserControl
 {
-    public static readonly StyledProperty<string?> AddTooltipProperty = AvaloniaProperty.Register<
+    public static readonly StyledProperty<string?> AddTextProperty = AvaloniaProperty.Register<
         SiteActionBarControl,
         string?
-    >(nameof(AddTooltip));
+    >(nameof(AddText));
 
-    public static readonly StyledProperty<string?> DeleteTooltipProperty = AvaloniaProperty.Register<
+    public static readonly StyledProperty<string?> DeleteTextProperty = AvaloniaProperty.Register<
         SiteActionBarControl,
         string?
-    >(nameof(DeleteTooltip));
+    >(nameof(DeleteText));
 
-    public static readonly StyledProperty<string?> EditTooltipProperty = AvaloniaProperty.Register<
+    public static readonly StyledProperty<string?> EditTextProperty = AvaloniaProperty.Register<
         SiteActionBarControl,
         string?
-    >(nameof(EditTooltip));
+    >(nameof(EditText));
 
     public static readonly StyledProperty<bool> IsActionEnabledProperty = AvaloniaProperty.Register<
         SiteActionBarControl,
@@ -75,10 +76,10 @@ public partial class SiteActionBarControl : UserControl
         bool
     >(nameof(IsSecondaryActionVisible));
 
-    public static readonly StyledProperty<string?> RefreshTooltipProperty = AvaloniaProperty.Register<
+    public static readonly StyledProperty<string?> RefreshTextProperty = AvaloniaProperty.Register<
         SiteActionBarControl,
         string?
-    >(nameof(RefreshTooltip));
+    >(nameof(RefreshText));
 
     public static readonly StyledProperty<string?> SearchPlaceholderProperty = AvaloniaProperty.Register<
         SiteActionBarControl,
@@ -95,10 +96,10 @@ public partial class SiteActionBarControl : UserControl
         Geometry?
     >(nameof(SecondaryActionIcon));
 
-    public static readonly StyledProperty<string?> SecondaryActionTooltipProperty = AvaloniaProperty.Register<
+    public static readonly StyledProperty<string?> SecondaryActionTextProperty = AvaloniaProperty.Register<
         SiteActionBarControl,
         string?
-    >(nameof(SecondaryActionTooltip));
+    >(nameof(SecondaryActionText));
 
     public SiteActionBarControl()
     {
@@ -115,22 +116,22 @@ public partial class SiteActionBarControl : UserControl
 
     public event EventHandler? SecondaryActionRequested;
 
-    public string? AddTooltip
+    public string? AddText
     {
-        get => GetValue(AddTooltipProperty);
-        set => SetValue(AddTooltipProperty, value);
+        get => GetValue(AddTextProperty);
+        set => SetValue(AddTextProperty, value);
     }
 
-    public string? DeleteTooltip
+    public string? DeleteText
     {
-        get => GetValue(DeleteTooltipProperty);
-        set => SetValue(DeleteTooltipProperty, value);
+        get => GetValue(DeleteTextProperty);
+        set => SetValue(DeleteTextProperty, value);
     }
 
-    public string? EditTooltip
+    public string? EditText
     {
-        get => GetValue(EditTooltipProperty);
-        set => SetValue(EditTooltipProperty, value);
+        get => GetValue(EditTextProperty);
+        set => SetValue(EditTextProperty, value);
     }
 
     public bool IsActionEnabled
@@ -187,10 +188,10 @@ public partial class SiteActionBarControl : UserControl
         set => SetValue(IsSecondaryActionVisibleProperty, value);
     }
 
-    public string? RefreshTooltip
+    public string? RefreshText
     {
-        get => GetValue(RefreshTooltipProperty);
-        set => SetValue(RefreshTooltipProperty, value);
+        get => GetValue(RefreshTextProperty);
+        set => SetValue(RefreshTextProperty, value);
     }
 
     public string? SearchPlaceholder
@@ -211,13 +212,13 @@ public partial class SiteActionBarControl : UserControl
         set => SetValue(SecondaryActionIconProperty, value);
     }
 
-    public string? SecondaryActionTooltip
+    public string? SecondaryActionText
     {
-        get => GetValue(SecondaryActionTooltipProperty);
-        set => SetValue(SecondaryActionTooltipProperty, value);
+        get => GetValue(SecondaryActionTextProperty);
+        set => SetValue(SecondaryActionTextProperty, value);
     }
 
-    private void OnAddIconPressed(object? sender, PointerPressedEventArgs e)
+    private void OnAddButtonClick(object? sender, RoutedEventArgs e)
     {
         AddRequested?.Invoke(this, EventArgs.Empty);
     }
@@ -227,22 +228,22 @@ public partial class SiteActionBarControl : UserControl
         SearchText = null;
     }
 
-    private void OnDeleteIconPressed(object? sender, PointerPressedEventArgs e)
+    private void OnDeleteButtonClick(object? sender, RoutedEventArgs e)
     {
         DeleteRequested?.Invoke(this, EventArgs.Empty);
     }
 
-    private void OnEditIconPressed(object? sender, PointerPressedEventArgs e)
+    private void OnEditButtonClick(object? sender, RoutedEventArgs e)
     {
         EditRequested?.Invoke(this, EventArgs.Empty);
     }
 
-    private void OnRefreshIconPressed(object? sender, PointerPressedEventArgs e)
+    private void OnRefreshButtonClick(object? sender, RoutedEventArgs e)
     {
         RefreshRequested?.Invoke(this, EventArgs.Empty);
     }
 
-    private void OnSecondaryActionIconPressed(object? sender, PointerPressedEventArgs e)
+    private void OnSecondaryActionButtonClick(object? sender, RoutedEventArgs e)
     {
         SecondaryActionRequested?.Invoke(this, EventArgs.Empty);
     }

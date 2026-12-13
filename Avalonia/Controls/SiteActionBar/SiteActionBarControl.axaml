@@ -26,88 +26,71 @@
         </TextBox>
 
         <StackPanel Grid.Column="1"
-                    Margin="0,0,10,0"
                     Orientation="Horizontal"
-                    Spacing="{DynamicResource SpacingMedium}"
+                    Spacing="{DynamicResource SpacingSmall}"
                     VerticalAlignment="Center">
-            <Border Classes="icon-action"
-                    Padding="6"
-                    PointerPressed="OnRefreshIconPressed"
-                    ToolTip.HorizontalOffset="0"
-                    ToolTip.Placement="TopEdgeAlignedRight"
-                    ToolTip.Tip="{Binding #Root.RefreshTooltip}"
-                    ToolTip.VerticalOffset="-2"
-                    VerticalAlignment="Center"
-                    IsVisible="{Binding #Root.IsRefreshVisible}">
-                <Path Data="{DynamicResource RefreshCwOutlineIcon}"
-                      Height="16"
-                      Width="16" />
-            </Border>
-            <Border Classes="icon-action"
-                    Padding="6"
-                    PointerPressed="OnAddIconPressed"
-                    ToolTip.HorizontalOffset="0"
-                    ToolTip.Placement="TopEdgeAlignedRight"
-                    ToolTip.Tip="{Binding #Root.AddTooltip}"
-                    ToolTip.VerticalOffset="-2"
-                    VerticalAlignment="Center"
+            <Button Click="OnAddButtonClick"
                     IsVisible="{Binding #Root.IsAddVisible}">
-                <Path Data="{DynamicResource PlusOutlineIcon}"
-                      Height="16"
-                      Width="16" />
-            </Border>
-            <Border Classes="icon-action"
-                    Padding="6"
-                    PointerPressed="OnSecondaryActionIconPressed"
-                    ToolTip.HorizontalOffset="0"
-                    ToolTip.Placement="TopEdgeAlignedRight"
-                    ToolTip.Tip="{Binding #Root.SecondaryActionTooltip}"
-                    ToolTip.VerticalOffset="-2"
-                    VerticalAlignment="Center"
+                <StackPanel Classes="button-content">
+                    <Viewbox Classes="button-icon">
+                        <Path Data="{DynamicResource PlusOutlineIcon}" />
+                    </Viewbox>
+                    <TextBlock Text="{Binding #Root.AddText}" />
+                </StackPanel>
+            </Button>
+            <Button Classes.outline="{Binding #Root.IsAddVisible}"
+                    Click="OnSecondaryActionButtonClick"
                     IsEnabled="{Binding #Root.IsSecondaryActionEnabled}"
                     IsVisible="{Binding #Root.IsSecondaryActionVisible}">
-                <Path Data="{Binding #Root.SecondaryActionIcon}"
-                      Height="16"
-                      Width="16" />
-            </Border>
-            <Border Classes="icon-action"
-                    Padding="6"
-                    PointerPressed="OnEditIconPressed"
-                    ToolTip.HorizontalOffset="0"
-                    ToolTip.Placement="TopEdgeAlignedRight"
-                    ToolTip.Tip="{Binding #Root.EditTooltip}"
-                    ToolTip.VerticalOffset="-2"
-                    VerticalAlignment="Center"
+                <StackPanel Classes="button-content">
+                    <Viewbox Classes="button-icon">
+                        <Path Data="{Binding #Root.SecondaryActionIcon}" />
+                    </Viewbox>
+                    <TextBlock Text="{Binding #Root.SecondaryActionText}" />
+                </StackPanel>
+            </Button>
+            <Button Classes="outline"
+                    Click="OnEditButtonClick"
                     IsVisible="{Binding #Root.IsEditVisible}">
-                <Border.IsEnabled>
+                <Button.IsEnabled>
                     <MultiBinding Converter="{x:Static conv:BoolConverters.And}">
                         <Binding Path="#Root.IsActionEnabled" />
                         <Binding Path="#Root.IsEditEnabled" />
                     </MultiBinding>
-                </Border.IsEnabled>
-                <Path Data="{DynamicResource PencilOutlineIcon}"
-                      Height="16"
-                      Width="16" />
-            </Border>
-            <Border Classes="icon-action icon-danger"
-                    Padding="6"
-                    PointerPressed="OnDeleteIconPressed"
-                    ToolTip.HorizontalOffset="0"
-                    ToolTip.Placement="TopEdgeAlignedRight"
-                    ToolTip.Tip="{Binding #Root.DeleteTooltip}"
-                    ToolTip.VerticalOffset="-2"
-                    VerticalAlignment="Center"
+                </Button.IsEnabled>
+                <StackPanel Classes="button-content">
+                    <Viewbox Classes="button-icon">
+                        <Path Data="{DynamicResource PencilOutlineIcon}" />
+                    </Viewbox>
+                    <TextBlock Text="{Binding #Root.EditText}" />
+                </StackPanel>
+            </Button>
+            <Button Classes="danger"
+                    Click="OnDeleteButtonClick"
                     IsVisible="{Binding #Root.IsDeleteVisible}">
-                <Border.IsEnabled>
+                <Button.IsEnabled>
                     <MultiBinding Converter="{x:Static conv:BoolConverters.And}">
                         <Binding Path="#Root.IsActionEnabled" />
                         <Binding Path="#Root.IsDeleteEnabled" />
                     </MultiBinding>
-                </Border.IsEnabled>
-                <Path Data="{DynamicResource TrashOutlineIcon}"
-                      Height="16"
-                      Width="16" />
-            </Border>
+                </Button.IsEnabled>
+                <StackPanel Classes="button-content">
+                    <Viewbox Classes="button-icon">
+                        <Path Data="{DynamicResource TrashOutlineIcon}" />
+                    </Viewbox>
+                    <TextBlock Text="{Binding #Root.DeleteText}" />
+                </StackPanel>
+            </Button>
+            <Button Classes="outline"
+                    Click="OnRefreshButtonClick"
+                    IsVisible="{Binding #Root.IsRefreshVisible}">
+                <StackPanel Classes="button-content">
+                    <Viewbox Classes="button-icon">
+                        <Path Data="{DynamicResource RefreshCwOutlineIcon}" />
+                    </Viewbox>
+                    <TextBlock Text="{Binding #Root.RefreshText}" />
+                </StackPanel>
+            </Button>
         </StackPanel>
     </Grid>
 </UserControl>
