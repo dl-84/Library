@@ -18,7 +18,11 @@
         <Setter Property="VerticalContentAlignment" Value="Center" />
     </Style>
 
-    <Style Selector="DataGridCell /template/ Grid#FocusVisual">
+    <Style Selector="DataGrid:focus DataGridCell:current /template/ Grid#FocusVisual">
+        <Setter Property="IsVisible" Value="False" />
+    </Style>
+
+    <Style Selector="DataGridCell:focus-visible /template/ Grid#FocusVisual">
         <Setter Property="IsVisible" Value="False" />
     </Style>
 
