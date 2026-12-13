@@ -85,16 +85,6 @@ public partial class SiteActionBarControl : UserControl
         string?
     >(nameof(RefreshTooltip));
 
-    public static readonly StyledProperty<Geometry?> SecondaryActionIconProperty = AvaloniaProperty.Register<
-        SiteActionBarControl,
-        Geometry?
-    >(nameof(SecondaryActionIcon));
-
-    public static readonly StyledProperty<string?> SecondaryActionTooltipProperty = AvaloniaProperty.Register<
-        SiteActionBarControl,
-        string?
-    >(nameof(SecondaryActionTooltip));
-
     public static readonly StyledProperty<string?> SearchPlaceholderProperty = AvaloniaProperty.Register<
         SiteActionBarControl,
         string?
@@ -104,6 +94,16 @@ public partial class SiteActionBarControl : UserControl
         SiteActionBarControl,
         string?
     >(nameof(SearchText), defaultBindingMode: BindingMode.TwoWay);
+
+    public static readonly StyledProperty<Geometry?> SecondaryActionIconProperty = AvaloniaProperty.Register<
+        SiteActionBarControl,
+        Geometry?
+    >(nameof(SecondaryActionIcon));
+
+    public static readonly StyledProperty<string?> SecondaryActionTooltipProperty = AvaloniaProperty.Register<
+        SiteActionBarControl,
+        string?
+    >(nameof(SecondaryActionTooltip));
 
     public SiteActionBarControl()
     {
@@ -204,18 +204,6 @@ public partial class SiteActionBarControl : UserControl
         set => SetValue(RefreshTooltipProperty, value);
     }
 
-    public Geometry? SecondaryActionIcon
-    {
-        get => GetValue(SecondaryActionIconProperty);
-        set => SetValue(SecondaryActionIconProperty, value);
-    }
-
-    public string? SecondaryActionTooltip
-    {
-        get => GetValue(SecondaryActionTooltipProperty);
-        set => SetValue(SecondaryActionTooltipProperty, value);
-    }
-
     public string? SearchPlaceholder
     {
         get => GetValue(SearchPlaceholderProperty);
@@ -226,6 +214,18 @@ public partial class SiteActionBarControl : UserControl
     {
         get => GetValue(SearchTextProperty);
         set => SetValue(SearchTextProperty, value);
+    }
+
+    public Geometry? SecondaryActionIcon
+    {
+        get => GetValue(SecondaryActionIconProperty);
+        set => SetValue(SecondaryActionIconProperty, value);
+    }
+
+    public string? SecondaryActionTooltip
+    {
+        get => GetValue(SecondaryActionTooltipProperty);
+        set => SetValue(SecondaryActionTooltipProperty, value);
     }
 
     private void OnAddIconPressed(object? sender, PointerPressedEventArgs e)
