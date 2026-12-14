@@ -13,6 +13,13 @@
         <Setter Property="BorderBrush" Value="{DynamicResource InputBorderBrush}" />
         <Setter Property="Background" Value="{DynamicResource InputBackgroundBrush}" />
         <Setter Property="CornerRadius" Value="{DynamicResource CornerRadiusSmall}" />
+        <Setter Property="MaxHeight" Value="{DynamicResource SelectionControlSize}" />
+        <Setter Property="MaxWidth" Value="{DynamicResource SelectionControlSize}" />
+    </Style>
+
+    <Style Selector="CheckBox /template/ Viewbox">
+        <Setter Property="MaxHeight" Value="{DynamicResource SelectionControlSize}" />
+        <Setter Property="MaxWidth" Value="{DynamicResource SelectionControlSize}" />
     </Style>
 
     <Style Selector="CheckBox:pointerover /template/ Border#NormalRectangle">

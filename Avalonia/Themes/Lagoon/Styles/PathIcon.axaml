@@ -86,7 +86,7 @@
         <Setter Property="Cursor" Value="Hand" />
     </Style>
 
-    <Style Selector="Path.shot-source-receiver, Path.shot-source-manual, Path.shot-edited">
+    <Style Selector="Path.shot-source-receiver, Path.shot-source-manual">
         <Setter Property="Fill" Value="Transparent" />
         <Setter Property="Height" Value="24" />
         <Setter Property="Stretch" Value="None" />
@@ -104,10 +104,5 @@
     <Style Selector="Path.shot-source-manual">
         <Setter Property="Data" Value="{DynamicResource KeyboardOutlineIcon}" />
         <Setter Property="Stroke" Value="{DynamicResource TextMutedBrush}" />
-    </Style>
-
-    <Style Selector="Path.shot-edited">
-        <Setter Property="Data" Value="{DynamicResource AsteriskOutlineIcon}" />
-        <Setter Property="Stroke" Value="{DynamicResource InteractiveBrush}" />
     </Style>
 </Styles>

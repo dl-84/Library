@@ -27,7 +27,7 @@
     </Style>
 
     <Style Selector="DataGridCell TextBlock">
-        <Setter Property="Margin" Value="6,0" />
+        <Setter Property="Margin" Value="8,0" />
     </Style>
 
     <Style Selector="DataGridColumnHeader">
@@ -37,7 +37,7 @@
         <Setter Property="Foreground" Value="{DynamicResource TableHeaderTextBrush}" />
         <Setter Property="HorizontalContentAlignment" Value="Stretch" />
         <Setter Property="MinHeight" Value="40" />
-        <Setter Property="Padding" Value="6,0" />
+        <Setter Property="Padding" Value="8,0" />
         <Setter Property="SeparatorBrush" Value="Transparent" />
         <Setter Property="Template">
             <ControlTemplate>

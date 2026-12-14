@@ -10,7 +10,19 @@
     </Style>
 
     <Style Selector="RadioButton /template/ Ellipse#OuterEllipse">
+        <Setter Property="MaxHeight" Value="{DynamicResource SelectionControlSize}" />
+        <Setter Property="MaxWidth" Value="{DynamicResource SelectionControlSize}" />
         <Setter Property="Stroke" Value="{DynamicResource InputBorderBrush}" />
+    </Style>
+
+    <Style Selector="RadioButton /template/ Ellipse#CheckOuterEllipse">
+        <Setter Property="MaxHeight" Value="{DynamicResource SelectionControlSize}" />
+        <Setter Property="MaxWidth" Value="{DynamicResource SelectionControlSize}" />
+    </Style>
+
+    <Style Selector="RadioButton /template/ Ellipse#CheckGlyph">
+        <Setter Property="MaxHeight" Value="6" />
+        <Setter Property="MaxWidth" Value="6" />
     </Style>
 
     <Style Selector="RadioButton:pointerover /template/ Ellipse#OuterEllipse">

@@ -10,6 +10,7 @@
                 <ResourceInclude Source="avares://Lagoon/Resources/CornerRadius.axaml" />
                 <ResourceInclude Source="avares://Lagoon/Resources/Font.axaml" />
                 <ResourceInclude Source="avares://Lagoon/Resources/NavigationItem.axaml" />
+                <ResourceInclude Source="avares://Lagoon/Resources/SelectionControl.axaml" />
                 <ResourceInclude Source="avares://Lagoon/Resources/Shadow.axaml" />
                 <ResourceInclude Source="avares://Lagoon/Resources/Spacing.axaml" />
             </ResourceDictionary.MergedDictionaries>
