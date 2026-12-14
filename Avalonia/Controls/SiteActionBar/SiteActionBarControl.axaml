@@ -81,15 +81,17 @@
                     <TextBlock Text="{Binding #Root.DeleteText}" />
                 </StackPanel>
             </Button>
-            <Button Classes="outline"
+            <Button x:Name="RefreshButton"
+                    AutomationProperties.Name="{Binding #Root.RefreshTooltip}"
+                    Classes="outline icon"
                     Click="OnRefreshButtonClick"
-                    IsVisible="{Binding #Root.IsRefreshVisible}">
-                <StackPanel Classes="button-content">
-                    <Viewbox Classes="button-icon">
-                        <Path Data="{DynamicResource RefreshCwOutlineIcon}" />
-                    </Viewbox>
-                    <TextBlock Text="{Binding #Root.RefreshText}" />
-                </StackPanel>
+                    Padding="0"
+                    ToolTip.Placement="TopEdgeAlignedRight"
+                    ToolTip.Tip="{Binding #Root.RefreshTooltip}">
+                <Viewbox x:Name="RefreshIcon"
+                         Classes="button-icon">
+                    <Path Data="{DynamicResource RefreshCwOutlineIcon}" />
+                </Viewbox>
             </Button>
         </StackPanel>
     </Grid>

@@ -1,11 +1,14 @@
 using System;
+using System.Threading.Tasks;
 using Avalonia;
+using Avalonia.Animation;
 using Avalonia.Controls;
 using Avalonia.Data;
 using Avalonia.Data.Converters;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
+using Avalonia.Styling;
 
 namespace Controls.SiteActionBar;
 
@@ -61,11 +64,6 @@ public partial class SiteActionBarControl : UserControl
         !string.IsNullOrEmpty(value)
     );
 
-    public static readonly StyledProperty<bool> IsRefreshVisibleProperty = AvaloniaProperty.Register<
-        SiteActionBarControl,
-        bool
-    >(nameof(IsRefreshVisible));
-
     public static readonly StyledProperty<bool> IsSecondaryActionEnabledProperty = AvaloniaProperty.Register<
         SiteActionBarControl,
         bool
@@ -76,10 +74,10 @@ public partial class SiteActionBarControl : UserControl
         bool
     >(nameof(IsSecondaryActionVisible));
 
-    public static readonly StyledProperty<string?> RefreshTextProperty = AvaloniaProperty.Register<
+    public static readonly StyledProperty<string?> RefreshTooltipProperty = AvaloniaProperty.Register<
         SiteActionBarControl,
         string?
-    >(nameof(RefreshText));
+    >(nameof(RefreshTooltip));
 
     public static readonly StyledProperty<string?> SearchPlaceholderProperty = AvaloniaProperty.Register<
         SiteActionBarControl,
@@ -101,6 +99,16 @@ public partial class SiteActionBarControl : UserControl
         string?
     >(nameof(SecondaryActionText));
 
+    private static readonly Animation RefreshSpin = new()
+    {
+        Children =
+        {
+            new KeyFrame { Cue = new Cue(0), Setters = { new Setter(RotateTransform.AngleProperty, 0d) } },
+            new KeyFrame { Cue = new Cue(1), Setters = { new Setter(RotateTransform.AngleProperty, 360d) } },
+        },
+        Duration = TimeSpan.FromMilliseconds(600),
+    };
+
     public SiteActionBarControl()
     {
         InitializeComponent();
@@ -112,7 +120,7 @@ public partial class SiteActionBarControl : UserControl
 
     public event EventHandler? EditRequested;
 
-    public event EventHandler? RefreshRequested;
+    public event EventHandler<RefreshStartedEventArgs>? RefreshRequested;
 
     public event EventHandler? SecondaryActionRequested;
 
@@ -170,12 +178,6 @@ public partial class SiteActionBarControl : UserControl
         set => SetValue(IsEditVisibleProperty, value);
     }
 
-    public bool IsRefreshVisible
-    {
-        get => GetValue(IsRefreshVisibleProperty);
-        set => SetValue(IsRefreshVisibleProperty, value);
-    }
-
     public bool IsSecondaryActionEnabled
     {
         get => GetValue(IsSecondaryActionEnabledProperty);
@@ -188,10 +190,10 @@ public partial class SiteActionBarControl : UserControl
         set => SetValue(IsSecondaryActionVisibleProperty, value);
     }
 
-    public string? RefreshText
+    public string? RefreshTooltip
     {
-        get => GetValue(RefreshTextProperty);
-        set => SetValue(RefreshTextProperty, value);
+        get => GetValue(RefreshTooltipProperty);
+        set => SetValue(RefreshTooltipProperty, value);
     }
 
     public string? SearchPlaceholder
@@ -240,11 +242,33 @@ public partial class SiteActionBarControl : UserControl
 
     private void OnRefreshButtonClick(object? sender, RoutedEventArgs e)
     {
-        RefreshRequested?.Invoke(this, EventArgs.Empty);
+        _ = RefreshAsync();
     }
 
     private void OnSecondaryActionButtonClick(object? sender, RoutedEventArgs e)
     {
         SecondaryActionRequested?.Invoke(this, EventArgs.Empty);
+    }
+
+    private async Task RefreshAsync()
+    {
+        RefreshButton.IsEnabled = false;
+
+        try
+        {
+            RefreshStartedEventArgs arguments = new();
+            RefreshRequested?.Invoke(this, arguments);
+
+            await RefreshSpin.RunAsync(RefreshIcon);
+
+            while (!arguments.Loading.IsCompleted)
+            {
+                await RefreshSpin.RunAsync(RefreshIcon);
+            }
+        }
+        finally
+        {
+            RefreshButton.IsEnabled = true;
+        }
     }
 }
