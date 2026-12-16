@@ -77,7 +77,10 @@ Ohne die `icon-action`-Klasse (aus dem Lagoon-Theme) hat der `Path` keinen `Stro
 
 | Resource Key | Lucide-Icon |
 |---|---|
+| `ArrowDownOutlineIcon` | [`arrow-down`](https://lucide.dev/icons/arrow-down) |
+| `ArrowDownUpOutlineIcon` | [`arrow-down-up`](https://lucide.dev/icons/arrow-down-up) |
 | `ArrowLeftOutlineIcon` | [`arrow-left`](https://lucide.dev/icons/arrow-left) |
+| `ArrowUpOutlineIcon` | [`arrow-up`](https://lucide.dev/icons/arrow-up) |
 | `AsteriskOutlineIcon` | [`asterisk`](https://lucide.dev/icons/asterisk) |
 | `ChartLineOutlineIcon` | [`chart-line`](https://lucide.dev/icons/chart-line) |
 | `CheckOutlineIcon` | [`check`](https://lucide.dev/icons/check) |
