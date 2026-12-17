@@ -45,6 +45,11 @@ public partial class ContentDialog : Window
         string?
     >(nameof(ErrorText));
 
+    public static readonly StyledProperty<string?> FooterTextProperty = AvaloniaProperty.Register<
+        ContentDialog,
+        string?
+    >(nameof(FooterText));
+
     public static readonly StyledProperty<bool> IsDangerProperty = AvaloniaProperty.Register<ContentDialog, bool>(
         nameof(IsDanger)
     );
@@ -118,6 +123,12 @@ public partial class ContentDialog : Window
     {
         get => GetValue(ErrorTextProperty);
         set => SetValue(ErrorTextProperty, value);
+    }
+
+    public string? FooterText
+    {
+        get => GetValue(FooterTextProperty);
+        set => SetValue(FooterTextProperty, value);
     }
 
     public bool IsDanger

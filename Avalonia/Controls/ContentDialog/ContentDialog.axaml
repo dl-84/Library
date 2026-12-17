@@ -68,6 +68,15 @@
                     VerticalAlignment="Top" />
 
             <TextBlock Grid.Row="2"
+                       Classes="muted"
+                       FontSize="{DynamicResource FontSizeSmall}"
+                       HorizontalAlignment="Left"
+                       Margin="16,17,0,16"
+                       Text="{Binding FooterText}"
+                       VerticalAlignment="Center"
+                       IsVisible="{Binding FooterText, Converter={x:Static converters:StringConverters.IsNotNullOrEmpty}}" />
+
+            <TextBlock Grid.Row="2"
                        Classes="hint-error"
                        FontSize="{DynamicResource FontSizeBody}"
                        HorizontalAlignment="Left"

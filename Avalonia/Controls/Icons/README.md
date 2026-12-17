@@ -91,6 +91,7 @@ Ohne die `icon-action`-Klasse (aus dem Lagoon-Theme) hat der `Path` keinen `Stro
 | `FileTextOutlineIcon` | [`file-text`](https://lucide.dev/icons/file-text) |
 | `FileXOutlineIcon` | [`file-x`](https://lucide.dev/icons/file-x) |
 | `FolderOpenOutlineIcon` | [`folder-open`](https://lucide.dev/icons/folder-open) |
+| `FunnelOutlineIcon` | [`funnel`](https://lucide.dev/icons/funnel) |
 | `GaugeOutlineIcon` | [`gauge`](https://lucide.dev/icons/gauge) |
 | `InfoOutlineIcon` | [`info`](https://lucide.dev/icons/info) |
 | `KeyboardOutlineIcon` | [`keyboard`](https://lucide.dev/icons/keyboard) |
