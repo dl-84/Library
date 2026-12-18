@@ -21,4 +21,14 @@
         <Setter Property="Padding" Value="{DynamicResource PaddingCard}" />
     </Style>
 
+    <Style Selector="Border.selection-row">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Height" Value="32" />
+    </Style>
+
+    <Style Selector="Border.selection-row:pointerover Border.selection-row-hover">
+        <Setter Property="Background" Value="{DynamicResource AppBackgroundTintBrush}" />
+    </Style>
+
 </Styles>

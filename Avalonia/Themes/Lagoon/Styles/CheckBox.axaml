@@ -46,4 +46,9 @@
         <Setter Property="Cursor" Value="Arrow" />
     </Style>
 
+    <Style Selector="CheckBox.selection-check">
+        <Setter Property="MinWidth" Value="0" />
+        <Setter Property="Padding" Value="0" />
+    </Style>
+
 </Styles>
