@@ -3,6 +3,7 @@ using System.Buffers.Binary;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using SdfReader.Constants;
 using SdfReader.Dtos;
 using SdfReader.Enums;
 using SdfReader.Services;
