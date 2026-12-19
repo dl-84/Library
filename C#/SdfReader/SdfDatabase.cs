@@ -55,7 +55,28 @@ public sealed class SdfDatabase : IDisposable
         return Open(stream);
     }
 
-    public static SdfOpenResult Open(Stream stream)
+    public void Dispose()
+    {
+        _context.Storage.Dispose();
+    }
+
+    public SdfTable GetTable(string name)
+    {
+        return !_tablesByName.TryGetValue(name, out SdfTable? table)
+            ? throw new ArgumentException($"No table named '{name}'.", nameof(name))
+            : table;
+    }
+
+    private static SdfErrorDto Close(Stream stream, SdfErrorType kind, string message)
+    {
+        stream.Dispose();
+
+        return Fail(kind, message);
+    }
+
+    private static SdfErrorDto Fail(SdfErrorType kind, string message) => new() { Kind = kind, Message = message };
+
+    private static SdfOpenResult Open(Stream stream)
     {
         try
         {
@@ -107,25 +128,4 @@ public sealed class SdfDatabase : IDisposable
             return Close(stream, SdfErrorType.Corrupt, exception.Message);
         }
     }
-
-    public void Dispose()
-    {
-        _context.Storage.Dispose();
-    }
-
-    public SdfTable GetTable(string name)
-    {
-        return !_tablesByName.TryGetValue(name, out SdfTable? table)
-            ? throw new ArgumentException($"No table named '{name}'.", nameof(name))
-            : table;
-    }
-
-    private static SdfErrorDto Close(Stream stream, SdfErrorType kind, string message)
-    {
-        stream.Dispose();
-
-        return Fail(kind, message);
-    }
-
-    private static SdfErrorDto Fail(SdfErrorType kind, string message) => new() { Kind = kind, Message = message };
 }
