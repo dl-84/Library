@@ -1,4 +1,4 @@
-using SdfReader.Services;
+using SdfReader.Enums;
 
 namespace SdfReader.Dtos;
 
@@ -14,7 +14,7 @@ internal class CatalogRowDto
 
     public ushort? ColumnType { get; set; }
 
-    public required CatalogRowKind Kind { get; init; }
+    public required CatalogRowType Kind { get; init; }
 
     public string? Name { get; set; }
 
