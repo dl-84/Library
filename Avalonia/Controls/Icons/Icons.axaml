@@ -11,6 +11,8 @@
             <StreamGeometry x:Key="ArrowUpOutlineIcon">M5 12l7-7 7 7 M12 19V5</StreamGeometry>
             <StreamGeometry x:Key="ChartLineOutlineIcon">M3 3v16a2 2 0 0 0 2 2h16 M19,9 l-5,5-4,-4-3,3</StreamGeometry>
             <StreamGeometry x:Key="CheckOutlineIcon">M20 6 9 17l-5-5</StreamGeometry>
+            <StreamGeometry x:Key="ChevronDownOutlineIcon">M6 9l6 6 6-6</StreamGeometry>
+            <StreamGeometry x:Key="ChevronRightOutlineIcon">M9 18l6-6-6-6</StreamGeometry>
             <StreamGeometry x:Key="CircleCheckOutlineIcon">M2,12 A10,10 0 1 0 22,12 A10,10 0 1 0 2,12 M16,9 l-5.5,5.5 L8,12</StreamGeometry>
             <StreamGeometry x:Key="CopyrightOutlineIcon">M2,12 A10,10 0 1 0 22,12 A10,10 0 1 0 2,12 M15 9.354a4 4 0 1 0 0 5.292</StreamGeometry>
             <StreamGeometry x:Key="DatabaseOutlineIcon">M3,5 A9,3 0 1 0 21,5 A9,3 0 1 0 3,5 M3 5V19A9 3 0 0 0 21 19V5 M3 12A9 3 0 0 0 21 12</StreamGeometry>
